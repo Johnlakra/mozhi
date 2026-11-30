@@ -1,0 +1,53 @@
+name: mozhi
+description: "Mozhi — learn to speak Malayalam (and any language) with flashcards, spaced repetition, and optional pronunciation."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # state + navigation
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.2.0
+
+  # look & feel
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10
+  flutter_animate: ^4.5.0
+  confetti: ^0.7.0
+
+  # audio (optional voice layer)
+  just_audio: ^0.9.40
+  flutter_tts: ^4.2.0
+  record: ^5.1.0
+  permission_handler: ^11.3.0
+  path_provider: ^2.1.3
+
+  # network + settings
+  dio: ^5.4.0
+  connectivity_plus: ^6.0.3
+  shared_preferences: ^2.2.3
+  crypto: ^3.0.3
+
+  # Added by agents in later phases:
+  #   isar / isar_flutter_libs (+ dev: isar_generator, build_runner)  -> Phase 2
+  #   rive                                                            -> Phase 7
+  #   fl_chart, table_calendar                                        -> Phase 3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/packs/
+    - assets/images/

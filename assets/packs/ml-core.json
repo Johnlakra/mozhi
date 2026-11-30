@@ -1,0 +1,4436 @@
+{
+ "pack": {
+  "id": "ml-core",
+  "name": "Malayalam · Core",
+  "targetLang": "ml",
+  "script": "Malayalam",
+  "baseLangs": [
+   "en",
+   "hi",
+   "pa"
+  ],
+  "version": "1.0.0",
+  "cardCount": 247,
+  "sizeMB": 0.09,
+  "audioIncluded": false,
+  "license": "CC-BY-SA-4.0"
+ },
+ "cards": [
+  {
+   "id": 1,
+   "freqRank": 151,
+   "category": "Vowel",
+   "front": "അ",
+   "roman": "a",
+   "meanings": {
+    "en": "short 'a' (as in 'about')"
+   },
+   "audio": "ml/audio/0001.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "inherent vowel · ക = ka"
+  },
+  {
+   "id": 2,
+   "freqRank": 152,
+   "category": "Vowel",
+   "front": "ആ",
+   "roman": "ā",
+   "meanings": {
+    "en": "long 'aa' (father)"
+   },
+   "audio": "ml/audio/0002.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ാ · കാ = kā"
+  },
+  {
+   "id": 3,
+   "freqRank": 153,
+   "category": "Vowel",
+   "front": "ഇ",
+   "roman": "i",
+   "meanings": {
+    "en": "short 'i' (sit)"
+   },
+   "audio": "ml/audio/0003.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ി · കി = ki"
+  },
+  {
+   "id": 4,
+   "freqRank": 154,
+   "category": "Vowel",
+   "front": "ഈ",
+   "roman": "ī",
+   "meanings": {
+    "en": "long 'ee' (see)"
+   },
+   "audio": "ml/audio/0004.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ീ · കീ = kī"
+  },
+  {
+   "id": 5,
+   "freqRank": 155,
+   "category": "Vowel",
+   "front": "ഉ",
+   "roman": "u",
+   "meanings": {
+    "en": "short 'u' (put)"
+   },
+   "audio": "ml/audio/0005.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ു · കു = ku"
+  },
+  {
+   "id": 6,
+   "freqRank": 156,
+   "category": "Vowel",
+   "front": "ഊ",
+   "roman": "ū",
+   "meanings": {
+    "en": "long 'oo' (moon)"
+   },
+   "audio": "ml/audio/0006.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ൂ · കൂ = kū"
+  },
+  {
+   "id": 7,
+   "freqRank": 157,
+   "category": "Vowel",
+   "front": "ഋ",
+   "roman": "r̥",
+   "meanings": {
+    "en": "'ru' (Sanskrit words)"
+   },
+   "audio": "ml/audio/0007.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ൃ · കൃ = kr̥"
+  },
+  {
+   "id": 8,
+   "freqRank": 158,
+   "category": "Vowel",
+   "front": "എ",
+   "roman": "e",
+   "meanings": {
+    "en": "short 'e' (egg)"
+   },
+   "audio": "ml/audio/0008.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign െ · കെ = ke"
+  },
+  {
+   "id": 9,
+   "freqRank": 159,
+   "category": "Vowel",
+   "front": "ഏ",
+   "roman": "ē",
+   "meanings": {
+    "en": "long 'ē' (café)"
+   },
+   "audio": "ml/audio/0009.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign േ · കേ = kē"
+  },
+  {
+   "id": 10,
+   "freqRank": 160,
+   "category": "Vowel",
+   "front": "ഐ",
+   "roman": "ai",
+   "meanings": {
+    "en": "'ai' (aisle)"
+   },
+   "audio": "ml/audio/0010.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ൈ · കൈ = kai"
+  },
+  {
+   "id": 11,
+   "freqRank": 161,
+   "category": "Vowel",
+   "front": "ഒ",
+   "roman": "o",
+   "meanings": {
+    "en": "short 'o' (pot)"
+   },
+   "audio": "ml/audio/0011.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ൊ · കൊ = ko"
+  },
+  {
+   "id": 12,
+   "freqRank": 162,
+   "category": "Vowel",
+   "front": "ഓ",
+   "roman": "ō",
+   "meanings": {
+    "en": "long 'ō' (go)"
+   },
+   "audio": "ml/audio/0012.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ോ · കോ = kō"
+  },
+  {
+   "id": 13,
+   "freqRank": 163,
+   "category": "Vowel",
+   "front": "ഔ",
+   "roman": "au",
+   "meanings": {
+    "en": "'au' (cow)"
+   },
+   "audio": "ml/audio/0013.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "sign ൗ · കൗ = kau"
+  },
+  {
+   "id": 14,
+   "freqRank": 1401,
+   "category": "Consonant",
+   "front": "ക",
+   "roman": "ka",
+   "meanings": {
+    "en": "velar 'k' (key)"
+   },
+   "audio": "ml/audio/0014.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: കാപ്പി kāppi — coffee"
+  },
+  {
+   "id": 15,
+   "freqRank": 1402,
+   "category": "Consonant",
+   "front": "ഖ",
+   "roman": "kha",
+   "meanings": {
+    "en": "velar, aspirated 'k-h'"
+   },
+   "audio": "ml/audio/0015.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ദുഃഖം duḥkham — sorrow"
+  },
+  {
+   "id": 16,
+   "freqRank": 1403,
+   "category": "Consonant",
+   "front": "ഗ",
+   "roman": "ga",
+   "meanings": {
+    "en": "velar 'g' (go)"
+   },
+   "audio": "ml/audio/0016.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഗുരു guru — teacher"
+  },
+  {
+   "id": 17,
+   "freqRank": 1404,
+   "category": "Consonant",
+   "front": "ഘ",
+   "roman": "gha",
+   "meanings": {
+    "en": "velar, aspirated 'g-h'"
+   },
+   "audio": "ml/audio/0017.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഘടികാരം — clock"
+  },
+  {
+   "id": 18,
+   "freqRank": 1405,
+   "category": "Consonant",
+   "front": "ങ",
+   "roman": "ṅa",
+   "meanings": {
+    "en": "velar nasal 'ng'"
+   },
+   "audio": "ml/audio/0018.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "mostly in cluster ങ്ങ"
+  },
+  {
+   "id": 19,
+   "freqRank": 1406,
+   "category": "Consonant",
+   "front": "ച",
+   "roman": "ca",
+   "meanings": {
+    "en": "palatal 'ch' (chair)"
+   },
+   "audio": "ml/audio/0019.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ചായ chāya — tea"
+  },
+  {
+   "id": 20,
+   "freqRank": 1407,
+   "category": "Consonant",
+   "front": "ഛ",
+   "roman": "chha",
+   "meanings": {
+    "en": "palatal, aspirated 'ch-h'"
+   },
+   "audio": "ml/audio/0020.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഛായ chhāya — shade"
+  },
+  {
+   "id": 21,
+   "freqRank": 1408,
+   "category": "Consonant",
+   "front": "ജ",
+   "roman": "ja",
+   "meanings": {
+    "en": "palatal 'j' (jug)"
+   },
+   "audio": "ml/audio/0021.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ജനൽ janal — window"
+  },
+  {
+   "id": 22,
+   "freqRank": 1409,
+   "category": "Consonant",
+   "front": "ഝ",
+   "roman": "jha",
+   "meanings": {
+    "en": "palatal, aspirated 'j-h'"
+   },
+   "audio": "ml/audio/0022.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "rare"
+  },
+  {
+   "id": 23,
+   "freqRank": 1410,
+   "category": "Consonant",
+   "front": "ഞ",
+   "roman": "ña",
+   "meanings": {
+    "en": "palatal nasal 'ny'"
+   },
+   "audio": "ml/audio/0023.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഞാൻ njān — I"
+  },
+  {
+   "id": 24,
+   "freqRank": 1411,
+   "category": "Consonant",
+   "front": "ട",
+   "roman": "ṭa",
+   "meanings": {
+    "en": "retroflex 't' (curl tongue back)"
+   },
+   "audio": "ml/audio/0024.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ടാപ്പ് ṭāppu — tap"
+  },
+  {
+   "id": 25,
+   "freqRank": 1412,
+   "category": "Consonant",
+   "front": "ഠ",
+   "roman": "ṭha",
+   "meanings": {
+    "en": "retroflex, aspirated"
+   },
+   "audio": "ml/audio/0025.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "rare"
+  },
+  {
+   "id": 26,
+   "freqRank": 1413,
+   "category": "Consonant",
+   "front": "ഡ",
+   "roman": "ḍa",
+   "meanings": {
+    "en": "retroflex 'd'"
+   },
+   "audio": "ml/audio/0026.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഡോക്ടർ ḍākṭar — doctor"
+  },
+  {
+   "id": 27,
+   "freqRank": 1414,
+   "category": "Consonant",
+   "front": "ഢ",
+   "roman": "ḍha",
+   "meanings": {
+    "en": "retroflex, aspirated 'd-h'"
+   },
+   "audio": "ml/audio/0027.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "rare"
+  },
+  {
+   "id": 28,
+   "freqRank": 1415,
+   "category": "Consonant",
+   "front": "ണ",
+   "roman": "ṇa",
+   "meanings": {
+    "en": "retroflex nasal 'n'"
+   },
+   "audio": "ml/audio/0028.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: കണ്ണ് kaṇṇu — eye"
+  },
+  {
+   "id": 29,
+   "freqRank": 1416,
+   "category": "Consonant",
+   "front": "ത",
+   "roman": "ta",
+   "meanings": {
+    "en": "dental 't' (tongue on teeth)"
+   },
+   "audio": "ml/audio/0029.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: തല tala — head"
+  },
+  {
+   "id": 30,
+   "freqRank": 1417,
+   "category": "Consonant",
+   "front": "ഥ",
+   "roman": "tha",
+   "meanings": {
+    "en": "dental, aspirated 't-h'"
+   },
+   "audio": "ml/audio/0030.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: കഥ katha — story"
+  },
+  {
+   "id": 31,
+   "freqRank": 1418,
+   "category": "Consonant",
+   "front": "ദ",
+   "roman": "da",
+   "meanings": {
+    "en": "dental 'd'"
+   },
+   "audio": "ml/audio/0031.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ദിവസം divasam — day"
+  },
+  {
+   "id": 32,
+   "freqRank": 1419,
+   "category": "Consonant",
+   "front": "ധ",
+   "roman": "dha",
+   "meanings": {
+    "en": "dental, aspirated 'd-h'"
+   },
+   "audio": "ml/audio/0032.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ധനം dhanam — wealth"
+  },
+  {
+   "id": 33,
+   "freqRank": 1420,
+   "category": "Consonant",
+   "front": "ന",
+   "roman": "na",
+   "meanings": {
+    "en": "dental 'n'"
+   },
+   "audio": "ml/audio/0033.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: നല്ല nalla — good"
+  },
+  {
+   "id": 34,
+   "freqRank": 1421,
+   "category": "Consonant",
+   "front": "പ",
+   "roman": "pa",
+   "meanings": {
+    "en": "labial 'p'"
+   },
+   "audio": "ml/audio/0034.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: പാല് pālu — milk"
+  },
+  {
+   "id": 35,
+   "freqRank": 1422,
+   "category": "Consonant",
+   "front": "ഫ",
+   "roman": "pha",
+   "meanings": {
+    "en": "labial, aspirated 'p-h' / 'f'"
+   },
+   "audio": "ml/audio/0035.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഫോൺ phōṇ — phone"
+  },
+  {
+   "id": 36,
+   "freqRank": 1423,
+   "category": "Consonant",
+   "front": "ബ",
+   "roman": "ba",
+   "meanings": {
+    "en": "labial 'b'"
+   },
+   "audio": "ml/audio/0036.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ബസ് bas — bus"
+  },
+  {
+   "id": 37,
+   "freqRank": 1424,
+   "category": "Consonant",
+   "front": "ഭ",
+   "roman": "bha",
+   "meanings": {
+    "en": "labial, aspirated 'b-h'"
+   },
+   "audio": "ml/audio/0037.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഭക്ഷണം — food"
+  },
+  {
+   "id": 38,
+   "freqRank": 1425,
+   "category": "Consonant",
+   "front": "മ",
+   "roman": "ma",
+   "meanings": {
+    "en": "labial 'm'"
+   },
+   "audio": "ml/audio/0038.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: മഴ mazha — rain"
+  },
+  {
+   "id": 39,
+   "freqRank": 1426,
+   "category": "Consonant",
+   "front": "യ",
+   "roman": "ya",
+   "meanings": {
+    "en": "'y' (yes)"
+   },
+   "audio": "ml/audio/0039.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: യാത്ര yātra — journey"
+  },
+  {
+   "id": 40,
+   "freqRank": 1427,
+   "category": "Consonant",
+   "front": "ര",
+   "roman": "ra",
+   "meanings": {
+    "en": "soft tapped 'r'"
+   },
+   "audio": "ml/audio/0040.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: രാത്രി rātri — night"
+  },
+  {
+   "id": 41,
+   "freqRank": 1428,
+   "category": "Consonant",
+   "front": "ല",
+   "roman": "la",
+   "meanings": {
+    "en": "dental 'l'"
+   },
+   "audio": "ml/audio/0041.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ലോകം lōkam — world"
+  },
+  {
+   "id": 42,
+   "freqRank": 1429,
+   "category": "Consonant",
+   "front": "വ",
+   "roman": "va",
+   "meanings": {
+    "en": "'v' / 'w'"
+   },
+   "audio": "ml/audio/0042.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: വീട് vīṭu — house"
+  },
+  {
+   "id": 43,
+   "freqRank": 1430,
+   "category": "Consonant",
+   "front": "ശ",
+   "roman": "śa",
+   "meanings": {
+    "en": "'sh' (palatal)"
+   },
+   "audio": "ml/audio/0043.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ശരി śari — okay"
+  },
+  {
+   "id": 44,
+   "freqRank": 1431,
+   "category": "Consonant",
+   "front": "ഷ",
+   "roman": "ṣa",
+   "meanings": {
+    "en": "'sh' (retroflex)"
+   },
+   "audio": "ml/audio/0044.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഭാഷ bhāṣa — language"
+  },
+  {
+   "id": 45,
+   "freqRank": 1432,
+   "category": "Consonant",
+   "front": "സ",
+   "roman": "sa",
+   "meanings": {
+    "en": "'s'"
+   },
+   "audio": "ml/audio/0045.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: സമയം samayam — time"
+  },
+  {
+   "id": 46,
+   "freqRank": 1433,
+   "category": "Consonant",
+   "front": "ഹ",
+   "roman": "ha",
+   "meanings": {
+    "en": "'h'"
+   },
+   "audio": "ml/audio/0046.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഹൃദയം hr̥dayam — heart"
+  },
+  {
+   "id": 47,
+   "freqRank": 1434,
+   "category": "Consonant",
+   "front": "ള",
+   "roman": "ḷa",
+   "meanings": {
+    "en": "retroflex 'l' (curl tongue)"
+   },
+   "audio": "ml/audio/0047.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: വെള്ളം veḷḷam — water"
+  },
+  {
+   "id": 48,
+   "freqRank": 1435,
+   "category": "Consonant",
+   "front": "ഴ",
+   "roman": "zha",
+   "meanings": {
+    "en": "special retroflex glide"
+   },
+   "audio": "ml/audio/0048.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: മഴ mazha — rain · see Sound card"
+  },
+  {
+   "id": 49,
+   "freqRank": 1436,
+   "category": "Consonant",
+   "front": "റ",
+   "roman": "ṟa",
+   "meanings": {
+    "en": "hard / alveolar 'r'"
+   },
+   "audio": "ml/audio/0049.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: പറ paṟa — say"
+  },
+  {
+   "id": 50,
+   "freqRank": 1501,
+   "category": "Chillu",
+   "front": "ൻ",
+   "roman": "-n",
+   "meanings": {
+    "en": "final 'n' (ends a word)"
+   },
+   "audio": "ml/audio/0050.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: അവൻ avan — he"
+  },
+  {
+   "id": 51,
+   "freqRank": 1502,
+   "category": "Chillu",
+   "front": "ർ",
+   "roman": "-r",
+   "meanings": {
+    "en": "final 'r'"
+   },
+   "audio": "ml/audio/0051.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: അവർ avar — they"
+  },
+  {
+   "id": 52,
+   "freqRank": 1503,
+   "category": "Chillu",
+   "front": "ൽ",
+   "roman": "-l",
+   "meanings": {
+    "en": "final 'l'"
+   },
+   "audio": "ml/audio/0052.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: വീട്ടിൽ vīṭṭil — in the house"
+  },
+  {
+   "id": 53,
+   "freqRank": 1504,
+   "category": "Chillu",
+   "front": "ൾ",
+   "roman": "-ḷ",
+   "meanings": {
+    "en": "final retroflex 'ḷ'"
+   },
+   "audio": "ml/audio/0053.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: നിങ്ങൾ niṅṅaḷ — you (pl.)"
+  },
+  {
+   "id": 54,
+   "freqRank": 1505,
+   "category": "Chillu",
+   "front": "ൺ",
+   "roman": "-ṇ",
+   "meanings": {
+    "en": "final retroflex 'ṇ'"
+   },
+   "audio": "ml/audio/0054.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "rare in everyday words"
+  },
+  {
+   "id": 55,
+   "freqRank": 1601,
+   "category": "Conjunct",
+   "front": "ക്ക",
+   "roman": "kka",
+   "meanings": {
+    "en": "k + k joined"
+   },
+   "audio": "ml/audio/0055.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: എനിക്ക് enikku — to me"
+  },
+  {
+   "id": 56,
+   "freqRank": 1602,
+   "category": "Conjunct",
+   "front": "ണ്ട",
+   "roman": "ṇṭa",
+   "meanings": {
+    "en": "ṇ + ṭ joined"
+   },
+   "audio": "ml/audio/0056.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: ഉണ്ട് uṇṭu — there is"
+  },
+  {
+   "id": 57,
+   "freqRank": 1603,
+   "category": "Conjunct",
+   "front": "ന്ന",
+   "roman": "nna",
+   "meanings": {
+    "en": "n + n joined"
+   },
+   "audio": "ml/audio/0057.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: എന്ന് ennu — that / said"
+  },
+  {
+   "id": 58,
+   "freqRank": 1604,
+   "category": "Conjunct",
+   "front": "പ്പ",
+   "roman": "ppa",
+   "meanings": {
+    "en": "p + p joined"
+   },
+   "audio": "ml/audio/0058.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: കാപ്പി kāppi — coffee"
+  },
+  {
+   "id": 59,
+   "freqRank": 1605,
+   "category": "Conjunct",
+   "front": "ത്ത",
+   "roman": "tta",
+   "meanings": {
+    "en": "t + t joined"
+   },
+   "audio": "ml/audio/0059.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: പത്ത് pattu — ten"
+  },
+  {
+   "id": 60,
+   "freqRank": 1606,
+   "category": "Conjunct",
+   "front": "ന്ത",
+   "roman": "nta",
+   "meanings": {
+    "en": "n + t joined"
+   },
+   "audio": "ml/audio/0060.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: എന്ത് entu — what"
+  },
+  {
+   "id": 61,
+   "freqRank": 1607,
+   "category": "Conjunct",
+   "front": "ങ്ങ",
+   "roman": "ṅṅa",
+   "meanings": {
+    "en": "ṅ + ṅ joined"
+   },
+   "audio": "ml/audio/0061.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: അങ്ങനെ aṅṅane — like that"
+  },
+  {
+   "id": 62,
+   "freqRank": 1608,
+   "category": "Conjunct",
+   "front": "ന്റ",
+   "roman": "nṟa",
+   "meanings": {
+    "en": "n + ṟ joined (very common)"
+   },
+   "audio": "ml/audio/0062.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:read"
+   ],
+   "note": "ex: എന്റെ ente — my"
+  },
+  {
+   "id": 63,
+   "freqRank": 1701,
+   "category": "Sound",
+   "front": "ഴ",
+   "roman": "zha",
+   "meanings": {
+    "en": "Curl tongue back toward the roof WITHOUT touching — like 's' in 'measure'."
+   },
+   "audio": "ml/audio/0063.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "In മഴ (rain), വഴി (way), ഏഴ് (seven). Not ज़ / र / ल."
+  },
+  {
+   "id": 64,
+   "freqRank": 1702,
+   "category": "Sound",
+   "front": "ത · ട · റ",
+   "roman": "ta · ṭa · ṟa",
+   "meanings": {
+    "en": "Three 't/r' types: ത on teeth (Hindi त), ട curled back (Hindi ट), റ hard ridge-r."
+   },
+   "audio": "ml/audio/0064.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "Hindi has the first two; റ (alveolar) is new."
+  },
+  {
+   "id": 65,
+   "freqRank": 1703,
+   "category": "Sound",
+   "front": "കാപ്പി · പത്ത്",
+   "roman": "kaap-pi · pat-tu",
+   "meanings": {
+    "en": "Doubled letters are HELD longer and change meaning."
+   },
+   "audio": "ml/audio/0065.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "കണ്ണ് kaṇṇu (eye) vs കാണ് kāṇ (see)."
+  },
+  {
+   "id": 66,
+   "freqRank": 1704,
+   "category": "Sound",
+   "front": "കലം · കാലം",
+   "roman": "kalam · kālam",
+   "meanings": {
+    "en": "Vowel LENGTH changes meaning. Hold long vowels."
+   },
+   "audio": "ml/audio/0066.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "കലം = pot · കാലം = time / season."
+  },
+  {
+   "id": 67,
+   "freqRank": 1705,
+   "category": "Sound",
+   "front": "ള · ല",
+   "roman": "ḷa · la",
+   "meanings": {
+    "en": "ള = retroflex L (curl tongue) · ല = plain L."
+   },
+   "audio": "ml/audio/0067.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "വെള്ളം veḷḷam (water) uses ള."
+  },
+  {
+   "id": 68,
+   "freqRank": 1,
+   "category": "Greeting",
+   "front": "നമസ്കാരം",
+   "roman": "namaskāram",
+   "meanings": {
+    "en": "hello / greetings",
+    "hi": "नमस्ते (namaste)",
+    "pa": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ (sat srī akāl)"
+   },
+   "audio": "ml/audio/0068.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ],
+   "note": "formal; casual: halō",
+   "examples": [
+    {
+     "ml": "ചേച്ചി, നമസ്കാരം!",
+     "en": "Hello, sister!"
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "freqRank": 2,
+   "category": "Greeting",
+   "front": "നന്ദി",
+   "roman": "nandi",
+   "meanings": {
+    "en": "thank you",
+    "hi": "धन्यवाद (dhanyavād)",
+    "pa": "ਧੰਨਵਾਦ (dhannvād)"
+   },
+   "audio": "ml/audio/0069.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ],
+   "examples": [
+    {
+     "ml": "വളരെ നന്ദി!",
+     "en": "Thank you very much!"
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "freqRank": 3,
+   "category": "Greeting",
+   "front": "ദയവായി",
+   "roman": "dayavāyi",
+   "meanings": {
+    "en": "please",
+    "hi": "कृपया (kripayā)",
+    "pa": "ਕਿਰਪਾ ਕਰਕੇ (kirpā karke)"
+   },
+   "audio": "ml/audio/0070.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 71,
+   "freqRank": 4,
+   "category": "Greeting",
+   "front": "ക്ഷമിക്കണം",
+   "roman": "kṣamikkaṇam",
+   "meanings": {
+    "en": "sorry / excuse me",
+    "hi": "माफ़ कीजिए (māf kījie)",
+    "pa": "ਮਾਫ਼ ਕਰੋ (māf karo)"
+   },
+   "audio": "ml/audio/0071.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 72,
+   "freqRank": 5,
+   "category": "Greeting",
+   "front": "അതെ",
+   "roman": "ate",
+   "meanings": {
+    "en": "yes",
+    "hi": "हाँ (hāṁ)",
+    "pa": "ਹਾਂ (hāṁ)"
+   },
+   "audio": "ml/audio/0072.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 73,
+   "freqRank": 6,
+   "category": "Greeting",
+   "front": "അല്ല",
+   "roman": "alla",
+   "meanings": {
+    "en": "no (not so)",
+    "hi": "नहीं (nahīṁ)",
+    "pa": "ਨਹੀਂ (nahīṁ)"
+   },
+   "audio": "ml/audio/0073.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ],
+   "note": "denies identity: 'is not'"
+  },
+  {
+   "id": 74,
+   "freqRank": 7,
+   "category": "Greeting",
+   "front": "ഇല്ല",
+   "roman": "illa",
+   "meanings": {
+    "en": "no / there isn't",
+    "hi": "नहीं (nahīṁ)",
+    "pa": "ਨਹੀਂ (nahīṁ)"
+   },
+   "audio": "ml/audio/0074.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ],
+   "note": "denies existence / having"
+  },
+  {
+   "id": 75,
+   "freqRank": 8,
+   "category": "Greeting",
+   "front": "ശരി",
+   "roman": "śari",
+   "meanings": {
+    "en": "okay / fine",
+    "hi": "ठीक है (ṭhīk hai)",
+    "pa": "ਠੀਕ ਹੈ (ṭhīk hai)"
+   },
+   "audio": "ml/audio/0075.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ],
+   "examples": [
+    {
+     "ml": "ശരി, നന്ദി!",
+     "en": "Okay, thanks!"
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "freqRank": 9,
+   "category": "Greeting",
+   "front": "സ്വാഗതം",
+   "roman": "svāgatham",
+   "meanings": {
+    "en": "welcome",
+    "hi": "स्वागत (svāgat)",
+    "pa": "ਜੀ ਆਇਆਂ ਨੂੰ (jī āiāṁ nūṁ)"
+   },
+   "audio": "ml/audio/0076.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 77,
+   "freqRank": 201,
+   "category": "Question",
+   "front": "എന്ത്",
+   "roman": "entu",
+   "meanings": {
+    "en": "what",
+    "hi": "क्या (kyā)",
+    "pa": "ਕੀ (kī)"
+   },
+   "audio": "ml/audio/0077.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 78,
+   "freqRank": 202,
+   "category": "Question",
+   "front": "എവിടെ",
+   "roman": "evide",
+   "meanings": {
+    "en": "where",
+    "hi": "कहाँ (kahāṁ)",
+    "pa": "ਕਿੱਥੇ (kitthe)"
+   },
+   "audio": "ml/audio/0078.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ],
+   "examples": [
+    {
+     "ml": "കട എവിടെ?",
+     "en": "Where is the shop?"
+    }
+   ]
+  },
+  {
+   "id": 79,
+   "freqRank": 203,
+   "category": "Question",
+   "front": "എപ്പോൾ",
+   "roman": "eppōḷ",
+   "meanings": {
+    "en": "when",
+    "hi": "कब (kab)",
+    "pa": "ਕਦੋਂ (kadoṁ)"
+   },
+   "audio": "ml/audio/0079.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 80,
+   "freqRank": 204,
+   "category": "Question",
+   "front": "ആര്",
+   "roman": "āru",
+   "meanings": {
+    "en": "who",
+    "hi": "कौन (kaun)",
+    "pa": "ਕੌਣ (kauṇ)"
+   },
+   "audio": "ml/audio/0080.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 81,
+   "freqRank": 205,
+   "category": "Question",
+   "front": "എന്തുകൊണ്ട്",
+   "roman": "entukoṇṭu",
+   "meanings": {
+    "en": "why",
+    "hi": "क्यों (kyoṁ)",
+    "pa": "ਕਿਉਂ (kiuṁ)"
+   },
+   "audio": "ml/audio/0081.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 82,
+   "freqRank": 206,
+   "category": "Question",
+   "front": "എങ്ങനെ",
+   "roman": "eṅṅane",
+   "meanings": {
+    "en": "how",
+    "hi": "कैसे (kaise)",
+    "pa": "ਕਿਵੇਂ (kiveṁ)"
+   },
+   "audio": "ml/audio/0082.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 83,
+   "freqRank": 207,
+   "category": "Question",
+   "front": "എത്ര",
+   "roman": "etra",
+   "meanings": {
+    "en": "how much / many",
+    "hi": "कितना (kitnā)",
+    "pa": "ਕਿੰਨਾ (kinnā)"
+   },
+   "audio": "ml/audio/0083.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ],
+   "examples": [
+    {
+     "ml": "ഇത് എത്രയാ?",
+     "en": "How much is this?"
+    }
+   ]
+  },
+  {
+   "id": 84,
+   "freqRank": 208,
+   "category": "Question",
+   "front": "ഏത്",
+   "roman": "ētu",
+   "meanings": {
+    "en": "which",
+    "hi": "कौन सा (kaun sā)",
+    "pa": "ਕਿਹੜਾ (kihṛā)"
+   },
+   "audio": "ml/audio/0084.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 85,
+   "freqRank": 301,
+   "category": "Pronoun",
+   "front": "ഞാൻ",
+   "roman": "njān",
+   "meanings": {
+    "en": "I",
+    "hi": "मैं (maiṁ)",
+    "pa": "ਮੈਂ (maiṁ)"
+   },
+   "audio": "ml/audio/0085.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 86,
+   "freqRank": 302,
+   "category": "Pronoun",
+   "front": "നീ",
+   "roman": "nī",
+   "meanings": {
+    "en": "you (informal)",
+    "hi": "तू (tū)",
+    "pa": "ਤੂੰ (tūṁ)"
+   },
+   "audio": "ml/audio/0086.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 87,
+   "freqRank": 303,
+   "category": "Pronoun",
+   "front": "നിങ്ങൾ",
+   "roman": "niṅṅaḷ",
+   "meanings": {
+    "en": "you (formal / plural)",
+    "hi": "आप (āp)",
+    "pa": "ਤੁਸੀਂ (tusīṁ)"
+   },
+   "audio": "ml/audio/0087.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 88,
+   "freqRank": 304,
+   "category": "Pronoun",
+   "front": "അവൻ",
+   "roman": "avan",
+   "meanings": {
+    "en": "he (informal)",
+    "hi": "वह (vah)",
+    "pa": "ਉਹ (uh)"
+   },
+   "audio": "ml/audio/0088.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 89,
+   "freqRank": 305,
+   "category": "Pronoun",
+   "front": "അവൾ",
+   "roman": "avaḷ",
+   "meanings": {
+    "en": "she (informal)",
+    "hi": "वह (vah)",
+    "pa": "ਉਹ (uh)"
+   },
+   "audio": "ml/audio/0089.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 90,
+   "freqRank": 306,
+   "category": "Pronoun",
+   "front": "അവർ",
+   "roman": "avar",
+   "meanings": {
+    "en": "they / he-she (polite)",
+    "hi": "वे (ve)",
+    "pa": "ਉਹ (uh)"
+   },
+   "audio": "ml/audio/0090.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 91,
+   "freqRank": 307,
+   "category": "Pronoun",
+   "front": "നമ്മൾ",
+   "roman": "nammaḷ",
+   "meanings": {
+    "en": "we (incl. listener)",
+    "hi": "हम (ham)",
+    "pa": "ਅਸੀਂ (asīṁ)"
+   },
+   "audio": "ml/audio/0091.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 92,
+   "freqRank": 308,
+   "category": "Pronoun",
+   "front": "ഞങ്ങൾ",
+   "roman": "njaṅṅaḷ",
+   "meanings": {
+    "en": "we (excl. listener)",
+    "hi": "हम (ham)",
+    "pa": "ਅਸੀਂ (asīṁ)"
+   },
+   "audio": "ml/audio/0092.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 93,
+   "freqRank": 309,
+   "category": "Pronoun",
+   "front": "ഇത്",
+   "roman": "itu",
+   "meanings": {
+    "en": "this",
+    "hi": "यह (yah)",
+    "pa": "ਇਹ (ih)"
+   },
+   "audio": "ml/audio/0093.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 94,
+   "freqRank": 310,
+   "category": "Pronoun",
+   "front": "അത്",
+   "roman": "atu",
+   "meanings": {
+    "en": "that",
+    "hi": "वह (vah)",
+    "pa": "ਉਹ (uh)"
+   },
+   "audio": "ml/audio/0094.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:greet",
+    "survival"
+   ]
+  },
+  {
+   "id": 95,
+   "freqRank": 401,
+   "category": "Number",
+   "front": "ഒന്ന്",
+   "roman": "onnu",
+   "meanings": {
+    "en": "1",
+    "hi": "एक (ek)",
+    "pa": "ਇੱਕ (ikk)"
+   },
+   "audio": "ml/audio/0095.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 96,
+   "freqRank": 402,
+   "category": "Number",
+   "front": "രണ്ട്",
+   "roman": "raṇṭu",
+   "meanings": {
+    "en": "2",
+    "hi": "दो (do)",
+    "pa": "ਦੋ (do)"
+   },
+   "audio": "ml/audio/0096.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 97,
+   "freqRank": 403,
+   "category": "Number",
+   "front": "മൂന്ന്",
+   "roman": "mūnnu",
+   "meanings": {
+    "en": "3",
+    "hi": "तीन (tīn)",
+    "pa": "ਤਿੰਨ (tinn)"
+   },
+   "audio": "ml/audio/0097.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 98,
+   "freqRank": 404,
+   "category": "Number",
+   "front": "നാല്",
+   "roman": "nālu",
+   "meanings": {
+    "en": "4",
+    "hi": "चार (chār)",
+    "pa": "ਚਾਰ (chār)"
+   },
+   "audio": "ml/audio/0098.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 99,
+   "freqRank": 405,
+   "category": "Number",
+   "front": "അഞ്ച്",
+   "roman": "añcu",
+   "meanings": {
+    "en": "5",
+    "hi": "पाँच (pāṁc)",
+    "pa": "ਪੰਜ (panj)"
+   },
+   "audio": "ml/audio/0099.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 100,
+   "freqRank": 406,
+   "category": "Number",
+   "front": "ആറ്",
+   "roman": "āṟu",
+   "meanings": {
+    "en": "6",
+    "hi": "छह (chah)",
+    "pa": "ਛੇ (chhe)"
+   },
+   "audio": "ml/audio/0100.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 101,
+   "freqRank": 407,
+   "category": "Number",
+   "front": "ഏഴ്",
+   "roman": "ēzhu",
+   "meanings": {
+    "en": "7",
+    "hi": "सात (sāt)",
+    "pa": "ਸੱਤ (satt)"
+   },
+   "audio": "ml/audio/0101.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 102,
+   "freqRank": 408,
+   "category": "Number",
+   "front": "എട്ട്",
+   "roman": "eṭṭu",
+   "meanings": {
+    "en": "8",
+    "hi": "आठ (āṭh)",
+    "pa": "ਅੱਠ (aṭṭh)"
+   },
+   "audio": "ml/audio/0102.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 103,
+   "freqRank": 409,
+   "category": "Number",
+   "front": "ഒമ്പത്",
+   "roman": "ompatu",
+   "meanings": {
+    "en": "9",
+    "hi": "नौ (nau)",
+    "pa": "ਨੌਂ (nauṁ)"
+   },
+   "audio": "ml/audio/0103.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 104,
+   "freqRank": 410,
+   "category": "Number",
+   "front": "പത്ത്",
+   "roman": "pattu",
+   "meanings": {
+    "en": "10",
+    "hi": "दस (das)",
+    "pa": "ਦਸ (das)"
+   },
+   "audio": "ml/audio/0104.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 105,
+   "freqRank": 411,
+   "category": "Number",
+   "front": "പതിനൊന്ന്",
+   "roman": "patinonnu",
+   "meanings": {
+    "en": "11",
+    "hi": "ग्यारह (gyārah)",
+    "pa": "ਗਿਆਰਾਂ (giārāṁ)"
+   },
+   "audio": "ml/audio/0105.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 106,
+   "freqRank": 412,
+   "category": "Number",
+   "front": "പന്ത്രണ്ട്",
+   "roman": "pantraṇṭu",
+   "meanings": {
+    "en": "12",
+    "hi": "बारह (bārah)",
+    "pa": "ਬਾਰਾਂ (bārāṁ)"
+   },
+   "audio": "ml/audio/0106.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 107,
+   "freqRank": 413,
+   "category": "Number",
+   "front": "പതിമൂന്ന്",
+   "roman": "patimūnnu",
+   "meanings": {
+    "en": "13",
+    "hi": "तेरह (terah)",
+    "pa": "ਤੇਰਾਂ (terāṁ)"
+   },
+   "audio": "ml/audio/0107.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 108,
+   "freqRank": 414,
+   "category": "Number",
+   "front": "പതിനാല്",
+   "roman": "patinālu",
+   "meanings": {
+    "en": "14",
+    "hi": "चौदह (caudah)",
+    "pa": "ਚੌਦਾਂ (caudāṁ)"
+   },
+   "audio": "ml/audio/0108.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 109,
+   "freqRank": 415,
+   "category": "Number",
+   "front": "പതിനഞ്ച്",
+   "roman": "patinañcu",
+   "meanings": {
+    "en": "15",
+    "hi": "पंद्रह (pandrah)",
+    "pa": "ਪੰਦਰਾਂ (pandrāṁ)"
+   },
+   "audio": "ml/audio/0109.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 110,
+   "freqRank": 416,
+   "category": "Number",
+   "front": "പതിനാറ്",
+   "roman": "patināṟu",
+   "meanings": {
+    "en": "16",
+    "hi": "सोलह (solah)",
+    "pa": "ਸੋਲਾਂ (solāṁ)"
+   },
+   "audio": "ml/audio/0110.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 111,
+   "freqRank": 417,
+   "category": "Number",
+   "front": "പതിനേഴ്",
+   "roman": "patinēzhu",
+   "meanings": {
+    "en": "17",
+    "hi": "सत्रह (satrah)",
+    "pa": "ਸਤਾਰਾਂ (satārāṁ)"
+   },
+   "audio": "ml/audio/0111.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 112,
+   "freqRank": 418,
+   "category": "Number",
+   "front": "പതിനെട്ട്",
+   "roman": "patineṭṭu",
+   "meanings": {
+    "en": "18",
+    "hi": "अठारह (aṭhārah)",
+    "pa": "ਅਠਾਰਾਂ (aṭhārāṁ)"
+   },
+   "audio": "ml/audio/0112.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 113,
+   "freqRank": 419,
+   "category": "Number",
+   "front": "പത്തൊമ്പത്",
+   "roman": "pattompatu",
+   "meanings": {
+    "en": "19",
+    "hi": "उन्नीस (unnīs)",
+    "pa": "ਉੱਨੀ (unnī)"
+   },
+   "audio": "ml/audio/0113.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 114,
+   "freqRank": 420,
+   "category": "Number",
+   "front": "ഇരുപത്",
+   "roman": "irupatu",
+   "meanings": {
+    "en": "20",
+    "hi": "बीस (bīs)",
+    "pa": "ਵੀਹ (vīh)"
+   },
+   "audio": "ml/audio/0114.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 115,
+   "freqRank": 421,
+   "category": "Number",
+   "front": "മുപ്പത്",
+   "roman": "muppatu",
+   "meanings": {
+    "en": "30",
+    "hi": "तीस (tīs)",
+    "pa": "ਤੀਹ (tīh)"
+   },
+   "audio": "ml/audio/0115.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 116,
+   "freqRank": 422,
+   "category": "Number",
+   "front": "നാല്പത്",
+   "roman": "nālpatu",
+   "meanings": {
+    "en": "40",
+    "hi": "चालीस (cālīs)",
+    "pa": "ਚਾਲੀ (cālī)"
+   },
+   "audio": "ml/audio/0116.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 117,
+   "freqRank": 423,
+   "category": "Number",
+   "front": "അമ്പത്",
+   "roman": "ampatu",
+   "meanings": {
+    "en": "50",
+    "hi": "पचास (pacās)",
+    "pa": "ਪੰਜਾਹ (panjāh)"
+   },
+   "audio": "ml/audio/0117.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 118,
+   "freqRank": 424,
+   "category": "Number",
+   "front": "നൂറ്",
+   "roman": "nūṟu",
+   "meanings": {
+    "en": "100",
+    "hi": "सौ (sau)",
+    "pa": "ਸੌ (sau)"
+   },
+   "audio": "ml/audio/0118.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 119,
+   "freqRank": 425,
+   "category": "Number",
+   "front": "ആയിരം",
+   "roman": "āyiram",
+   "meanings": {
+    "en": "1000",
+    "hi": "हज़ार (hazār)",
+    "pa": "ਹਜ਼ਾਰ (hazār)"
+   },
+   "audio": "ml/audio/0119.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 120,
+   "freqRank": 1001,
+   "category": "Family",
+   "front": "അമ്മ",
+   "roman": "amma",
+   "meanings": {
+    "en": "mother",
+    "hi": "माँ (māṁ)",
+    "pa": "ਮਾਂ (māṁ)"
+   },
+   "audio": "ml/audio/0120.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 121,
+   "freqRank": 1002,
+   "category": "Family",
+   "front": "അച്ഛൻ",
+   "roman": "achchan",
+   "meanings": {
+    "en": "father",
+    "hi": "पिता (pitā)",
+    "pa": "ਪਿਤਾ (pitā)"
+   },
+   "audio": "ml/audio/0121.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 122,
+   "freqRank": 1003,
+   "category": "Family",
+   "front": "ചേട്ടൻ",
+   "roman": "chēṭṭan",
+   "meanings": {
+    "en": "elder brother",
+    "hi": "बड़ा भाई (baṛā bhāī)",
+    "pa": "ਵੱਡਾ ਭਰਾ (vaḍḍā bharā)"
+   },
+   "audio": "ml/audio/0122.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 123,
+   "freqRank": 1004,
+   "category": "Family",
+   "front": "അനിയൻ",
+   "roman": "aniyan",
+   "meanings": {
+    "en": "younger brother",
+    "hi": "छोटा भाई (choṭā bhāī)",
+    "pa": "ਛੋਟਾ ਭਰਾ (choṭā bharā)"
+   },
+   "audio": "ml/audio/0123.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 124,
+   "freqRank": 1005,
+   "category": "Family",
+   "front": "ചേച്ചി",
+   "roman": "chēchchi",
+   "meanings": {
+    "en": "elder sister",
+    "hi": "बड़ी बहन (baṛī bahan)",
+    "pa": "ਵੱਡੀ ਭੈਣ (vaḍḍī bhaiṇ)"
+   },
+   "audio": "ml/audio/0124.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 125,
+   "freqRank": 1006,
+   "category": "Family",
+   "front": "അനിയത്തി",
+   "roman": "aniyatti",
+   "meanings": {
+    "en": "younger sister",
+    "hi": "छोटी बहन (choṭī bahan)",
+    "pa": "ਛੋਟੀ ਭੈਣ (choṭī bhaiṇ)"
+   },
+   "audio": "ml/audio/0125.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 126,
+   "freqRank": 1007,
+   "category": "Family",
+   "front": "സഹോദരൻ",
+   "roman": "sahōdaran",
+   "meanings": {
+    "en": "brother (general)",
+    "hi": "भाई (bhāī)",
+    "pa": "ਭਰਾ (bharā)"
+   },
+   "audio": "ml/audio/0126.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 127,
+   "freqRank": 1008,
+   "category": "Family",
+   "front": "സഹോദരി",
+   "roman": "sahōdari",
+   "meanings": {
+    "en": "sister (general)",
+    "hi": "बहन (bahan)",
+    "pa": "ਭੈਣ (bhaiṇ)"
+   },
+   "audio": "ml/audio/0127.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 128,
+   "freqRank": 1009,
+   "category": "Family",
+   "front": "മകൻ",
+   "roman": "makan",
+   "meanings": {
+    "en": "son",
+    "hi": "बेटा (beṭā)",
+    "pa": "ਪੁੱਤਰ (puttar)"
+   },
+   "audio": "ml/audio/0128.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 129,
+   "freqRank": 1010,
+   "category": "Family",
+   "front": "മകൾ",
+   "roman": "makaḷ",
+   "meanings": {
+    "en": "daughter",
+    "hi": "बेटी (beṭī)",
+    "pa": "ਧੀ (dhī)"
+   },
+   "audio": "ml/audio/0129.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 130,
+   "freqRank": 1011,
+   "category": "Family",
+   "front": "ഭർത്താവ്",
+   "roman": "bharttāvu",
+   "meanings": {
+    "en": "husband",
+    "hi": "पति (pati)",
+    "pa": "ਪਤੀ (patī)"
+   },
+   "audio": "ml/audio/0130.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 131,
+   "freqRank": 1012,
+   "category": "Family",
+   "front": "ഭാര്യ",
+   "roman": "bhārya",
+   "meanings": {
+    "en": "wife",
+    "hi": "पत्नी (patnī)",
+    "pa": "ਪਤਨੀ (patnī)"
+   },
+   "audio": "ml/audio/0131.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 132,
+   "freqRank": 1013,
+   "category": "Family",
+   "front": "കുടുംബം",
+   "roman": "kuṭumbam",
+   "meanings": {
+    "en": "family",
+    "hi": "परिवार (parivār)",
+    "pa": "ਪਰਿਵਾਰ (parivār)"
+   },
+   "audio": "ml/audio/0132.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:family"
+   ]
+  },
+  {
+   "id": 133,
+   "freqRank": 501,
+   "category": "Food",
+   "front": "വെള്ളം",
+   "roman": "veḷḷam",
+   "meanings": {
+    "en": "water",
+    "hi": "पानी (pānī)",
+    "pa": "ਪਾਣੀ (pāṇī)"
+   },
+   "audio": "ml/audio/0133.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ],
+   "examples": [
+    {
+     "ml": "എനിക്ക് വെള്ളം വേണം",
+     "en": "I want water"
+    }
+   ]
+  },
+  {
+   "id": 134,
+   "freqRank": 502,
+   "category": "Food",
+   "front": "ചോറ്",
+   "roman": "chōṟu",
+   "meanings": {
+    "en": "cooked rice",
+    "hi": "चावल (cāval)",
+    "pa": "ਚੌਲ (caul)"
+   },
+   "audio": "ml/audio/0134.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 135,
+   "freqRank": 503,
+   "category": "Food",
+   "front": "അരി",
+   "roman": "ari",
+   "meanings": {
+    "en": "raw rice",
+    "hi": "चावल (cāval)",
+    "pa": "ਚੌਲ (caul)"
+   },
+   "audio": "ml/audio/0135.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 136,
+   "freqRank": 504,
+   "category": "Food",
+   "front": "ചായ",
+   "roman": "chāya",
+   "meanings": {
+    "en": "tea",
+    "hi": "चाय (cāy)",
+    "pa": "ਚਾਹ (cāh)"
+   },
+   "audio": "ml/audio/0136.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ],
+   "examples": [
+    {
+     "ml": "ഒരു ചായ വേണം",
+     "en": "One tea, please"
+    }
+   ]
+  },
+  {
+   "id": 137,
+   "freqRank": 505,
+   "category": "Food",
+   "front": "കാപ്പി",
+   "roman": "kāppi",
+   "meanings": {
+    "en": "coffee",
+    "hi": "कॉफ़ी (kŏfī)",
+    "pa": "ਕੌਫ਼ੀ (kŏfī)"
+   },
+   "audio": "ml/audio/0137.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 138,
+   "freqRank": 506,
+   "category": "Food",
+   "front": "പാല്",
+   "roman": "pālu",
+   "meanings": {
+    "en": "milk",
+    "hi": "दूध (dūdh)",
+    "pa": "ਦੁੱਧ (duddh)"
+   },
+   "audio": "ml/audio/0138.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 139,
+   "freqRank": 507,
+   "category": "Food",
+   "front": "ഭക്ഷണം",
+   "roman": "bhakṣaṇam",
+   "meanings": {
+    "en": "food",
+    "hi": "खाना (khānā)",
+    "pa": "ਖਾਣਾ (khāṇā)"
+   },
+   "audio": "ml/audio/0139.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 140,
+   "freqRank": 508,
+   "category": "Food",
+   "front": "മീൻ",
+   "roman": "mīn",
+   "meanings": {
+    "en": "fish",
+    "hi": "मछली (machlī)",
+    "pa": "ਮੱਛੀ (machhī)"
+   },
+   "audio": "ml/audio/0140.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 141,
+   "freqRank": 509,
+   "category": "Food",
+   "front": "പച്ചക്കറി",
+   "roman": "pachchakkaṟi",
+   "meanings": {
+    "en": "vegetable",
+    "hi": "सब्ज़ी (sabzī)",
+    "pa": "ਸਬਜ਼ੀ (sabzī)"
+   },
+   "audio": "ml/audio/0141.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 142,
+   "freqRank": 510,
+   "category": "Food",
+   "front": "മുട്ട",
+   "roman": "muṭṭa",
+   "meanings": {
+    "en": "egg",
+    "hi": "अंडा (aṇḍā)",
+    "pa": "ਆਂਡਾ (āṇḍā)"
+   },
+   "audio": "ml/audio/0142.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 143,
+   "freqRank": 511,
+   "category": "Food",
+   "front": "ഇറച്ചി",
+   "roman": "iṟachchi",
+   "meanings": {
+    "en": "meat",
+    "hi": "मांस (māṁs)",
+    "pa": "ਮਾਸ (mās)"
+   },
+   "audio": "ml/audio/0143.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 144,
+   "freqRank": 512,
+   "category": "Food",
+   "front": "ദോശ",
+   "roman": "dōśa",
+   "meanings": {
+    "en": "dosa (rice crêpe)",
+    "hi": "डोसा (ḍosā)",
+    "pa": "ਡੋਸਾ (ḍosā)"
+   },
+   "audio": "ml/audio/0144.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 145,
+   "freqRank": 513,
+   "category": "Food",
+   "front": "പുട്ട്",
+   "roman": "puṭṭu",
+   "meanings": {
+    "en": "puttu (steamed rice cake)",
+    "hi": "पुट्टू (puṭṭū)",
+    "pa": "ਪੁੱਟੂ (puṭṭū)"
+   },
+   "audio": "ml/audio/0145.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 146,
+   "freqRank": 514,
+   "category": "Food",
+   "front": "സാമ്പാർ",
+   "roman": "sāmbār",
+   "meanings": {
+    "en": "sambar (lentil stew)",
+    "hi": "सांभर (sāmbhar)",
+    "pa": "ਸਾਂਬਰ (sāmbar)"
+   },
+   "audio": "ml/audio/0146.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:food",
+    "survival"
+   ]
+  },
+  {
+   "id": 147,
+   "freqRank": 801,
+   "category": "Verb",
+   "front": "പോകുക",
+   "roman": "pōkuka",
+   "meanings": {
+    "en": "to go",
+    "hi": "जाना (jānā)",
+    "pa": "ਜਾਣਾ (jāṇā)"
+   },
+   "audio": "ml/audio/0147.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "pōkunnu · pōyi · pōkum"
+  },
+  {
+   "id": 148,
+   "freqRank": 802,
+   "category": "Verb",
+   "front": "വരുക",
+   "roman": "varuka",
+   "meanings": {
+    "en": "to come",
+    "hi": "आना (ānā)",
+    "pa": "ਆਉਣਾ (āuṇā)"
+   },
+   "audio": "ml/audio/0148.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "varunnu · vannu · varum"
+  },
+  {
+   "id": 149,
+   "freqRank": 803,
+   "category": "Verb",
+   "front": "കഴിക്കുക",
+   "roman": "kazhikkuka",
+   "meanings": {
+    "en": "to eat",
+    "hi": "खाना (khānā)",
+    "pa": "ਖਾਣਾ (khāṇā)"
+   },
+   "audio": "ml/audio/0149.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "kazhikkunnu · kazhichu"
+  },
+  {
+   "id": 150,
+   "freqRank": 804,
+   "category": "Verb",
+   "front": "കുടിക്കുക",
+   "roman": "kuṭikkuka",
+   "meanings": {
+    "en": "to drink",
+    "hi": "पीना (pīnā)",
+    "pa": "ਪੀਣਾ (pīṇā)"
+   },
+   "audio": "ml/audio/0150.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 151,
+   "freqRank": 805,
+   "category": "Verb",
+   "front": "ചെയ്യുക",
+   "roman": "cheyyuka",
+   "meanings": {
+    "en": "to do",
+    "hi": "करना (karnā)",
+    "pa": "ਕਰਨਾ (karnā)"
+   },
+   "audio": "ml/audio/0151.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "cheyyunnu · cheytu"
+  },
+  {
+   "id": 152,
+   "freqRank": 806,
+   "category": "Verb",
+   "front": "വേണം",
+   "roman": "vēṇam",
+   "meanings": {
+    "en": "want / need",
+    "hi": "चाहिए (cāhie)",
+    "pa": "ਚਾਹੀਦਾ (cāhīdā)"
+   },
+   "audio": "ml/audio/0152.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "neg: വേണ്ട vēṇḍa",
+   "examples": [
+    {
+     "ml": "എനിക്ക് ചോറ് വേണം",
+     "en": "I want rice"
+    }
+   ]
+  },
+  {
+   "id": 153,
+   "freqRank": 807,
+   "category": "Verb",
+   "front": "തരുക",
+   "roman": "taruka",
+   "meanings": {
+    "en": "to give (to me)",
+    "hi": "देना (denā)",
+    "pa": "ਦੇਣਾ (deṇā)"
+   },
+   "audio": "ml/audio/0153.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 154,
+   "freqRank": 808,
+   "category": "Verb",
+   "front": "എടുക്കുക",
+   "roman": "eṭukkuka",
+   "meanings": {
+    "en": "to take",
+    "hi": "लेना (lenā)",
+    "pa": "ਲੈਣਾ (laiṇā)"
+   },
+   "audio": "ml/audio/0154.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 155,
+   "freqRank": 809,
+   "category": "Verb",
+   "front": "കാണുക",
+   "roman": "kāṇuka",
+   "meanings": {
+    "en": "to see",
+    "hi": "देखना (dekhnā)",
+    "pa": "ਦੇਖਣਾ (dekhṇā)"
+   },
+   "audio": "ml/audio/0155.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 156,
+   "freqRank": 810,
+   "category": "Verb",
+   "front": "അറിയുക",
+   "roman": "aṟiyuka",
+   "meanings": {
+    "en": "to know",
+    "hi": "जानना (jānnā)",
+    "pa": "ਜਾਣਨਾ (jāṇnā)"
+   },
+   "audio": "ml/audio/0156.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "aṟiyilla = don't know"
+  },
+  {
+   "id": 157,
+   "freqRank": 811,
+   "category": "Verb",
+   "front": "പറയുക",
+   "roman": "paṟayuka",
+   "meanings": {
+    "en": "to speak / say",
+    "hi": "बोलना (bolnā)",
+    "pa": "ਬੋਲਣਾ (bolṇā)"
+   },
+   "audio": "ml/audio/0157.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 158,
+   "freqRank": 812,
+   "category": "Verb",
+   "front": "ഉറങ്ങുക",
+   "roman": "uṟaṅṅuka",
+   "meanings": {
+    "en": "to sleep",
+    "hi": "सोना (sonā)",
+    "pa": "ਸੌਣਾ (sauṇā)"
+   },
+   "audio": "ml/audio/0158.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 159,
+   "freqRank": 813,
+   "category": "Verb",
+   "front": "ഇരിക്കുക",
+   "roman": "irikkuka",
+   "meanings": {
+    "en": "to sit",
+    "hi": "बैठना (baiṭhnā)",
+    "pa": "ਬੈਠਣਾ (baiṭhṇā)"
+   },
+   "audio": "ml/audio/0159.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 160,
+   "freqRank": 814,
+   "category": "Verb",
+   "front": "നിൽക്കുക",
+   "roman": "nilkkuka",
+   "meanings": {
+    "en": "to stand / stop",
+    "hi": "खड़ा होना (khaṛā honā)",
+    "pa": "ਖੜਨਾ (khaṛnā)"
+   },
+   "audio": "ml/audio/0160.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 161,
+   "freqRank": 815,
+   "category": "Verb",
+   "front": "ഇഷ്ടം",
+   "roman": "iṣṭam",
+   "meanings": {
+    "en": "liking (I like)",
+    "hi": "पसंद (pasand)",
+    "pa": "ਪਸੰਦ (pasand)"
+   },
+   "audio": "ml/audio/0161.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [],
+   "note": "enikku iṣṭam = I like"
+  },
+  {
+   "id": 162,
+   "freqRank": 1101,
+   "category": "Time",
+   "front": "ഇന്ന്",
+   "roman": "innu",
+   "meanings": {
+    "en": "today",
+    "hi": "आज (āj)",
+    "pa": "ਅੱਜ (ajj)"
+   },
+   "audio": "ml/audio/0162.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 163,
+   "freqRank": 1102,
+   "category": "Time",
+   "front": "നാളെ",
+   "roman": "nāḷe",
+   "meanings": {
+    "en": "tomorrow",
+    "hi": "कल (kal)",
+    "pa": "ਕੱਲ੍ਹ (kallh)"
+   },
+   "audio": "ml/audio/0163.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 164,
+   "freqRank": 1103,
+   "category": "Time",
+   "front": "ഇന്നലെ",
+   "roman": "innale",
+   "meanings": {
+    "en": "yesterday",
+    "hi": "कल (kal)",
+    "pa": "ਕੱਲ੍ਹ (kallh)"
+   },
+   "audio": "ml/audio/0164.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 165,
+   "freqRank": 1104,
+   "category": "Time",
+   "front": "ഇപ്പോൾ",
+   "roman": "ippōḷ",
+   "meanings": {
+    "en": "now",
+    "hi": "अभी (abhī)",
+    "pa": "ਹੁਣ (huṇ)"
+   },
+   "audio": "ml/audio/0165.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 166,
+   "freqRank": 1105,
+   "category": "Time",
+   "front": "ദിവസം",
+   "roman": "divasam",
+   "meanings": {
+    "en": "day",
+    "hi": "दिन (din)",
+    "pa": "ਦਿਨ (din)"
+   },
+   "audio": "ml/audio/0166.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 167,
+   "freqRank": 1106,
+   "category": "Time",
+   "front": "രാത്രി",
+   "roman": "rātri",
+   "meanings": {
+    "en": "night",
+    "hi": "रात (rāt)",
+    "pa": "ਰਾਤ (rāt)"
+   },
+   "audio": "ml/audio/0167.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 168,
+   "freqRank": 1107,
+   "category": "Time",
+   "front": "രാവിലെ",
+   "roman": "rāvile",
+   "meanings": {
+    "en": "morning",
+    "hi": "सुबह (subah)",
+    "pa": "ਸਵੇਰ (saver)"
+   },
+   "audio": "ml/audio/0168.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 169,
+   "freqRank": 1108,
+   "category": "Time",
+   "front": "വൈകുന്നേരം",
+   "roman": "vaikunnēram",
+   "meanings": {
+    "en": "evening",
+    "hi": "शाम (śām)",
+    "pa": "ਸ਼ਾਮ (śām)"
+   },
+   "audio": "ml/audio/0169.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 170,
+   "freqRank": 1109,
+   "category": "Time",
+   "front": "ഞായറാഴ്ച",
+   "roman": "njāyaṟāzhcha",
+   "meanings": {
+    "en": "Sunday",
+    "hi": "रविवार (ravivār)",
+    "pa": "ਐਤਵਾਰ (aitvār)"
+   },
+   "audio": "ml/audio/0170.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 171,
+   "freqRank": 1110,
+   "category": "Time",
+   "front": "തിങ്കളാഴ്ച",
+   "roman": "tiṅkaḷāzhcha",
+   "meanings": {
+    "en": "Monday",
+    "hi": "सोमवार (somvār)",
+    "pa": "ਸੋਮਵਾਰ (somvār)"
+   },
+   "audio": "ml/audio/0171.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 172,
+   "freqRank": 1111,
+   "category": "Time",
+   "front": "ചൊവ്വാഴ്ച",
+   "roman": "chovvāzhcha",
+   "meanings": {
+    "en": "Tuesday",
+    "hi": "मंगलवार (maṅgalvār)",
+    "pa": "ਮੰਗਲਵਾਰ (maṅgalvār)"
+   },
+   "audio": "ml/audio/0172.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 173,
+   "freqRank": 1112,
+   "category": "Time",
+   "front": "ബുധനാഴ്ച",
+   "roman": "budhanāzhcha",
+   "meanings": {
+    "en": "Wednesday",
+    "hi": "बुधवार (budhvār)",
+    "pa": "ਬੁੱਧਵਾਰ (buddhvār)"
+   },
+   "audio": "ml/audio/0173.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 174,
+   "freqRank": 1113,
+   "category": "Time",
+   "front": "വ്യാഴാഴ്ച",
+   "roman": "vyāzhāzhcha",
+   "meanings": {
+    "en": "Thursday",
+    "hi": "गुरुवार (guruvār)",
+    "pa": "ਵੀਰਵਾਰ (vīrvār)"
+   },
+   "audio": "ml/audio/0174.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 175,
+   "freqRank": 1114,
+   "category": "Time",
+   "front": "വെള്ളിയാഴ്ച",
+   "roman": "veḷḷiyāzhcha",
+   "meanings": {
+    "en": "Friday",
+    "hi": "शुक्रवार (śukravār)",
+    "pa": "ਸ਼ੁੱਕਰਵਾਰ (śukkarvār)"
+   },
+   "audio": "ml/audio/0175.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 176,
+   "freqRank": 1115,
+   "category": "Time",
+   "front": "ശനിയാഴ്ച",
+   "roman": "śaniyāzhcha",
+   "meanings": {
+    "en": "Saturday",
+    "hi": "शनिवार (śanivār)",
+    "pa": "ਸ਼ਨੀਵਾਰ (śanīvār)"
+   },
+   "audio": "ml/audio/0176.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:chat"
+   ]
+  },
+  {
+   "id": 177,
+   "freqRank": 1201,
+   "category": "Adjective",
+   "front": "നല്ല",
+   "roman": "nalla",
+   "meanings": {
+    "en": "good",
+    "hi": "अच्छा (acchā)",
+    "pa": "ਚੰਗਾ (caṅgā)"
+   },
+   "audio": "ml/audio/0177.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 178,
+   "freqRank": 1202,
+   "category": "Adjective",
+   "front": "ചീത്ത",
+   "roman": "chītta",
+   "meanings": {
+    "en": "bad",
+    "hi": "बुरा (burā)",
+    "pa": "ਮਾੜਾ (māṛā)"
+   },
+   "audio": "ml/audio/0178.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 179,
+   "freqRank": 1203,
+   "category": "Adjective",
+   "front": "വലിയ",
+   "roman": "valiya",
+   "meanings": {
+    "en": "big",
+    "hi": "बड़ा (baṛā)",
+    "pa": "ਵੱਡਾ (vaḍḍā)"
+   },
+   "audio": "ml/audio/0179.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 180,
+   "freqRank": 1204,
+   "category": "Adjective",
+   "front": "ചെറിയ",
+   "roman": "cheṟiya",
+   "meanings": {
+    "en": "small",
+    "hi": "छोटा (choṭā)",
+    "pa": "ਛੋਟਾ (choṭā)"
+   },
+   "audio": "ml/audio/0180.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 181,
+   "freqRank": 1205,
+   "category": "Adjective",
+   "front": "ചൂട്",
+   "roman": "chūṭu",
+   "meanings": {
+    "en": "hot / heat",
+    "hi": "गरम (garam)",
+    "pa": "ਗਰਮ (garam)"
+   },
+   "audio": "ml/audio/0181.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 182,
+   "freqRank": 1206,
+   "category": "Adjective",
+   "front": "തണുപ്പ്",
+   "roman": "taṇuppu",
+   "meanings": {
+    "en": "cold",
+    "hi": "ठंडा (ṭhaṇḍā)",
+    "pa": "ਠੰਡਾ (ṭhaṇḍā)"
+   },
+   "audio": "ml/audio/0182.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 183,
+   "freqRank": 1207,
+   "category": "Adjective",
+   "front": "പുതിയ",
+   "roman": "putiya",
+   "meanings": {
+    "en": "new",
+    "hi": "नया (nayā)",
+    "pa": "ਨਵਾਂ (navāṁ)"
+   },
+   "audio": "ml/audio/0183.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 184,
+   "freqRank": 1208,
+   "category": "Adjective",
+   "front": "പഴയ",
+   "roman": "pazhaya",
+   "meanings": {
+    "en": "old",
+    "hi": "पुराना (purānā)",
+    "pa": "ਪੁਰਾਣਾ (purāṇā)"
+   },
+   "audio": "ml/audio/0184.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 185,
+   "freqRank": 1209,
+   "category": "Adjective",
+   "front": "വേഗം",
+   "roman": "vēgam",
+   "meanings": {
+    "en": "fast",
+    "hi": "तेज़ (tez)",
+    "pa": "ਤੇਜ਼ (tez)"
+   },
+   "audio": "ml/audio/0185.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 186,
+   "freqRank": 1210,
+   "category": "Adjective",
+   "front": "പതുക്കെ",
+   "roman": "patukke",
+   "meanings": {
+    "en": "slow / slowly",
+    "hi": "धीमा (dhīmā)",
+    "pa": "ਹੌਲੀ (haulī)"
+   },
+   "audio": "ml/audio/0186.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 187,
+   "freqRank": 1211,
+   "category": "Adjective",
+   "front": "സുന്ദരം",
+   "roman": "sundaram",
+   "meanings": {
+    "en": "beautiful",
+    "hi": "सुंदर (sundar)",
+    "pa": "ਸੋਹਣਾ (sohṇā)"
+   },
+   "audio": "ml/audio/0187.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 188,
+   "freqRank": 1212,
+   "category": "Adjective",
+   "front": "കൂടുതൽ",
+   "roman": "kūdutal",
+   "meanings": {
+    "en": "more",
+    "hi": "ज़्यादा (zyādā)",
+    "pa": "ਜ਼ਿਆਦਾ (ziādā)"
+   },
+   "audio": "ml/audio/0188.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 189,
+   "freqRank": 1213,
+   "category": "Adjective",
+   "front": "കുറവ്",
+   "roman": "kuṟavu",
+   "meanings": {
+    "en": "less",
+    "hi": "कम (kam)",
+    "pa": "ਘੱਟ (ghaṭṭ)"
+   },
+   "audio": "ml/audio/0189.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 190,
+   "freqRank": 901,
+   "category": "Place",
+   "front": "വീട്",
+   "roman": "vīṭu",
+   "meanings": {
+    "en": "house / home",
+    "hi": "घर (ghar)",
+    "pa": "ਘਰ (ghar)"
+   },
+   "audio": "ml/audio/0190.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ],
+   "examples": [
+    {
+     "ml": "എന്റെ വീട് അടുത്താണ്",
+     "en": "My house is near"
+    }
+   ]
+  },
+  {
+   "id": 191,
+   "freqRank": 902,
+   "category": "Place",
+   "front": "കട",
+   "roman": "kaṭa",
+   "meanings": {
+    "en": "shop",
+    "hi": "दुकान (dukān)",
+    "pa": "ਦੁਕਾਨ (dukān)"
+   },
+   "audio": "ml/audio/0191.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 192,
+   "freqRank": 903,
+   "category": "Place",
+   "front": "റോഡ്",
+   "roman": "rōḍ",
+   "meanings": {
+    "en": "road",
+    "hi": "सड़क (saṛak)",
+    "pa": "ਸੜਕ (saṛak)"
+   },
+   "audio": "ml/audio/0192.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 193,
+   "freqRank": 904,
+   "category": "Place",
+   "front": "ആശുപത്രി",
+   "roman": "āśupatri",
+   "meanings": {
+    "en": "hospital",
+    "hi": "अस्पताल (aspatāl)",
+    "pa": "ਹਸਪਤਾਲ (haspatāl)"
+   },
+   "audio": "ml/audio/0193.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 194,
+   "freqRank": 905,
+   "category": "Place",
+   "front": "സ്കൂൾ",
+   "roman": "skūḷ",
+   "meanings": {
+    "en": "school",
+    "hi": "स्कूल (skūl)",
+    "pa": "ਸਕੂਲ (sakūl)"
+   },
+   "audio": "ml/audio/0194.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 195,
+   "freqRank": 906,
+   "category": "Place",
+   "front": "സ്റ്റേഷൻ",
+   "roman": "sṭēṣan",
+   "meanings": {
+    "en": "station",
+    "hi": "स्टेशन (sṭeśan)",
+    "pa": "ਸਟੇਸ਼ਨ (saṭeśan)"
+   },
+   "audio": "ml/audio/0195.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 196,
+   "freqRank": 907,
+   "category": "Place",
+   "front": "മാർക്കറ്റ്",
+   "roman": "mārkeṭ",
+   "meanings": {
+    "en": "market",
+    "hi": "बाज़ार (bāzār)",
+    "pa": "ਬਜ਼ਾਰ (bazār)"
+   },
+   "audio": "ml/audio/0196.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 197,
+   "freqRank": 908,
+   "category": "Place",
+   "front": "ഇടത്",
+   "roman": "iṭatu",
+   "meanings": {
+    "en": "left",
+    "hi": "बायाँ (bāyāṁ)",
+    "pa": "ਖੱਬੇ (khabbe)"
+   },
+   "audio": "ml/audio/0197.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 198,
+   "freqRank": 909,
+   "category": "Place",
+   "front": "വലത്",
+   "roman": "valatu",
+   "meanings": {
+    "en": "right",
+    "hi": "दायाँ (dāyāṁ)",
+    "pa": "ਸੱਜੇ (sajje)"
+   },
+   "audio": "ml/audio/0198.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 199,
+   "freqRank": 910,
+   "category": "Place",
+   "front": "അടുത്ത്",
+   "roman": "aṭuttu",
+   "meanings": {
+    "en": "near",
+    "hi": "पास (pās)",
+    "pa": "ਨੇੜੇ (neṛe)"
+   },
+   "audio": "ml/audio/0199.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 200,
+   "freqRank": 911,
+   "category": "Place",
+   "front": "ദൂരെ",
+   "roman": "dūre",
+   "meanings": {
+    "en": "far",
+    "hi": "दूर (dūr)",
+    "pa": "ਦੂਰ (dūr)"
+   },
+   "audio": "ml/audio/0200.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 201,
+   "freqRank": 912,
+   "category": "Place",
+   "front": "ഇവിടെ",
+   "roman": "ivide",
+   "meanings": {
+    "en": "here",
+    "hi": "यहाँ (yahāṁ)",
+    "pa": "ਇੱਥੇ (itthe)"
+   },
+   "audio": "ml/audio/0201.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ],
+   "examples": [
+    {
+     "ml": "ഇവിടെ നിർത്തൂ",
+     "en": "Stop here"
+    }
+   ]
+  },
+  {
+   "id": 202,
+   "freqRank": 913,
+   "category": "Place",
+   "front": "അവിടെ",
+   "roman": "avide",
+   "meanings": {
+    "en": "there",
+    "hi": "वहाँ (vahāṁ)",
+    "pa": "ਉੱਥੇ (utthe)"
+   },
+   "audio": "ml/audio/0202.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 203,
+   "freqRank": 914,
+   "category": "Place",
+   "front": "നേരെ",
+   "roman": "nēre",
+   "meanings": {
+    "en": "straight",
+    "hi": "सीधा (sīdhā)",
+    "pa": "ਸਿੱਧਾ (siddhā)"
+   },
+   "audio": "ml/audio/0203.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": [
+    "milestone:travel"
+   ]
+  },
+  {
+   "id": 204,
+   "freqRank": 1301,
+   "category": "Body",
+   "front": "തല",
+   "roman": "tala",
+   "meanings": {
+    "en": "head",
+    "hi": "सिर (sir)",
+    "pa": "ਸਿਰ (sir)"
+   },
+   "audio": "ml/audio/0204.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 205,
+   "freqRank": 1302,
+   "category": "Body",
+   "front": "കണ്ണ്",
+   "roman": "kaṇṇu",
+   "meanings": {
+    "en": "eye",
+    "hi": "आँख (āṁkh)",
+    "pa": "ਅੱਖ (akkh)"
+   },
+   "audio": "ml/audio/0205.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 206,
+   "freqRank": 1303,
+   "category": "Body",
+   "front": "മൂക്ക്",
+   "roman": "mūkku",
+   "meanings": {
+    "en": "nose",
+    "hi": "नाक (nāk)",
+    "pa": "ਨੱਕ (nakk)"
+   },
+   "audio": "ml/audio/0206.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 207,
+   "freqRank": 1304,
+   "category": "Body",
+   "front": "വായ്",
+   "roman": "vāy",
+   "meanings": {
+    "en": "mouth",
+    "hi": "मुँह (muṁh)",
+    "pa": "ਮੂੰਹ (mūṁh)"
+   },
+   "audio": "ml/audio/0207.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 208,
+   "freqRank": 1305,
+   "category": "Body",
+   "front": "ചെവി",
+   "roman": "chevi",
+   "meanings": {
+    "en": "ear",
+    "hi": "कान (kān)",
+    "pa": "ਕੰਨ (kann)"
+   },
+   "audio": "ml/audio/0208.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 209,
+   "freqRank": 1306,
+   "category": "Body",
+   "front": "കൈ",
+   "roman": "kai",
+   "meanings": {
+    "en": "hand",
+    "hi": "हाथ (hāth)",
+    "pa": "ਹੱਥ (hatth)"
+   },
+   "audio": "ml/audio/0209.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 210,
+   "freqRank": 1307,
+   "category": "Body",
+   "front": "കാല്",
+   "roman": "kālu",
+   "meanings": {
+    "en": "leg / foot",
+    "hi": "पैर (pair)",
+    "pa": "ਲੱਤ / ਪੈਰ (latt / pair)"
+   },
+   "audio": "ml/audio/0210.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 211,
+   "freqRank": 1308,
+   "category": "Body",
+   "front": "വയറ്",
+   "roman": "vayaṟu",
+   "meanings": {
+    "en": "stomach",
+    "hi": "पेट (peṭ)",
+    "pa": "ਪੇਟ (peṭ)"
+   },
+   "audio": "ml/audio/0211.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 212,
+   "freqRank": 1309,
+   "category": "Body",
+   "front": "മുടി",
+   "roman": "muṭi",
+   "meanings": {
+    "en": "hair",
+    "hi": "बाल (bāl)",
+    "pa": "ਵਾਲ (vāl)"
+   },
+   "audio": "ml/audio/0212.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 213,
+   "freqRank": 1310,
+   "category": "Body",
+   "front": "പല്ല്",
+   "roman": "pallu",
+   "meanings": {
+    "en": "tooth",
+    "hi": "दाँत (dāṁt)",
+    "pa": "ਦੰਦ (dand)"
+   },
+   "audio": "ml/audio/0213.wav",
+   "audioMode": "enhances",
+   "difficulty": 2,
+   "tags": []
+  },
+  {
+   "id": 214,
+   "freqRank": 601,
+   "category": "Shopping",
+   "front": "ഇത് എത്രയാണ്?",
+   "roman": "itu etrayāṇu?",
+   "meanings": {
+    "en": "How much is this?",
+    "hi": "यह कितने का है? (yah kitne kā hai?)",
+    "pa": "ਇਹ ਕਿੰਨੇ ਦਾ ਹੈ? (ih kinne dā hai?)"
+   },
+   "audio": "ml/audio/0214.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:shop",
+    "milestone:numbers",
+    "survival"
+   ],
+   "note": "casual: ഇത് എത്രയാ?"
+  },
+  {
+   "id": 215,
+   "freqRank": 602,
+   "category": "Shopping",
+   "front": "വിലകൂടുതലാണ്",
+   "roman": "vila kūdutalāṇu",
+   "meanings": {
+    "en": "(It's) too expensive",
+    "hi": "बहुत महँगा है (bahut mahaṅgā hai)",
+    "pa": "ਬਹੁਤ ਮਹਿੰਗਾ ਹੈ (bahut mahiṅgā hai)"
+   },
+   "audio": "ml/audio/0215.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:shop",
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 216,
+   "freqRank": 603,
+   "category": "Shopping",
+   "front": "എനിക്ക് ഇത് വേണം",
+   "roman": "enikku itu vēṇam",
+   "meanings": {
+    "en": "I want this",
+    "hi": "मुझे यह चाहिए (mujhe yah cāhie)",
+    "pa": "ਮੈਨੂੰ ਇਹ ਚਾਹੀਦਾ ਹੈ (mainūṁ ih cāhīdā hai)"
+   },
+   "audio": "ml/audio/0216.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:shop",
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 217,
+   "freqRank": 604,
+   "category": "Shopping",
+   "front": "എനിക്ക് തരൂ",
+   "roman": "enikku tarū",
+   "meanings": {
+    "en": "Give me",
+    "hi": "मुझे दीजिए (mujhe dījie)",
+    "pa": "ਮੈਨੂੰ ਦਿਓ (mainūṁ dio)"
+   },
+   "audio": "ml/audio/0217.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:shop",
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 218,
+   "freqRank": 605,
+   "category": "Shopping",
+   "front": "വില കുറയ്ക്കാമോ?",
+   "roman": "vila kuṟaykkāmō?",
+   "meanings": {
+    "en": "Can you reduce the price?",
+    "hi": "दाम कम कीजिए (dām kam kījie)",
+    "pa": "ਕੀਮਤ ਘਟਾਓ (kīmat ghaṭāo)"
+   },
+   "audio": "ml/audio/0218.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:shop",
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 219,
+   "freqRank": 606,
+   "category": "Shopping",
+   "front": "പണം",
+   "roman": "paṇam",
+   "meanings": {
+    "en": "money",
+    "hi": "पैसा (paisā)",
+    "pa": "ਪੈਸਾ (paisā)"
+   },
+   "audio": "ml/audio/0219.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:shop",
+    "milestone:numbers",
+    "survival"
+   ]
+  },
+  {
+   "id": 220,
+   "freqRank": 701,
+   "category": "Travel",
+   "front": "[സ്ഥലം] എവിടെയാണ്?",
+   "roman": "[…] evideyāṇu?",
+   "meanings": {
+    "en": "Where is [place]? — universal pattern",
+    "hi": "[स्थान] कहाँ है?",
+    "pa": "[ਥਾਂ] ਕਿੱਥੇ ਹੈ?"
+   },
+   "audio": "ml/audio/0220.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:travel",
+    "survival"
+   ],
+   "note": "add any noun: കട എവിടെയാണ്?"
+  },
+  {
+   "id": 221,
+   "freqRank": 702,
+   "category": "Travel",
+   "front": "ബസ് സ്റ്റാൻഡ് എവിടെയാണ്?",
+   "roman": "bas sṭāṇḍ evideyāṇu?",
+   "meanings": {
+    "en": "Where is the bus stand?",
+    "hi": "बस अड्डा कहाँ है? (bas aḍḍā kahāṁ hai?)",
+    "pa": "ਬੱਸ ਅੱਡਾ ਕਿੱਥੇ ਹੈ? (bass aḍḍā kitthe hai?)"
+   },
+   "audio": "ml/audio/0221.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:travel",
+    "survival"
+   ]
+  },
+  {
+   "id": 222,
+   "freqRank": 703,
+   "category": "Travel",
+   "front": "എനിക്ക് ___ പോകണം",
+   "roman": "enikku ___ pōkaṇam",
+   "meanings": {
+    "en": "I want to go to ___",
+    "hi": "मुझे ___ जाना है (mujhe ___ jānā hai)",
+    "pa": "ਮੈਨੂੰ ___ ਜਾਣਾ ਹੈ (mainūṁ ___ jāṇā hai)"
+   },
+   "audio": "ml/audio/0222.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:travel",
+    "survival"
+   ]
+  },
+  {
+   "id": 223,
+   "freqRank": 704,
+   "category": "Travel",
+   "front": "ഇവിടെ നിർത്തൂ",
+   "roman": "ivide nirthū",
+   "meanings": {
+    "en": "Stop here",
+    "hi": "यहाँ रोकिए (yahāṁ rokie)",
+    "pa": "ਇੱਥੇ ਰੋਕੋ (itthe roko)"
+   },
+   "audio": "ml/audio/0223.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:travel",
+    "survival"
+   ]
+  },
+  {
+   "id": 224,
+   "freqRank": 705,
+   "category": "Travel",
+   "front": "എത്ര ദൂരം?",
+   "roman": "etra dūram?",
+   "meanings": {
+    "en": "How far?",
+    "hi": "कितनी दूर? (kitnī dūr?)",
+    "pa": "ਕਿੰਨੀ ਦੂਰ? (kinnī dūr?)"
+   },
+   "audio": "ml/audio/0224.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:travel",
+    "survival"
+   ]
+  },
+  {
+   "id": 225,
+   "freqRank": 706,
+   "category": "Travel",
+   "front": "ടോയ്‌ലറ്റ് എവിടെയാണ്?",
+   "roman": "ṭoilaṭ evideyāṇu?",
+   "meanings": {
+    "en": "Where is the toilet?",
+    "hi": "शौचालय कहाँ है? (śaucālay kahāṁ hai?)",
+    "pa": "ਪਖਾਨਾ ਕਿੱਥੇ ਹੈ? (pakhānā kitthe hai?)"
+   },
+   "audio": "ml/audio/0225.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:travel",
+    "survival"
+   ]
+  },
+  {
+   "id": 226,
+   "freqRank": 101,
+   "category": "Sentence",
+   "front": "നിങ്ങളുടെ പേര് എന്താണ്?",
+   "roman": "niṅṅaḷuṭe pēru entāṇu?",
+   "meanings": {
+    "en": "What is your name?",
+    "hi": "आपका नाम क्या है? (āpkā nām kyā hai?)",
+    "pa": "ਤੁਹਾਡਾ ਨਾਂ ਕੀ ਹੈ? (tuhāḍā nāṁ kī hai?)"
+   },
+   "audio": "ml/audio/0226.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 227,
+   "freqRank": 102,
+   "category": "Sentence",
+   "front": "എന്റെ പേര് ___ ആണ്",
+   "roman": "ente pēru ___ āṇu",
+   "meanings": {
+    "en": "My name is ___",
+    "hi": "मेरा नाम ___ है (merā nām ___ hai)",
+    "pa": "ਮੇਰਾ ਨਾਂ ___ ਹੈ (merā nāṁ ___ hai)"
+   },
+   "audio": "ml/audio/0227.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 228,
+   "freqRank": 103,
+   "category": "Sentence",
+   "front": "എനിക്ക് മനസ്സിലായില്ല",
+   "roman": "enikku manassilāyilla",
+   "meanings": {
+    "en": "I don't understand",
+    "hi": "मुझे समझ नहीं आया (mujhe samajh nahīṁ āyā)",
+    "pa": "ਮੈਨੂੰ ਸਮਝ ਨਹੀਂ ਆਇਆ (mainūṁ samajh nahīṁ āiā)"
+   },
+   "audio": "ml/audio/0228.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 229,
+   "freqRank": 104,
+   "category": "Sentence",
+   "front": "എനിക്ക് മലയാളം അറിയില്ല",
+   "roman": "enikku malayāḷam aṟiyilla",
+   "meanings": {
+    "en": "I don't know Malayalam",
+    "hi": "मुझे मलयालम नहीं आती (mujhe malayālam nahīṁ ātī)",
+    "pa": "ਮੈਨੂੰ ਮਲਿਆਲਮ ਨਹੀਂ ਆਉਂਦੀ (mainūṁ maliālam nahīṁ āundī)"
+   },
+   "audio": "ml/audio/0229.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 230,
+   "freqRank": 105,
+   "category": "Sentence",
+   "front": "ദയവായി പതുക്കെ പറയൂ",
+   "roman": "dayavāyi patukke paṟayū",
+   "meanings": {
+    "en": "Please speak slowly",
+    "hi": "कृपया धीरे बोलिए (kripayā dhīre bolie)",
+    "pa": "ਕਿਰਪਾ ਕਰਕੇ ਹੌਲੀ ਬੋਲੋ (kirpā karke haulī bolo)"
+   },
+   "audio": "ml/audio/0230.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 231,
+   "freqRank": 106,
+   "category": "Sentence",
+   "front": "നിങ്ങൾ എവിടെ നിന്നാണ്?",
+   "roman": "niṅṅaḷ evide ninnāṇu?",
+   "meanings": {
+    "en": "Where are you from?",
+    "hi": "आप कहाँ से हैं? (āp kahāṁ se haiṁ?)",
+    "pa": "ਤੁਸੀਂ ਕਿੱਥੋਂ ਹੋ? (tusīṁ kitthoṁ ho?)"
+   },
+   "audio": "ml/audio/0231.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 232,
+   "freqRank": 107,
+   "category": "Sentence",
+   "front": "സുഖമാണോ?",
+   "roman": "sukhamāṇō?",
+   "meanings": {
+    "en": "How are you?",
+    "hi": "कैसे हैं? (kaise haiṁ?)",
+    "pa": "ਕਿਵੇਂ ਹੋ? (kiveṁ ho?)"
+   },
+   "audio": "ml/audio/0232.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ],
+   "note": "lit. 'Are you well?'"
+  },
+  {
+   "id": 233,
+   "freqRank": 108,
+   "category": "Sentence",
+   "front": "എനിക്ക് സുഖമാണ്",
+   "roman": "enikku sukhamāṇu",
+   "meanings": {
+    "en": "I am fine",
+    "hi": "मैं ठीक हूँ (maiṁ ṭhīk hūṁ)",
+    "pa": "ਮੈਂ ਠੀਕ ਹਾਂ (maiṁ ṭhīk hāṁ)"
+   },
+   "audio": "ml/audio/0233.wav",
+   "audioMode": "enhances",
+   "difficulty": 1,
+   "tags": [
+    "milestone:chat",
+    "survival"
+   ]
+  },
+  {
+   "id": 234,
+   "freqRank": 9001,
+   "category": "Grammar",
+   "front": "ഞാൻ ഭക്ഷണം കഴിച്ചു",
+   "roman": "njān bhakṣaṇam kazhichu",
+   "meanings": {
+    "en": "Word order = Subject–Object–Verb. Lit: 'I food ate.'"
+   },
+   "audio": "ml/audio/0234.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "Same order as Hindi / Punjabi."
+  },
+  {
+   "id": 235,
+   "freqRank": 9002,
+   "category": "Grammar",
+   "front": "പോകുന്നു",
+   "roman": "pōkunnu",
+   "meanings": {
+    "en": "PRESENT = stem + -ഉന്നു (-unnu). Same form for every person!"
+   },
+   "audio": "ml/audio/0235.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "വരുന്നു = come / coming."
+  },
+  {
+   "id": 236,
+   "freqRank": 9003,
+   "category": "Grammar",
+   "front": "പോയി",
+   "roman": "pōyi",
+   "meanings": {
+    "en": "PAST = stem + -ഇ / -ഉ (stem often changes)."
+   },
+   "audio": "ml/audio/0236.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "വന്നു vannu = came · കഴിച്ചു = ate."
+  },
+  {
+   "id": 237,
+   "freqRank": 9004,
+   "category": "Grammar",
+   "front": "പോകും",
+   "roman": "pōkum",
+   "meanings": {
+    "en": "FUTURE = stem + -ഉം (-um)."
+   },
+   "audio": "ml/audio/0237.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "വരും varum = will come."
+  },
+  {
+   "id": 238,
+   "freqRank": 9005,
+   "category": "Grammar",
+   "front": "പോകുന്നില്ല",
+   "roman": "pōkunnilla",
+   "meanings": {
+    "en": "NEGATIVE verb = add -ഇല്ല (-illa)."
+   },
+   "audio": "ml/audio/0238.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "വന്നില്ല = did not come."
+  },
+  {
+   "id": 239,
+   "freqRank": 9006,
+   "category": "Grammar",
+   "front": "വരുമോ?",
+   "roman": "varumō?",
+   "meanings": {
+    "en": "YES/NO question = add -ഓ (-ō) to the word."
+   },
+   "audio": "ml/audio/0239.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "ശരിയാണോ? = Is it right?"
+  },
+  {
+   "id": 240,
+   "freqRank": 9007,
+   "category": "Grammar",
+   "front": "വീട്ടിൽ",
+   "roman": "vīṭṭil",
+   "meanings": {
+    "en": "'in / at' = suffix -ഇൽ (-il). Endings glue on (no prepositions)."
+   },
+   "audio": "ml/audio/0240.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "-ലേക്ക് = to · -ൽ നിന്ന് = from."
+  },
+  {
+   "id": 241,
+   "freqRank": 9008,
+   "category": "Grammar",
+   "front": "എനിക്ക്",
+   "roman": "enikku",
+   "meanings": {
+    "en": "'to / for me' = dative -ന് / -ക്ക്. Used for want, like, have."
+   },
+   "audio": "ml/audio/0241.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "എനിക്ക് വേണം = I want."
+  },
+  {
+   "id": 242,
+   "freqRank": 9009,
+   "category": "Grammar",
+   "front": "പുസ്തകങ്ങൾ",
+   "roman": "pustakaṅṅaḷ",
+   "meanings": {
+    "en": "PLURAL = -കൾ (things) or -മാർ (people)."
+   },
+   "audio": "ml/audio/0242.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "അമ്മമാർ = mothers."
+  },
+  {
+   "id": 243,
+   "freqRank": 9010,
+   "category": "Grammar",
+   "front": "എന്റെ",
+   "roman": "ente",
+   "meanings": {
+    "en": "POSSESSION = genitive ending."
+   },
+   "audio": "ml/audio/0243.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "നിന്റെ = your · നമ്മുടെ = our · അവന്റെ = his."
+  },
+  {
+   "id": 244,
+   "freqRank": 9011,
+   "category": "Grammar",
+   "front": "ഞാൻ ജോൺ ആണ്",
+   "roman": "njān jōṇ āṇu",
+   "meanings": {
+    "en": "'to be' (identity) = ആണ് (āṇu). Negative = അല്ല (alla)."
+   },
+   "audio": "ml/audio/0244.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "'I am John.'"
+  },
+  {
+   "id": 245,
+   "freqRank": 9012,
+   "category": "Grammar",
+   "front": "വെള്ളം ഉണ്ട്",
+   "roman": "veḷḷam uṇṭu",
+   "meanings": {
+    "en": "'there is / have' = ഉണ്ട് (uṇṭu). Negative = ഇല്ല (illa)."
+   },
+   "audio": "ml/audio/0245.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "എനിക്ക് … ഉണ്ട് = I have …"
+  },
+  {
+   "id": 246,
+   "freqRank": 9013,
+   "category": "Grammar",
+   "front": "എനിക്ക് വെള്ളം വേണം",
+   "roman": "enikku veḷḷam vēṇam",
+   "meanings": {
+    "en": "'want' = dative + വേണം. Negative = വേണ്ട."
+   },
+   "audio": "ml/audio/0246.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "'I want water.'"
+  },
+  {
+   "id": 247,
+   "freqRank": 9014,
+   "category": "Grammar",
+   "front": "നല്ല കുട്ടി",
+   "roman": "nalla kuṭṭi",
+   "meanings": {
+    "en": "Adjective comes BEFORE the noun and never changes form."
+   },
+   "audio": "ml/audio/0247.wav",
+   "audioMode": "ignores",
+   "difficulty": 3,
+   "tags": [],
+   "note": "No 'a/the'; ഒരു = a / one."
+  }
+ ]
+}
