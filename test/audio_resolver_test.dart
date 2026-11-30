@@ -41,15 +41,14 @@ AudioResolver build({
   FakeAudio? sarvam,
   FakeAudio? bhashini,
   AudioEngine engine = AudioEngine.auto,
-}) =>
-    AudioResolver(
-      cached: cached ?? FakeAudio('cached', can: false),
-      device: device ?? FakeAudio('device', can: false),
-      sarvam: sarvam ?? FakeAudio('sarvam', can: false),
-      bhashini: bhashini ?? FakeAudio('bhashini', can: false),
-      engine: engine,
-      timeout: const Duration(milliseconds: 200),
-    );
+}) => AudioResolver(
+  cached: cached ?? FakeAudio('cached', can: false),
+  device: device ?? FakeAudio('device', can: false),
+  sarvam: sarvam ?? FakeAudio('sarvam', can: false),
+  bhashini: bhashini ?? FakeAudio('bhashini', can: false),
+  engine: engine,
+  timeout: const Duration(milliseconds: 200),
+);
 
 void main() {
   test('auto prefers the cached clip when it exists', () async {

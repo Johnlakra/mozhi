@@ -4,6 +4,8 @@ analyzer:
   exclude:
     - "**/*.g.dart"
     - "build/**"
+    - "android/**"
+    - "ios/**"
   language:
     strict-casts: true
 
@@ -11,3 +13,6 @@ linter:
   rules:
     avoid_print: true
     prefer_final_locals: true
+
+formatter:
+  page_width: 120

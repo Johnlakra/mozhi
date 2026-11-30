@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum KiliMood { idle, happy, celebrate, listening }
 
@@ -82,7 +82,13 @@ class _KiliPainter extends CustomPainter {
 
     // tuft
     p.color = const Color(0xFF352B44);
-    canvas.drawPath(Path()..moveTo(100, 26)..quadraticBezierTo(108, 38, 98, 48)..quadraticBezierTo(88, 42, 100, 26), p);
+    canvas.drawPath(
+      Path()
+        ..moveTo(100, 26)
+        ..quadraticBezierTo(108, 38, 98, 48)
+        ..quadraticBezierTo(88, 42, 100, 26),
+      p,
+    );
 
     // body
     final body = Rect.fromCenter(center: const Offset(100, 112), width: 128, height: 136);
@@ -104,7 +110,14 @@ class _KiliPainter extends CustomPainter {
     canvas.translate(52, 110);
     canvas.rotate(flap);
     p.color = const Color(0xFF2B2338);
-    canvas.drawPath(Path()..moveTo(-10, -10)..quadraticBezierTo(-25, 18, -3, 42)..quadraticBezierTo(12, 33, 16, 10)..close(), p);
+    canvas.drawPath(
+      Path()
+        ..moveTo(-10, -10)
+        ..quadraticBezierTo(-25, 18, -3, 42)
+        ..quadraticBezierTo(12, 33, 16, 10)
+        ..close(),
+      p,
+    );
     canvas.restore();
 
     // cheeks
@@ -125,8 +138,20 @@ class _KiliPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 4
         ..strokeCap = StrokeCap.round;
-      canvas.drawArc(Rect.fromCenter(center: const Offset(80, 92), width: 16, height: 14), math.pi, math.pi, false, arc);
-      canvas.drawArc(Rect.fromCenter(center: const Offset(120, 92), width: 16, height: 14), math.pi, math.pi, false, arc);
+      canvas.drawArc(
+        Rect.fromCenter(center: const Offset(80, 92), width: 16, height: 14),
+        math.pi,
+        math.pi,
+        false,
+        arc,
+      );
+      canvas.drawArc(
+        Rect.fromCenter(center: const Offset(120, 92), width: 16, height: 14),
+        math.pi,
+        math.pi,
+        false,
+        arc,
+      );
     } else {
       p.color = Colors.white;
       canvas.drawCircle(const Offset(80, 90), 9.5, p);
@@ -143,7 +168,13 @@ class _KiliPainter extends CustomPainter {
     // beak (opens a little when happy — "talking")
     p.color = const Color(0xFFF0943E);
     final open = happy ? 4.0 : 0.0;
-    canvas.drawPath(Path()..moveTo(91, 102)..quadraticBezierTo(100, 93, 109, 102)..quadraticBezierTo(100, 108 + open, 91, 102), p);
+    canvas.drawPath(
+      Path()
+        ..moveTo(91, 102)
+        ..quadraticBezierTo(100, 93, 109, 102)
+        ..quadraticBezierTo(100, 108 + open, 91, 102),
+      p,
+    );
   }
 
   @override

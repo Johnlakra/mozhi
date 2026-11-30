@@ -51,36 +51,35 @@ class MemoryState {
     DateTime? lastReview,
     int? reps,
     int? lapses,
-  }) =>
-      MemoryState(
-        phase: phase ?? this.phase,
-        stability: stability ?? this.stability,
-        difficulty: difficulty ?? this.difficulty,
-        due: due ?? this.due,
-        lastReview: lastReview ?? this.lastReview,
-        reps: reps ?? this.reps,
-        lapses: lapses ?? this.lapses,
-      );
+  }) => MemoryState(
+    phase: phase ?? this.phase,
+    stability: stability ?? this.stability,
+    difficulty: difficulty ?? this.difficulty,
+    due: due ?? this.due,
+    lastReview: lastReview ?? this.lastReview,
+    reps: reps ?? this.reps,
+    lapses: lapses ?? this.lapses,
+  );
 
   Map<String, dynamic> toJson() => {
-        'phase': phase.name,
-        'stability': stability,
-        'difficulty': difficulty,
-        'due': due?.toIso8601String(),
-        'lastReview': lastReview?.toIso8601String(),
-        'reps': reps,
-        'lapses': lapses,
-      };
+    'phase': phase.name,
+    'stability': stability,
+    'difficulty': difficulty,
+    'due': due?.toIso8601String(),
+    'lastReview': lastReview?.toIso8601String(),
+    'reps': reps,
+    'lapses': lapses,
+  };
 
   factory MemoryState.fromJson(Map<String, dynamic> j) => MemoryState(
-        phase: CardPhase.values.byName((j['phase'] ?? 'fresh') as String),
-        stability: (j['stability'] as num?)?.toDouble() ?? 0,
-        difficulty: (j['difficulty'] as num?)?.toDouble() ?? 0,
-        due: j['due'] == null ? null : DateTime.parse(j['due'] as String),
-        lastReview: j['lastReview'] == null ? null : DateTime.parse(j['lastReview'] as String),
-        reps: (j['reps'] as num?)?.toInt() ?? 0,
-        lapses: (j['lapses'] as num?)?.toInt() ?? 0,
-      );
+    phase: CardPhase.values.byName((j['phase'] ?? 'fresh') as String),
+    stability: (j['stability'] as num?)?.toDouble() ?? 0,
+    difficulty: (j['difficulty'] as num?)?.toDouble() ?? 0,
+    due: j['due'] == null ? null : DateTime.parse(j['due'] as String),
+    lastReview: j['lastReview'] == null ? null : DateTime.parse(j['lastReview'] as String),
+    reps: (j['reps'] as num?)?.toInt() ?? 0,
+    lapses: (j['lapses'] as num?)?.toInt() ?? 0,
+  );
 }
 
 /// FSRS-4.5 scheduler (Free Spaced Repetition Scheduler — the algorithm Anki uses).
@@ -89,11 +88,8 @@ class MemoryState {
 /// state. Defaults are the published FSRS-4.5 weights; they can be re-optimized
 /// per learner later from review logs.
 class Fsrs {
-  Fsrs({
-    this.desiredRetention = 0.9,
-    this.maximumIntervalDays = 36500,
-    List<double>? weights,
-  }) : w = weights ?? defaultWeights {
+  Fsrs({this.desiredRetention = 0.9, this.maximumIntervalDays = 36500, List<double>? weights})
+    : w = weights ?? defaultWeights {
     assert(w.length == 17, 'FSRS-4.5 needs 17 weights');
     assert(desiredRetention > 0 && desiredRetention < 1);
   }
@@ -140,12 +136,7 @@ class Fsrs {
     final easyBonus = rating == Rating.easy ? w[16] : 1.0;
     return s *
         (1 +
-            math.exp(w[8]) *
-                (11 - d) *
-                math.pow(s, -w[9]) *
-                (math.exp(w[10] * (1 - r)) - 1) *
-                hardPenalty *
-                easyBonus);
+            math.exp(w[8]) * (11 - d) * math.pow(s, -w[9]) * (math.exp(w[10] * (1 - r)) - 1) * hardPenalty * easyBonus);
   }
 
   double _forgetStability(double d, double s, double r) =>
@@ -213,6 +204,6 @@ class Fsrs {
 
   /// Preview intervals for each rating (for "Again · 10m / Good · 3d" labels).
   Map<Rating, Duration> preview(MemoryState state, DateTime now) => {
-        for (final r in Rating.values) r: review(state, r, now).due!.difference(now),
-      };
+    for (final r in Rating.values) r: review(state, r, now).due!.difference(now),
+  };
 }

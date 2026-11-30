@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -70,9 +70,14 @@ class HomeScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('🔥 ${learning.streak}-day streak', style: AppTypography.ui(size: 16, weight: FontWeight.w700, color: Colors.white)),
                         Text(
-                          todayRatio >= 1 ? "Today's goal done. Kollam!" : '${(goal - learning.today).clamp(0, goal)} more to hit today\'s goal',
+                          '🔥 ${learning.streak}-day streak',
+                          style: AppTypography.ui(size: 16, weight: FontWeight.w700, color: Colors.white),
+                        ),
+                        Text(
+                          todayRatio >= 1
+                              ? "Today's goal done. Kollam!"
+                              : '${(goal - learning.today).clamp(0, goal)} more to hit today\'s goal',
                           style: AppTypography.ui(size: 12.5, color: Colors.white.withValues(alpha: 0.92)),
                         ),
                         const SizedBox(height: 10),
@@ -113,7 +118,10 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Text('${next.known}/${next.total}', style: AppTypography.ui(size: 12, weight: FontWeight.w700, color: AppColors.orangeDeep)),
+                    Text(
+                      '${next.known}/${next.total}',
+                      style: AppTypography.ui(size: 12, weight: FontWeight.w700, color: AppColors.orangeDeep),
+                    ),
                   ],
                 ),
               ),
@@ -130,14 +138,27 @@ class HomeScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('WORDS KNOWN', style: AppTypography.ui(size: 10.5, weight: FontWeight.w700, color: AppColors.purpleDeep)),
+                        Text(
+                          'WORDS KNOWN',
+                          style: AppTypography.ui(size: 10.5, weight: FontWeight.w700, color: AppColors.purpleDeep),
+                        ),
                         pack.when(
-                          data: (p) => Text.rich(TextSpan(children: [
-                            TextSpan(text: '${learning.knownCount(p.cards)}', style: AppTypography.display(size: 30)),
-                            TextSpan(text: ' / ${p.cards.length}', style: AppTypography.ui(size: 13, color: AppColors.ink3)),
-                          ])),
+                          data: (p) => Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '${learning.knownCount(p.cards)}',
+                                  style: AppTypography.display(size: 30),
+                                ),
+                                TextSpan(
+                                  text: ' / ${p.cards.length}',
+                                  style: AppTypography.ui(size: 13, color: AppColors.ink3),
+                                ),
+                              ],
+                            ),
+                          ),
                           loading: () => const SizedBox(height: 34),
-                          error: (_, __) => const Text('—'),
+                          error: (_, _) => const Text('—'),
                         ),
                       ],
                     ),
@@ -152,7 +173,10 @@ class HomeScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('SPEAK TODAY', style: AppTypography.ui(size: 10.5, weight: FontWeight.w700, color: AppColors.tealDeep)),
+                        Text(
+                          'SPEAK TODAY',
+                          style: AppTypography.ui(size: 10.5, weight: FontWeight.w700, color: AppColors.tealDeep),
+                        ),
                         const SizedBox(height: 4),
                         Text('Say 5 phrases', style: AppTypography.ui(weight: FontWeight.w700)),
                         const SizedBox(height: 6),
@@ -167,15 +191,25 @@ class HomeScreen extends ConsumerWidget {
             const SectionLabel('Quick start'),
             Row(
               children: [
-                Expanded(child: _Quick(emoji: '🔤', label: 'Read the script', onTap: () => context.push('/review?cat=Vowel'))),
+                Expanded(
+                  child: _Quick(emoji: '🔤', label: 'Read the script', onTap: () => context.push('/review?cat=Vowel')),
+                ),
                 const SizedBox(width: 10),
-                Expanded(child: _Quick(emoji: '👋', label: 'Greetings', onTap: () => context.push('/review?cat=Greeting'))),
+                Expanded(
+                  child: _Quick(emoji: '👋', label: 'Greetings', onTap: () => context.push('/review?cat=Greeting')),
+                ),
                 const SizedBox(width: 10),
-                Expanded(child: _Quick(emoji: '🔢', label: 'Numbers', onTap: () => context.push('/review?cat=Number'))),
+                Expanded(
+                  child: _Quick(emoji: '🔢', label: 'Numbers', onTap: () => context.push('/review?cat=Number')),
+                ),
               ],
             ),
             const SizedBox(height: 12),
-            Text('✨ ${learning.xp} XP earned', textAlign: TextAlign.center, style: AppTypography.ui(size: 12, color: AppColors.ink3)),
+            Text(
+              '✨ ${learning.xp} XP earned',
+              textAlign: TextAlign.center,
+              style: AppTypography.ui(size: 12, color: AppColors.ink3),
+            ),
           ],
         ),
       ),
@@ -191,14 +225,18 @@ class _Quick extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MozhiCard(
-        onTap: onTap,
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-        child: Column(
-          children: [
-            Text(emoji, style: const TextStyle(fontSize: 22)),
-            const SizedBox(height: 4),
-            Text(label, textAlign: TextAlign.center, style: AppTypography.ui(size: 11.5, weight: FontWeight.w600)),
-          ],
+    onTap: onTap,
+    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+    child: Column(
+      children: [
+        Text(emoji, style: const TextStyle(fontSize: 22)),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          style: AppTypography.ui(size: 11.5, weight: FontWeight.w600),
         ),
-      );
+      ],
+    ),
+  );
 }

@@ -5,12 +5,7 @@ import 'package:flutter/foundation.dart';
 /// What to say. [clipPath] is a bundled asset clip, when the pack ships one.
 @immutable
 class SpeechRequest {
-  const SpeechRequest({
-    required this.text,
-    required this.locale,
-    this.clipPath,
-    this.slow = false,
-  });
+  const SpeechRequest({required this.text, required this.locale, this.clipPath, this.slow = false});
 
   final String text;
 
@@ -104,12 +99,12 @@ class AudioResolver implements AudioService {
   String get name => 'resolver(${engine.name})';
 
   List<AudioService> get chain => switch (engine) {
-        AudioEngine.auto => [cached, device, sarvam, bhashini],
-        AudioEngine.offlineOnly => [cached, device],
-        AudioEngine.sarvam => [cached, sarvam, device],
-        AudioEngine.bhashini => [cached, bhashini, device],
-        AudioEngine.off => const [],
-      };
+    AudioEngine.auto => [cached, device, sarvam, bhashini],
+    AudioEngine.offlineOnly => [cached, device],
+    AudioEngine.sarvam => [cached, sarvam, device],
+    AudioEngine.bhashini => [cached, bhashini, device],
+    AudioEngine.off => const [],
+  };
 
   bool get enabled => engine != AudioEngine.off;
 

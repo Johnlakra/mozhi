@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Mozhi design tokens. Use these everywhere — never raw hex in widgets.
 abstract final class AppColors {
@@ -56,20 +56,6 @@ abstract final class AppRadii {
 }
 
 abstract final class AppShadows {
-  static const soft = [
-    BoxShadow(
-      color: Color(0x33402A3C),
-      blurRadius: 24,
-      offset: Offset(0, 10),
-      spreadRadius: -12,
-    ),
-  ];
-  static const lifted = [
-    BoxShadow(
-      color: Color(0x55402A3C),
-      blurRadius: 40,
-      offset: Offset(0, 24),
-      spreadRadius: -18,
-    ),
-  ];
+  static const soft = [BoxShadow(color: Color(0x33402A3C), blurRadius: 24, offset: Offset(0, 10), spreadRadius: -12)];
+  static const lifted = [BoxShadow(color: Color(0x55402A3C), blurRadius: 40, offset: Offset(0, 24), spreadRadius: -18)];
 }

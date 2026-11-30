@@ -48,17 +48,16 @@ class AppSettings {
     Set<String>? interests,
     String? reason,
     String? name,
-  }) =>
-      AppSettings(
-        onboarded: onboarded ?? this.onboarded,
-        packId: packId ?? this.packId,
-        baseLang: baseLang ?? this.baseLang,
-        goal: goal ?? this.goal,
-        engine: engine ?? this.engine,
-        interests: interests ?? this.interests,
-        reason: reason ?? this.reason,
-        name: name ?? this.name,
-      );
+  }) => AppSettings(
+    onboarded: onboarded ?? this.onboarded,
+    packId: packId ?? this.packId,
+    baseLang: baseLang ?? this.baseLang,
+    goal: goal ?? this.goal,
+    engine: engine ?? this.engine,
+    interests: interests ?? this.interests,
+    reason: reason ?? this.reason,
+    name: name ?? this.name,
+  );
 }
 
 class SettingsStore {
@@ -66,15 +65,15 @@ class SettingsStore {
   final SharedPreferences _p;
 
   AppSettings load() => AppSettings(
-        onboarded: _p.getBool('s.onboarded') ?? false,
-        packId: _p.getString('s.pack') ?? 'ml-core',
-        baseLang: _p.getString('s.base') ?? 'en',
-        goal: DailyGoal.values.asNameMap()[_p.getString('s.goal')] ?? DailyGoal.regular,
-        engine: AudioEngine.values.asNameMap()[_p.getString('s.engine')] ?? AudioEngine.auto,
-        interests: (_p.getStringList('s.interests') ?? const []).toSet(),
-        reason: _p.getString('s.reason'),
-        name: _p.getString('s.name') ?? 'Learner',
-      );
+    onboarded: _p.getBool('s.onboarded') ?? false,
+    packId: _p.getString('s.pack') ?? 'ml-core',
+    baseLang: _p.getString('s.base') ?? 'en',
+    goal: DailyGoal.values.asNameMap()[_p.getString('s.goal')] ?? DailyGoal.regular,
+    engine: AudioEngine.values.asNameMap()[_p.getString('s.engine')] ?? AudioEngine.auto,
+    interests: (_p.getStringList('s.interests') ?? const []).toSet(),
+    reason: _p.getString('s.reason'),
+    name: _p.getString('s.name') ?? 'Learner',
+  );
 
   Future<void> save(AppSettings s) async {
     await _p.setBool('s.onboarded', s.onboarded);

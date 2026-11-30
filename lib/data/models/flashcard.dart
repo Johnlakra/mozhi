@@ -13,10 +13,10 @@ enum AudioMode {
   ignores;
 
   static AudioMode parse(String? value) => switch (value) {
-        'needs' => AudioMode.needs,
-        'ignores' => AudioMode.ignores,
-        _ => AudioMode.enhances,
-      };
+    'needs' => AudioMode.needs,
+    'ignores' => AudioMode.ignores,
+    _ => AudioMode.enhances,
+  };
 }
 
 @immutable
@@ -26,10 +26,8 @@ class Example {
   final String target;
   final String en;
 
-  factory Example.fromJson(Map<String, dynamic> json) => Example(
-        target: (json['ml'] ?? json['target'] ?? '') as String,
-        en: (json['en'] ?? '') as String,
-      );
+  factory Example.fromJson(Map<String, dynamic> json) =>
+      Example(target: (json['ml'] ?? json['target'] ?? '') as String, en: (json['en'] ?? '') as String);
 
   Map<String, dynamic> toJson() => {'target': target, 'en': en};
 }

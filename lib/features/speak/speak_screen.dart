@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,7 +29,15 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
   bool _showRoleplay = false;
 
   List<Flashcard> _phrases(List<Flashcard> all) {
-    final s = all.where((c) => c.category == 'Sentence' || c.category == 'Greeting' || c.category == 'Shopping' || c.category == 'Travel').toList();
+    final s = all
+        .where(
+          (c) =>
+              c.category == 'Sentence' ||
+              c.category == 'Greeting' ||
+              c.category == 'Shopping' ||
+              c.category == 'Travel',
+        )
+        .toList();
     s.sort((a, b) => a.freqRank.compareTo(b.freqRank));
     return s;
   }
@@ -59,7 +67,11 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
     final voice = ref.watch(voiceEnabledProvider);
     return DecoratedBox(
       decoration: const BoxDecoration(
-        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.white, Color(0xFFF1F8F6)]),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Colors.white, Color(0xFFF1F8F6)],
+        ),
       ),
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -84,7 +96,10 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
                 ],
               )
             else
-              Text('Voice is off — read it aloud from the script.', style: AppTypography.ui(size: 12.5, color: AppColors.ink3)),
+              Text(
+                'Voice is off — read it aloud from the script.',
+                style: AppTypography.ui(size: 12.5, color: AppColors.ink3),
+              ),
             const Spacer(),
             MozhiCard(
               color: const Color(0xFFF0FAF4),
@@ -106,10 +121,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => setState(() => _i++),
-                    child: const Text('Skip'),
-                  ),
+                  child: OutlinedButton(onPressed: () => setState(() => _i++), child: const Text('Skip')),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -164,13 +176,8 @@ class _RolePlayState extends ConsumerState<_RolePlay> {
       ('വേണം, നന്ദി', 'Yes, thanks', true),
       ('വേണ്ട', "No, don't want", true),
     ]),
-    _Turn('ഇതാ ചായ!', "Here's your tea!", [
-      ('എത്രയാ?', 'How much?', true),
-      ('നന്ദി!', 'Thank you!', true),
-    ]),
-    _Turn('പത്ത് രൂപ.', 'Ten rupees.', [
-      ('ശരി, നന്ദി!', 'Okay, thank you!', true),
-    ]),
+    _Turn('ഇതാ ചായ!', "Here's your tea!", [('എത്രയാ?', 'How much?', true), ('നന്ദി!', 'Thank you!', true)]),
+    _Turn('പത്ത് രൂപ.', 'Ten rupees.', [('ശരി, നന്ദി!', 'Okay, thank you!', true)]),
   ];
 
   final List<(bool me, String ml, String en)> _log = [];
@@ -223,7 +230,10 @@ class _RolePlayState extends ConsumerState<_RolePlay> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Flexible(child: ScriptText(m.$2, size: 15, color: m.$1 ? Colors.white : AppColors.plum)),
-                            if (!m.$1) ...[const SizedBox(width: 6), ListenButton(text: m.$2, locale: locale, size: 28, filled: false)],
+                            if (!m.$1) ...[
+                              const SizedBox(width: 6),
+                              ListenButton(text: m.$2, locale: locale, size: 28, filled: false),
+                            ],
                           ],
                         ),
                         Text(m.$3, style: AppTypography.ui(size: 11, color: m.$1 ? Colors.white70 : AppColors.ink3)),
@@ -239,7 +249,10 @@ class _RolePlayState extends ConsumerState<_RolePlay> {
           child: done
               ? Column(
                   children: [
-                    Text('Kollam! You ordered tea in Malayalam. ☕', style: AppTypography.ui(weight: FontWeight.w700, color: AppColors.tealDeep)),
+                    Text(
+                      'Kollam! You ordered tea in Malayalam. ☕',
+                      style: AppTypography.ui(weight: FontWeight.w700, color: AppColors.tealDeep),
+                    ),
                     const SizedBox(height: 10),
                     OutlinedButton(
                       onPressed: () => setState(() {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -27,7 +27,10 @@ class ProfileScreen extends ConsumerWidget {
             const SizedBox(height: 6),
             Center(child: Text(s.name, style: AppTypography.display(size: 24))),
             Center(
-              child: Text('Learning ${pack?.meta.name ?? '…'} · 🔥 ${l.streak} days', style: AppTypography.ui(size: 12.5, color: AppColors.ink3)),
+              child: Text(
+                'Learning ${pack?.meta.name ?? '…'} · 🔥 ${l.streak} days',
+                style: AppTypography.ui(size: 12.5, color: AppColors.ink3),
+              ),
             ),
             const SizedBox(height: 18),
             Row(
@@ -40,7 +43,12 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 20),
-            _Row(icon: '🔊', label: 'Voice & Audio', value: s.voiceEnabled ? _engineLabel(s.engine) : 'Off', onTap: () => context.push('/voice')),
+            _Row(
+              icon: '🔊',
+              label: 'Voice & Audio',
+              value: s.voiceEnabled ? _engineLabel(s.engine) : 'Off',
+              onTap: () => context.push('/voice'),
+            ),
             _Row(
               icon: '🎯',
               label: 'Daily goal',
@@ -69,12 +77,12 @@ class ProfileScreen extends ConsumerWidget {
 }
 
 String _engineLabel(AudioEngine e) => switch (e) {
-      AudioEngine.auto => 'Auto',
-      AudioEngine.offlineOnly => 'Offline only',
-      AudioEngine.sarvam => 'Sarvam',
-      AudioEngine.bhashini => 'Bhashini',
-      AudioEngine.off => 'Off',
-    };
+  AudioEngine.auto => 'Auto',
+  AudioEngine.offlineOnly => 'Offline only',
+  AudioEngine.sarvam => 'Sarvam',
+  AudioEngine.bhashini => 'Bhashini',
+  AudioEngine.off => 'Off',
+};
 
 class _Num extends StatelessWidget {
   const _Num(this.v, this.l);
@@ -82,14 +90,16 @@ class _Num extends StatelessWidget {
   final String l;
   @override
   Widget build(BuildContext context) => Expanded(
-        child: MozhiCard(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: Column(children: [
-            Text(v, style: AppTypography.display(size: 22)),
-            Text(l, style: AppTypography.ui(size: 11, color: AppColors.ink3)),
-          ]),
-        ),
-      );
+    child: MozhiCard(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Column(
+        children: [
+          Text(v, style: AppTypography.display(size: 22)),
+          Text(l, style: AppTypography.ui(size: 11, color: AppColors.ink3)),
+        ],
+      ),
+    ),
+  );
 }
 
 class _Row extends StatelessWidget {
@@ -101,21 +111,23 @@ class _Row extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: MozhiCard(
-          onTap: onTap,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            children: [
-              Text(icon, style: const TextStyle(fontSize: 18)),
-              const SizedBox(width: 12),
-              Expanded(child: Text(label, style: AppTypography.ui(weight: FontWeight.w600))),
-              ScriptText(value, size: 12.5, color: AppColors.ink3, weight: FontWeight.w500),
-              const Icon(Icons.chevron_right_rounded, color: AppColors.ink3),
-            ],
+    padding: const EdgeInsets.only(bottom: 8),
+    child: MozhiCard(
+      onTap: onTap,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(
+        children: [
+          Text(icon, style: const TextStyle(fontSize: 18)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(label, style: AppTypography.ui(weight: FontWeight.w600)),
           ),
-        ),
-      );
+          ScriptText(value, size: 12.5, color: AppColors.ink3, weight: FontWeight.w500),
+          const Icon(Icons.chevron_right_rounded, color: AppColors.ink3),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Voice & Audio — the home of voice independence.
@@ -162,7 +174,7 @@ class VoiceSettingsScreen extends ConsumerWidget {
             child: SwitchListTile(
               title: Text('Voice features', style: AppTypography.ui(weight: FontWeight.w600)),
               value: s.voiceEnabled,
-              activeColor: AppColors.teal,
+              activeThumbColor: AppColors.teal,
               onChanged: (on) => notifier.update((x) => x.copyWith(engine: on ? AudioEngine.auto : AudioEngine.off)),
             ),
           ),
@@ -171,18 +183,20 @@ class VoiceSettingsScreen extends ConsumerWidget {
             const SectionLabel('Pronunciation engine'),
             MozhiCard(
               padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  for (final e in options)
-                    RadioListTile<AudioEngine>(
-                      value: e,
-                      groupValue: s.engine,
-                      activeColor: AppColors.orange,
-                      title: Text(_engineLabel(e), style: AppTypography.ui(weight: FontWeight.w600)),
-                      subtitle: Text(blurbs[e]!, style: AppTypography.ui(size: 11.5, color: AppColors.ink3)),
-                      onChanged: (v) => notifier.update((x) => x.copyWith(engine: v)),
-                    ),
-                ],
+              child: RadioGroup<AudioEngine>(
+                groupValue: s.engine,
+                onChanged: (v) => notifier.update((x) => x.copyWith(engine: v)),
+                child: Column(
+                  children: [
+                    for (final e in options)
+                      RadioListTile<AudioEngine>(
+                        value: e,
+                        activeColor: AppColors.orange,
+                        title: Text(_engineLabel(e), style: AppTypography.ui(weight: FontWeight.w600)),
+                        subtitle: Text(blurbs[e]!, style: AppTypography.ui(size: 11.5, color: AppColors.ink3)),
+                      ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 18),

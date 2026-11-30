@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
@@ -48,15 +48,15 @@ abstract final class AppTypography {
   }
 
   static TextTheme textTheme() => TextTheme(
-        displayLarge: display(size: 40),
-        displayMedium: display(size: 32),
-        headlineMedium: display(size: 24),
-        titleLarge: display(size: 20),
-        titleMedium: ui(size: 16, weight: FontWeight.w700),
-        bodyLarge: ui(size: 16),
-        bodyMedium: ui(size: 14),
-        bodySmall: ui(size: 12, color: AppColors.ink2),
-        labelLarge: ui(size: 15, weight: FontWeight.w700),
-        labelSmall: ui(size: 11, weight: FontWeight.w700, color: AppColors.ink3),
-      );
+    displayLarge: display(size: 40),
+    displayMedium: display(size: 32),
+    headlineMedium: display(size: 24),
+    titleLarge: display(size: 20),
+    titleMedium: ui(size: 16, weight: FontWeight.w700),
+    bodyLarge: ui(size: 16),
+    bodyMedium: ui(size: 14),
+    bodySmall: ui(size: 12, color: AppColors.ink2),
+    labelLarge: ui(size: 15, weight: FontWeight.w700),
+    labelSmall: ui(size: 11, weight: FontWeight.w700, color: AppColors.ink3),
+  );
 }

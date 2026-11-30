@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -62,7 +62,9 @@ class GrowScreen extends ConsumerWidget {
                           SizedBox(width: 92, child: Text(cat, style: AppTypography.ui(size: 12.5))),
                           Expanded(
                             child: MozhiBar(
-                              value: pack.inCategory(cat).isEmpty ? 0 : learning.knownCount(pack.inCategory(cat)) / pack.inCategory(cat).length,
+                              value: pack.inCategory(cat).isEmpty
+                                  ? 0
+                                  : learning.knownCount(pack.inCategory(cat)) / pack.inCategory(cat).length,
                               gradient: AppColors.growGradient,
                             ),
                           ),
@@ -73,7 +75,11 @@ class GrowScreen extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 14),
-          Text('$reviewed cards in long-term memory · ${learning.xp} XP', textAlign: TextAlign.center, style: AppTypography.ui(size: 12, color: AppColors.ink3)),
+          Text(
+            '$reviewed cards in long-term memory · ${learning.xp} XP',
+            textAlign: TextAlign.center,
+            style: AppTypography.ui(size: 12, color: AppColors.ink3),
+          ),
         ],
       ),
     );
@@ -88,16 +94,16 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Expanded(
-        child: MozhiCard(
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-          child: Column(
-            children: [
-              Text(value, style: AppTypography.display(size: 24, color: color)),
-              Text(label, style: AppTypography.ui(size: 11, color: AppColors.ink3)),
-            ],
-          ),
-        ),
-      );
+    child: MozhiCard(
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+      child: Column(
+        children: [
+          Text(value, style: AppTypography.display(size: 24, color: color)),
+          Text(label, style: AppTypography.ui(size: 11, color: AppColors.ink3)),
+        ],
+      ),
+    ),
+  );
 }
 
 class _MilestoneRow extends StatelessWidget {
@@ -127,7 +133,9 @@ class _MilestoneRow extends StatelessWidget {
                   color: m.done ? AppColors.ok : (active ? null : AppColors.lavender),
                   gradient: active ? AppColors.warmGradient : null,
                 ),
-                child: m.done ? const Icon(Icons.check_rounded, color: Colors.white) : Text(m.milestone.emoji, style: const TextStyle(fontSize: 20)),
+                child: m.done
+                    ? const Icon(Icons.check_rounded, color: Colors.white)
+                    : Text(m.milestone.emoji, style: const TextStyle(fontSize: 20)),
               ),
               const SizedBox(width: 12),
               Expanded(

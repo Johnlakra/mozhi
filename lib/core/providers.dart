@@ -104,7 +104,7 @@ class LearningNotifier extends Notifier<LearningState> {
 
 final learningProvider = NotifierProvider<LearningNotifier, LearningState>(LearningNotifier.new);
 
-/// Today's session. [filter] is null (daily mix), "cat:<Category>" or "tag:<tag>".
+/// Today's session. [filter] is null (daily mix), `cat:<Category>` or `tag:<tag>`.
 /// Voice-aware: excludes audio-required items when voice is off.
 final sessionProvider = FutureProvider.autoDispose.family<List<QueueItem>, String?>((ref, filter) async {
   final pack = await ref.watch(activePackProvider.future);

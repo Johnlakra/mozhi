@@ -32,32 +32,32 @@ class PackMeta {
 
   /// Locale code for TTS engines (Sarvam / flutter_tts), e.g. "ml-IN".
   String get ttsLocale => switch (targetLang) {
-        'ml' => 'ml-IN',
-        'hi' => 'hi-IN',
-        'pa' => 'pa-IN',
-        'ta' => 'ta-IN',
-        'te' => 'te-IN',
-        'kn' => 'kn-IN',
-        'bn' => 'bn-IN',
-        'mr' => 'mr-IN',
-        'gu' => 'gu-IN',
-        'es' => 'es-ES',
-        'fr' => 'fr-FR',
-        _ => targetLang,
-      };
+    'ml' => 'ml-IN',
+    'hi' => 'hi-IN',
+    'pa' => 'pa-IN',
+    'ta' => 'ta-IN',
+    'te' => 'te-IN',
+    'kn' => 'kn-IN',
+    'bn' => 'bn-IN',
+    'mr' => 'mr-IN',
+    'gu' => 'gu-IN',
+    'es' => 'es-ES',
+    'fr' => 'fr-FR',
+    _ => targetLang,
+  };
 
   factory PackMeta.fromJson(Map<String, dynamic> json) => PackMeta(
-        id: json['id'] as String,
-        name: json['name'] as String,
-        targetLang: json['targetLang'] as String,
-        script: (json['script'] ?? '') as String,
-        baseLangs: ((json['baseLangs'] as List?) ?? const ['en']).map((e) => e.toString()).toList(),
-        version: (json['version'] ?? '1.0.0') as String,
-        cardCount: (json['cardCount'] as num?)?.toInt() ?? 0,
-        sizeMB: (json['sizeMB'] as num?)?.toDouble() ?? 0,
-        audioIncluded: (json['audioIncluded'] as bool?) ?? false,
-        license: (json['license'] ?? '') as String,
-      );
+    id: json['id'] as String,
+    name: json['name'] as String,
+    targetLang: json['targetLang'] as String,
+    script: (json['script'] ?? '') as String,
+    baseLangs: ((json['baseLangs'] as List?) ?? const ['en']).map((e) => e.toString()).toList(),
+    version: (json['version'] ?? '1.0.0') as String,
+    cardCount: (json['cardCount'] as num?)?.toInt() ?? 0,
+    sizeMB: (json['sizeMB'] as num?)?.toDouble() ?? 0,
+    audioIncluded: (json['audioIncluded'] as bool?) ?? false,
+    license: (json['license'] ?? '') as String,
+  );
 }
 
 @immutable
@@ -77,11 +77,13 @@ class LanguagePack {
 
   List<String> get categories {
     final seen = <String>{};
-    return [for (final c in cards) if (seen.add(c.category)) c.category];
+    return [
+      for (final c in cards)
+        if (seen.add(c.category)) c.category,
+    ];
   }
 
-  List<Flashcard> inCategory(String category) =>
-      cards.where((c) => c.category == category).toList(growable: false);
+  List<Flashcard> inCategory(String category) => cards.where((c) => c.category == category).toList(growable: false);
 
   List<Flashcard> withTag(String tag) => cards.where((c) => c.tags.contains(tag)).toList(growable: false);
 }

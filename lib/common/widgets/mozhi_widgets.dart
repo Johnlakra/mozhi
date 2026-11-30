@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
@@ -30,12 +30,12 @@ class ScriptText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text,
-        textAlign: align,
-        maxLines: maxLines,
-        overflow: maxLines == null ? null : TextOverflow.ellipsis,
-        style: AppTypography.forScript(AppTypography.detect(text), size: size, weight: weight, color: color),
-      );
+    text,
+    textAlign: align,
+    maxLines: maxLines,
+    overflow: maxLines == null ? null : TextOverflow.ellipsis,
+    style: AppTypography.forScript(AppTypography.detect(text), size: size, weight: weight, color: color),
+  );
 }
 
 /// Rounded surface card. [gradient] makes it a hero card.
@@ -102,17 +102,19 @@ class ProgressRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: value.clamp(0, 1)),
-        duration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : const Duration(milliseconds: 900),
-        curve: Curves.easeOutCubic,
-        builder: (_, v, __) => SizedBox.square(
-          dimension: size,
-          child: CustomPaint(
-            painter: _RingPainter(v, stroke, color, track),
-            child: Center(child: center),
-          ),
-        ),
-      );
+    tween: Tween(begin: 0, end: value.clamp(0, 1)),
+    duration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
+        ? Duration.zero
+        : const Duration(milliseconds: 900),
+    curve: Curves.easeOutCubic,
+    builder: (_, v, _) => SizedBox.square(
+      dimension: size,
+      child: CustomPaint(
+        painter: _RingPainter(v, stroke, color, track),
+        child: Center(child: center),
+      ),
+    ),
+  );
 }
 
 class _RingPainter extends CustomPainter {
@@ -145,18 +147,20 @@ class MozhiBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(height),
-        child: SizedBox(
-          height: height,
-          child: Stack(children: [
-            const Positioned.fill(child: ColoredBox(color: Color(0xFFEEE3D6))),
-            FractionallySizedBox(
-              widthFactor: value.clamp(0, 1),
-              child: DecoratedBox(decoration: BoxDecoration(gradient: gradient)),
-            ),
-          ]),
-        ),
-      );
+    borderRadius: BorderRadius.circular(height),
+    child: SizedBox(
+      height: height,
+      child: Stack(
+        children: [
+          const Positioned.fill(child: ColoredBox(color: Color(0xFFEEE3D6))),
+          FractionallySizedBox(
+            widthFactor: value.clamp(0, 1),
+            child: DecoratedBox(decoration: BoxDecoration(gradient: gradient)),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Small rounded label.
@@ -168,12 +172,15 @@ class Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-          child: Text(label, style: AppTypography.ui(size: 11, weight: FontWeight.w700, color: fg)),
-        ),
-      );
+    decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      child: Text(
+        label,
+        style: AppTypography.ui(size: 11, weight: FontWeight.w700, color: fg),
+      ),
+    ),
+  );
 }
 
 /// 🔊 button. Voice-optional by construction: renders NOTHING when voice is off,
@@ -205,15 +212,14 @@ class _ListenButtonState extends ConsumerState<ListenButton> {
 
   Future<void> _play() async {
     setState(() => _playing = true);
-    final played = await ref.read(audioServiceProvider).speak(
-          SpeechRequest(text: widget.text, locale: widget.locale, clipPath: widget.clipPath, slow: widget.slow),
-        );
+    final played = await ref
+        .read(audioServiceProvider)
+        .speak(SpeechRequest(text: widget.text, locale: widget.locale, clipPath: widget.clipPath, slow: widget.slow));
     if (!mounted) return;
     setState(() => _playing = false);
     if (!played) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No voice available right now — keep going, audio is optional.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('No voice available right now — keep going, audio is optional.')));
     }
   }
 
@@ -238,7 +244,10 @@ class _ListenButtonState extends ConsumerState<ListenButton> {
           ),
           child: Center(
             child: widget.slow
-                ? Text('0.5×', style: AppTypography.ui(size: 11, weight: FontWeight.w800, color: AppColors.ink2))
+                ? Text(
+                    '0.5×',
+                    style: AppTypography.ui(size: 11, weight: FontWeight.w800, color: AppColors.ink2),
+                  )
                 : Icon(
                     _playing ? Icons.graphic_eq_rounded : Icons.volume_up_rounded,
                     color: widget.filled ? Colors.white : AppColors.orange,
@@ -256,7 +265,10 @@ class SectionLabel extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(text.toUpperCase(), style: AppTypography.ui(size: 11, weight: FontWeight.w700, color: AppColors.ink3).copyWith(letterSpacing: 1.1)),
-      );
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      text.toUpperCase(),
+      style: AppTypography.ui(size: 11, weight: FontWeight.w700, color: AppColors.ink3).copyWith(letterSpacing: 1.1),
+    ),
+  );
 }

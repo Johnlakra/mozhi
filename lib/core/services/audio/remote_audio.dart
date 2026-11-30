@@ -23,9 +23,11 @@ abstract final class AudioKeys {
 /// Shared plumbing: online check, disk cache, playback of fetched bytes.
 abstract class _RemoteAudio implements AudioService {
   _RemoteAudio({Dio? dio, AudioPlayer? player, Connectivity? connectivity})
-      : dio = dio ?? Dio(BaseOptions(connectTimeout: const Duration(seconds: 4), receiveTimeout: const Duration(seconds: 8))),
-        _player = player ?? AudioPlayer(),
-        _connectivity = connectivity ?? Connectivity();
+    : dio =
+          dio ??
+          Dio(BaseOptions(connectTimeout: const Duration(seconds: 4), receiveTimeout: const Duration(seconds: 8))),
+      _player = player ?? AudioPlayer(),
+      _connectivity = connectivity ?? Connectivity();
 
   final Dio dio;
   final AudioPlayer _player;
@@ -87,10 +89,7 @@ class SarvamAudio extends _RemoteAudio {
   Future<List<int>> synthesize(SpeechRequest request) async {
     final res = await dio.post<Map<String, dynamic>>(
       'https://api.sarvam.ai/text-to-speech',
-      options: Options(headers: {
-        'api-subscription-key': AudioKeys.sarvam,
-        'Content-Type': 'application/json',
-      }),
+      options: Options(headers: {'api-subscription-key': AudioKeys.sarvam, 'Content-Type': 'application/json'}),
       data: {
         'text': request.text,
         'target_language_code': request.locale,

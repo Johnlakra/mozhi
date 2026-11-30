@@ -3,18 +3,23 @@ import 'package:mozhi/data/models/flashcard.dart';
 import 'package:mozhi/data/srs/fsrs.dart';
 import 'package:mozhi/data/srs/review_queue.dart';
 
-Flashcard card(int id, {AudioMode mode = AudioMode.enhances, int freq = 100, String cat = 'Greeting', List<String> tags = const []}) =>
-    Flashcard(
-      id: id,
-      packId: 't',
-      category: cat,
-      front: 'x$id',
-      roman: 'x',
-      meanings: const {'en': 'x'},
-      freqRank: freq,
-      audioMode: mode,
-      tags: tags,
-    );
+Flashcard card(
+  int id, {
+  AudioMode mode = AudioMode.enhances,
+  int freq = 100,
+  String cat = 'Greeting',
+  List<String> tags = const [],
+}) => Flashcard(
+  id: id,
+  packId: 't',
+  category: cat,
+  front: 'x$id',
+  roman: 'x',
+  meanings: const {'en': 'x'},
+  freqRank: freq,
+  audioMode: mode,
+  tags: tags,
+);
 
 void main() {
   const builder = ReviewQueueBuilder();
@@ -32,7 +37,14 @@ void main() {
     final cards = [for (var i = 1; i <= 20; i++) card(i)];
     final states = {
       for (final c in cards)
-        c.key: MemoryState(phase: CardPhase.review, stability: 3, difficulty: 5, due: now.subtract(const Duration(days: 1)), lastReview: now.subtract(const Duration(days: 4)), reps: 2),
+        c.key: MemoryState(
+          phase: CardPhase.review,
+          stability: 3,
+          difficulty: 5,
+          due: now.subtract(const Duration(days: 1)),
+          lastReview: now.subtract(const Duration(days: 4)),
+          reps: 2,
+        ),
     };
     final q = builder.build(cards: cards, states: states, now: now, newCardsPerDay: 0, audioEnabled: false);
     expect(q, hasLength(20));
@@ -53,25 +65,61 @@ void main() {
   });
 
   test('new words are always met by reading first', () {
-    final q = builder.build(cards: [card(2), card(4)], states: const {}, now: now, newCardsPerDay: 5, audioEnabled: true);
+    final q = builder.build(
+      cards: [card(2), card(4)],
+      states: const {},
+      now: now,
+      newCardsPerDay: 5,
+      audioEnabled: true,
+    );
     expect(q.every((i) => i.exercise == ExerciseType.flashcard), isTrue);
   });
 
   test('cards not yet due are left alone', () {
     final c = card(1);
-    final states = {c.key: MemoryState(phase: CardPhase.review, stability: 10, difficulty: 5, due: now.add(const Duration(days: 3)), reps: 2)};
+    final states = {
+      c.key: MemoryState(
+        phase: CardPhase.review,
+        stability: 10,
+        difficulty: 5,
+        due: now.add(const Duration(days: 3)),
+        reps: 2,
+      ),
+    };
     final q = builder.build(cards: [c], states: states, now: now, newCardsPerDay: 5, audioEnabled: true);
     expect(q, isEmpty);
   });
 
   test('category and tag filters work; grammar can be excluded', () {
-    final cards = [card(1, cat: 'Food', tags: ['milestone:food']), card(2, cat: 'Grammar'), card(3, cat: 'Greeting')];
+    final cards = [
+      card(1, cat: 'Food', tags: ['milestone:food']),
+      card(2, cat: 'Grammar'),
+      card(3, cat: 'Greeting'),
+    ];
     expect(
-      builder.build(cards: cards, states: const {}, now: now, newCardsPerDay: 9, audioEnabled: true, onlyTag: 'milestone:food').map((i) => i.card.id),
+      builder
+          .build(
+            cards: cards,
+            states: const {},
+            now: now,
+            newCardsPerDay: 9,
+            audioEnabled: true,
+            onlyTag: 'milestone:food',
+          )
+          .map((i) => i.card.id),
       [1],
     );
     expect(
-      builder.build(cards: cards, states: const {}, now: now, newCardsPerDay: 9, audioEnabled: true, excludeCategories: {'Grammar'}).map((i) => i.card.id),
+      builder
+          .build(
+            cards: cards,
+            states: const {},
+            now: now,
+            newCardsPerDay: 9,
+            audioEnabled: true,
+            excludeCategories: {'Grammar'},
+          )
+          .map((i) => i.card.id),
       isNot(contains(2)),
     );
   });

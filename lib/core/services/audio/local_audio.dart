@@ -4,7 +4,7 @@ import 'package:just_audio/just_audio.dart';
 
 import 'audio_service.dart';
 
-/// Plays clips bundled with a pack (assets/packs/<pack>/audio/*.mp3|wav).
+/// Plays clips bundled with a pack (`assets/packs/<pack>/audio/*.mp3|wav`).
 /// Best quality, instant, fully offline.
 class CachedClipAudio implements AudioService {
   CachedClipAudio({AudioPlayer? player}) : _player = player ?? AudioPlayer();

@@ -5,12 +5,7 @@ import 'package:flutter/foundation.dart';
 /// Milestones are soft-locked: jumpable, never hard gates.
 @immutable
 class Milestone {
-  const Milestone({
-    required this.id,
-    required this.title,
-    required this.emoji,
-    required this.tag,
-  });
+  const Milestone({required this.id, required this.title, required this.emoji, required this.tag});
 
   final String id;
   final String title;
