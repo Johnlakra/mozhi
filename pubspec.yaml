@@ -43,7 +43,8 @@ dependencies:
 
   # Added by agents in later phases:
   #   rive                                                            -> Phase 7
-  #   fl_chart, table_calendar                                        -> Phase 3
+  # (fl_chart / table_calendar were not needed: Phase 3 draws the forecast
+  #  bars and streak heatmap with plain widgets.)
 
 dev_dependencies:
   flutter_test:

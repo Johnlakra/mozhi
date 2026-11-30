@@ -6,124 +6,162 @@ import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
+import 'learn_providers.dart';
 
-/// Open topic map — no gatekeepers. Grammar is visible but optional.
+/// 09 · Topic browser — an open map, no gatekeepers. Jump into any topic;
+/// grammar is visible but flagged OPTIONAL.
 class LearnScreen extends ConsumerWidget {
   const LearnScreen({super.key});
 
-  static const _emoji = {
-    'Vowel': '🔤',
-    'Consonant': '🔡',
-    'Chillu': '✒️',
-    'Conjunct': '🔗',
-    'Sound': '👂',
-    'Greeting': '👋',
-    'Question': '❓',
-    'Pronoun': '🙋',
-    'Number': '🔢',
-    'Family': '👨‍👩‍👧',
-    'Food': '🍲',
-    'Verb': '🏃',
-    'Time': '🕒',
-    'Adjective': '🎨',
-    'Place': '📍',
-    'Body': '🖐️',
-    'Shopping': '🛍️',
-    'Travel': '🛺',
-    'Sentence': '💬',
-    'Grammar': '📘',
-  };
-
-  static const _groups = <String, List<String>>{
-    'Survival first': ['Greeting', 'Question', 'Pronoun', 'Number', 'Sentence'],
-    'Everyday life': ['Food', 'Family', 'Verb', 'Time', 'Adjective', 'Place', 'Body', 'Shopping', 'Travel'],
-    'Read the script': ['Vowel', 'Consonant', 'Chillu', 'Conjunct', 'Sound'],
-    'When you\'re ready': ['Grammar'],
-  };
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final groups = ref.watch(topicGroupsProvider);
     final pack = ref.watch(activePackProvider);
-    final learning = ref.watch(learningProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Learn')),
-      body: pack.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load the pack: $e')),
-        data: (p) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+      body: switch ((groups, pack)) {
+        (final g?, _) => ListView(
+          padding: const EdgeInsets.fromLTRB(AppSpace.xl - 4, AppSpace.xs, AppSpace.xl - 4, AppSpace.xl),
           children: [
-            for (final group in _groups.entries) ...[
-              SectionLabel(group.key),
-              for (final cat in group.value.where(p.categories.contains))
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Builder(
-                    builder: (context) {
-                      final cards = p.inCategory(cat);
-                      final known = learning.knownCount(cards);
-                      final optional = cat == 'Grammar';
-                      return MozhiCard(
-                        onTap: () => context.push('/review?cat=${Uri.encodeComponent(cat)}'),
-                        color: optional ? AppColors.lavenderWash : null,
-                        child: Row(
-                          children: [
-                            Text(_emoji[cat] ?? '📚', style: const TextStyle(fontSize: 24)),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(_label(cat), style: AppTypography.ui(weight: FontWeight.w700)),
-                                      if (optional) ...[const SizedBox(width: 8), const MozhiPill('OPTIONAL')],
-                                    ],
-                                  ),
-                                  const SizedBox(height: 6),
-                                  optional
-                                      ? Text(
-                                          'Patterns make sense once you can talk',
-                                          style: AppTypography.ui(size: 11.5, color: AppColors.ink3),
-                                        )
-                                      : MozhiBar(value: cards.isEmpty ? 0 : known / cards.length),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Text('$known/${cards.length}', style: AppTypography.ui(size: 12, color: AppColors.ink3)),
-                          ],
+            Row(
+              children: [
+                Expanded(
+                  child: GradientCard(
+                    padding: const EdgeInsets.all(AppSpace.lg),
+                    onTap: () => context.push('/review'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('🧠', style: AppTypography.ui(size: 22)),
+                        Text(
+                          "Today's mix",
+                          style: AppTypography.ui(weight: FontWeight.w700, color: AppColors.onAccent),
                         ),
-                      );
-                    },
+                        Text(
+                          'Due words + new ones',
+                          style: AppTypography.ui(size: 11.5, color: AppColors.onAccentMuted),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              const SizedBox(height: 8),
+                const SizedBox(width: AppSpace.md),
+                Expanded(
+                  child: GradientCard(
+                    gradient: AppColors.dreamGradient,
+                    padding: const EdgeInsets.all(AppSpace.lg),
+                    onTap: () => context.push('/learn/script'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const ScriptText('അ', size: 22, color: AppColors.onAccent),
+                        Text(
+                          'Read & trace',
+                          style: AppTypography.ui(weight: FontWeight.w700, color: AppColors.onAccent),
+                        ),
+                        Text('Learn the letters', style: AppTypography.ui(size: 11.5, color: AppColors.onAccentMuted)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpace.lg + 2),
+            for (final group in g) ...[
+              SectionLabel(group.title),
+              for (final t in group.topics)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpace.sm + 2),
+                  child: TopicTile(topic: t),
+                ),
+              const SizedBox(height: AppSpace.sm),
             ],
           ],
         ),
+        (_, AsyncError()) => const _PackTrouble(),
+        _ => const Center(child: CircularProgressIndicator()),
+      },
+    );
+  }
+}
+
+/// One topic row: tap to practise, "Quiz" to test yourself. Never locked.
+class TopicTile extends StatelessWidget {
+  const TopicTile({super.key, required this.topic});
+  final TopicSummary topic;
+
+  @override
+  Widget build(BuildContext context) {
+    final cat = Uri.encodeComponent(topic.category);
+    return MozhiCard(
+      onTap: () => context.push('/review?cat=$cat'),
+      color: topic.optional ? AppColors.lavenderWash : null,
+      child: Row(
+        children: [
+          Text(topic.emoji, style: AppTypography.ui(size: 24)),
+          const SizedBox(width: AppSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: AppSpace.sm,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(topic.label, style: AppTypography.ui(weight: FontWeight.w700)),
+                    if (topic.optional) const MozhiPill('OPTIONAL'),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                if (topic.optional)
+                  Text(
+                    'Patterns make sense once you can talk',
+                    style: AppTypography.ui(size: 11.5, color: AppColors.ink3),
+                  )
+                else
+                  MozhiBar(value: topic.ratio),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpace.sm + 2),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text('${topic.known}/${topic.total}', style: AppTypography.ui(size: 12, color: AppColors.ink3)),
+              if (!topic.optional && topic.total >= 3) ...[
+                const SizedBox(height: AppSpace.xs),
+                MozhiPill('Quiz', variant: MozhiPillVariant.ghost, onTap: () => context.push('/quiz?cat=$cat')),
+              ],
+            ],
+          ),
+        ],
       ),
     );
   }
+}
 
-  static String _label(String cat) => switch (cat) {
-    'Greeting' => 'Greetings & basics',
-    'Question' => 'Question words',
-    'Pronoun' => 'People words',
-    'Number' => 'Numbers',
-    'Sentence' => 'Everyday sentences',
-    'Food' => 'Food & drink',
-    'Verb' => 'Doing words',
-    'Time' => 'Time & days',
-    'Adjective' => 'Describing words',
-    'Place' => 'Places & directions',
-    'Vowel' => 'Vowels',
-    'Consonant' => 'Consonants',
-    'Chillu' => 'Final letters (chillu)',
-    'Conjunct' => 'Joined letters',
-    'Sound' => 'Tricky sounds',
-    'Grammar' => 'Grammar patterns',
-    _ => cat,
-  };
+class _PackTrouble extends StatelessWidget {
+  const _PackTrouble();
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpace.xl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const KiliMascot(size: 100),
+          const SizedBox(height: AppSpace.md),
+          Text(
+            "Kili couldn't open this language pack. Try another one from Languages.",
+            textAlign: TextAlign.center,
+            style: AppTypography.ui(color: AppColors.ink2),
+          ),
+          const SizedBox(height: AppSpace.md),
+          MozhiButton(label: 'Open Languages', expand: false, onPressed: () => context.push('/packs')),
+        ],
+      ),
+    ),
+  );
 }

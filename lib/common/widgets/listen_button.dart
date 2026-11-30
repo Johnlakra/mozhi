@@ -7,7 +7,8 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_typography.dart';
 
-/// 🔊 button. Voice-optional by construction: renders NOTHING when voice is off,
+/// 🔊 button. Voice-optional by construction: renders NOTHING when audio is
+/// unavailable (`audioAvailableProvider`),
 /// and silently does nothing if no backend can play. Never blocks the screen.
 class ListenButton extends ConsumerStatefulWidget {
   const ListenButton({
@@ -49,7 +50,7 @@ class _ListenButtonState extends ConsumerState<ListenButton> {
 
   @override
   Widget build(BuildContext context) {
-    if (!ref.watch(voiceEnabledProvider)) return const SizedBox.shrink();
+    if (!ref.watch(audioAvailableProvider)) return const SizedBox.shrink();
     return Semantics(
       button: true,
       label: widget.slow ? 'Play slowly' : 'Play pronunciation',

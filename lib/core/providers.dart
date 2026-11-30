@@ -54,8 +54,15 @@ final audioServiceProvider = Provider<AudioResolver>((ref) {
   return resolver;
 });
 
-/// UI reads this to decide whether to show 🔊 controls at all.
+/// The learner's master voice switch (Settings → Voice & Audio).
 final voiceEnabledProvider = Provider<bool>((ref) => ref.watch(settingsProvider).voiceEnabled);
+
+/// Whether audio can be offered *right now*. Every 🔊 / 🎤 control and the
+/// review queue read this — never the raw setting — so a control hides (and
+/// `needs`-audio cards swap to their silent variants) whenever voice is off or
+/// no backend is usable. Phase 4 (@mozhi-audio-voice) can fold backend
+/// availability into this; today it follows the master switch.
+final audioAvailableProvider = Provider<bool>((ref) => ref.watch(voiceEnabledProvider));
 
 // ---------- content ----------
 final activePackProvider = FutureProvider<LanguagePack>((ref) {
@@ -126,7 +133,7 @@ final sessionProvider = FutureProvider.autoDispose.family<List<QueueItem>, Strin
     // Topic practice is opt-in, so it gets its own fixed batch (never a gate).
     newCardsPerDay: dailyMix ? settings.goal.newCardsPerDay : 15,
     newCardsSeenToday: dailyMix ? ref.read(progressStoreProvider).newCardsSeenToday(pack.meta.id, now) : 0,
-    audioEnabled: settings.voiceEnabled,
+    audioEnabled: ref.read(audioAvailableProvider),
     onlyCategory: category,
     onlyTag: tag,
     excludeCategories: filter == null ? const {'Grammar'} : const {},

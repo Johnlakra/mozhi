@@ -1,44 +1,48 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../data/repositories/pack_repository.dart';
+import 'packs_providers.dart';
 
-/// Language store. Bundled packs switch instantly; downloadable packs and
-/// import arrive in Phase 6 (@mozhi-language-packs).
+/// 20 · Language store — packs with size + audio, and custom/Anki import.
+/// Downloading remote packs arrives in Phase 6 (@mozhi-language-packs).
 class PacksScreen extends ConsumerWidget {
   const PacksScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final listings = ref.watch(storeListingsProvider);
     final active = ref.watch(settingsProvider.select((s) => s.packId));
     return Scaffold(
       appBar: AppBar(title: const Text('Languages')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+        padding: const EdgeInsets.fromLTRB(AppSpace.xl - 4, AppSpace.xs, AppSpace.xl - 4, AppSpace.xl),
         children: [
-          for (final p in packCatalog)
+          for (final p in listings)
             Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _PackTile(listing: p, active: p.id == active),
+              padding: const EdgeInsets.only(bottom: AppSpace.sm + 2),
+              child: PackTile(listing: p, active: p.id == active, onTap: () => context.push('/packs/${p.id}')),
             ),
           const SizedBox(height: 6),
           MozhiCard(
-            borderColor: AppColors.purple.withValues(alpha: 0.4),
-            onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Deck import (.json / Anki) arrives with the language-packs phase.')),
-            ),
+            color: AppColors.lavenderWash,
+            borderColor: AppColors.purpleLine,
+            onTap: () => context.push('/packs/import'),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Icon(Icons.file_open_rounded, color: AppColors.purpleDeep),
-                const SizedBox(width: 8),
-                Text(
-                  'Import a deck (.json / Anki)',
-                  style: AppTypography.ui(weight: FontWeight.w600, color: AppColors.purpleDeep),
+                const SizedBox(width: AppSpace.sm),
+                Flexible(
+                  child: Text(
+                    'Import a deck (.json / Anki)',
+                    style: AppTypography.ui(weight: FontWeight.w600, color: AppColors.purpleDeep),
+                  ),
                 ),
               ],
             ),
@@ -49,39 +53,52 @@ class PacksScreen extends ConsumerWidget {
   }
 }
 
-class _PackTile extends ConsumerWidget {
-  const _PackTile({required this.listing, required this.active});
+/// Glyph tile used in the store and on the pack detail header.
+class PackGlyph extends StatelessWidget {
+  const PackGlyph({super.key, required this.listing, this.size = 46});
   final PackListing listing;
-  final bool active;
+  final double size;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MozhiCard(
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      gradient: listing.isBundled ? AppColors.warmGradient : null,
+      color: listing.isBundled ? null : AppColors.lavender,
+      borderRadius: BorderRadius.circular(AppRadii.sm),
+    ),
+    child: ScriptText(
+      listing.glyph,
+      size: size * 0.48,
+      color: listing.isBundled ? AppColors.onAccent : AppColors.purpleDeep,
+    ),
+  );
+}
+
+class PackTile extends StatelessWidget {
+  const PackTile({super.key, required this.listing, required this.active, required this.onTap});
+  final PackListing listing;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => MozhiCard(
+    onTap: onTap,
     borderColor: active ? AppColors.orange : null,
     child: Row(
       children: [
-        Container(
-          width: 46,
-          height: 46,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            gradient: listing.isBundled ? AppColors.warmGradient : null,
-            color: listing.isBundled ? null : AppColors.lavender,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: ScriptText(
-            listing.glyph,
-            size: 22,
-            color: listing.isBundled ? AppColors.onAccent : AppColors.purpleDeep,
-          ),
-        ),
-        const SizedBox(width: 12),
+        PackGlyph(listing: listing),
+        const SizedBox(width: AppSpace.md),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(listing.name, style: AppTypography.ui(size: 15, weight: FontWeight.w700)),
               Text(
-                '${listing.words} words · ${listing.sizeMB < 1 ? '<1' : listing.sizeMB.toStringAsFixed(0)} MB${listing.hasAudio ? ' · audio' : ''}',
+                '${listing.words} words · ${listing.sizeMB < 1 ? '<1' : listing.sizeMB.toStringAsFixed(0)} MB'
+                '${listing.hasAudio ? ' · audio' : ''}',
                 style: AppTypography.ui(size: 12, color: AppColors.ink3),
               ),
             ],
@@ -90,25 +107,9 @@ class _PackTile extends ConsumerWidget {
         if (active)
           const MozhiPill('Learning', bg: AppColors.mint, fg: AppColors.tealDeep)
         else if (listing.isBundled)
-          FilledButton(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size(0, 36),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-            ),
-            onPressed: () => ref.read(settingsProvider.notifier).update((s) => s.copyWith(packId: listing.id)),
-            child: const Text('Switch'),
-          )
+          const MozhiPill('On device')
         else
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, 36),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-            ),
-            onPressed: () => ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text('${listing.name} download is coming in the language-packs phase.'))),
-            child: const Text('Get'),
-          ),
+          const MozhiPill('Get', variant: MozhiPillVariant.ghost, icon: Icons.download_rounded),
       ],
     ),
   );

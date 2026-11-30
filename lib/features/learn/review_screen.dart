@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:confetti/confetti.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -15,69 +14,59 @@ import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_typography.dart';
 import '../../data/models/flashcard.dart';
 import '../../data/models/language_pack.dart';
-import '../../data/srs/fsrs.dart';
 import '../../data/srs/review_queue.dart';
+import 'learn_providers.dart';
+import 'widgets/answer_option.dart';
+import 'widgets/tracing_pad.dart';
 
-/// The core learn loop. Works fully offline with voice off:
-/// the queue never contains audio-required items when voice is disabled,
-/// and a listening item whose audio fails degrades to a reading item in place.
-class ReviewScreen extends ConsumerStatefulWidget {
+typedef AnswerCallback = void Function({required bool gotIt});
+
+/// 10 / 11 · Flashcards — the core loop. Works fully offline with voice off:
+/// the queue never contains audio-required items when audio is unavailable
+/// (they arrive as silent variants), and a listening item whose audio fails
+/// degrades to a reading item in place.
+///
+/// Flow: flashcards → quick quiz → lesson complete.
+class ReviewScreen extends ConsumerWidget {
   const ReviewScreen({super.key, this.filter});
 
   /// null = daily mix, `cat:<Category>` or `tag:<tag>`.
   final String? filter;
 
   @override
-  ConsumerState<ReviewScreen> createState() => _ReviewScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = reviewSessionProvider(filter);
+    ref.listen(provider.select((s) => s.valueOrNull?.done ?? false), (was, done) {
+      if (done && was != true) {
+        final cards = ref.read(lessonResultProvider)?.cards.length ?? 0;
+        context.pushReplacement(cards >= 3 ? '/quiz' : '/complete');
+      }
+    });
+    final session = ref.watch(provider);
+    final pack = ref.watch(activePackProvider).valueOrNull;
+
+    return switch (session) {
+      AsyncData(:final value) when value.empty => _AllCaughtUp(filtered: filter != null),
+      AsyncData(:final value) when pack != null && value.current != null => _ReviewBody(
+        state: value,
+        pack: pack,
+        onAnswer: ({required gotIt}) => ref.read(provider.notifier).answer(gotIt: gotIt),
+      ),
+      AsyncError() => const _AllCaughtUp(trouble: true),
+      _ => const Scaffold(body: Center(child: CircularProgressIndicator())),
+    };
+  }
 }
 
-class _ReviewScreenState extends ConsumerState<ReviewScreen> {
-  List<QueueItem>? _items;
-  int _i = 0;
-  int _newLearned = 0;
-  int _correct = 0;
-  int _xpStart = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _xpStart = ref.read(learningProvider).xp;
-    ref.read(sessionProvider(widget.filter).future).then((items) {
-      if (mounted) setState(() => _items = items.take(20).toList());
-    });
-  }
-
-  Future<void> _rate(Flashcard card, Rating rating, {required bool isNew}) async {
-    HapticFeedback.lightImpact();
-    await ref.read(learningProvider.notifier).rate(card, rating);
-    if (!mounted) return;
-    setState(() {
-      if (rating != Rating.again) {
-        _correct++;
-        if (isNew) _newLearned++;
-      }
-      _i++;
-    });
-  }
+class _ReviewBody extends StatelessWidget {
+  const _ReviewBody({required this.state, required this.pack, required this.onAnswer});
+  final ReviewState state;
+  final LanguagePack pack;
+  final AnswerCallback onAnswer;
 
   @override
   Widget build(BuildContext context) {
-    final items = _items;
-    final pack = ref.watch(activePackProvider).valueOrNull;
-    if (items == null || pack == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-    if (items.isEmpty) return _AllCaughtUp(filtered: widget.filter != null);
-    if (_i >= items.length) {
-      return LessonComplete(
-        xp: ref.watch(learningProvider).xp - _xpStart,
-        newWords: _newLearned,
-        accuracy: items.isEmpty ? 1 : _correct / items.length,
-        streak: ref.watch(learningProvider).streak,
-      );
-    }
-
-    final item = items[_i];
+    final item = state.current!;
     return Scaffold(
       body: DecoratedBox(
         decoration: const BoxDecoration(gradient: AppColors.calmGradient),
@@ -85,14 +74,18 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(8, 4, 20, 8),
+                padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.xs, AppSpace.xl - 4, AppSpace.sm),
                 child: Row(
                   children: [
-                    IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => context.pop()),
-                    Expanded(child: MozhiBar(value: _i / items.length)),
-                    const SizedBox(width: 12),
+                    IconButton(
+                      tooltip: 'Close',
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: () => context.canPop() ? context.pop() : context.go('/learn'),
+                    ),
+                    Expanded(child: MozhiBar(value: state.progress)),
+                    const SizedBox(width: AppSpace.md),
                     Text(
-                      '${_i + 1}/${items.length}',
+                      '${state.index + 1}/${state.items.length}',
                       style: AppTypography.ui(size: 12, weight: FontWeight.w700, color: AppColors.ink2),
                     ),
                   ],
@@ -109,11 +102,17 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                     ),
                   ),
                   child: KeyedSubtree(
-                    key: ValueKey('${item.card.key}-$_i'),
+                    key: ValueKey('${item.card.key}-${state.index}'),
                     child: switch (item.exercise) {
-                      ExerciseType.multipleChoice => _ChoiceExercise(item: item, pack: pack, onDone: _rate),
-                      ExerciseType.listening => _ChoiceExercise(item: item, pack: pack, onDone: _rate, listening: true),
-                      _ => _FlashcardExercise(item: item, pack: pack, onDone: _rate),
+                      ExerciseType.multipleChoice => _ChoiceExercise(item: item, pack: pack, onAnswer: onAnswer),
+                      ExerciseType.listening => _ChoiceExercise(
+                        item: item,
+                        pack: pack,
+                        onAnswer: onAnswer,
+                        listening: true,
+                      ),
+                      ExerciseType.tracing => _TraceExercise(item: item, onAnswer: onAnswer),
+                      ExerciseType.flashcard => _FlashcardExercise(item: item, pack: pack, onAnswer: onAnswer),
                     },
                   ),
                 ),
@@ -126,95 +125,154 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   }
 }
 
-typedef RateCallback = Future<void> Function(Flashcard card, Rating rating, {required bool isNew});
-
-// ---------------------------------------------------------------- flashcard
-class _FlashcardExercise extends ConsumerStatefulWidget {
-  const _FlashcardExercise({required this.item, required this.pack, required this.onDone});
+/// Small tag above an exercise: "New word", "Reading version".
+class _ItemBadges extends StatelessWidget {
+  const _ItemBadges({required this.item});
   final QueueItem item;
-  final LanguagePack pack;
-  final RateCallback onDone;
 
   @override
-  ConsumerState<_FlashcardExercise> createState() => _FlashcardExerciseState();
+  Widget build(BuildContext context) {
+    if (!item.isNew && !item.isSilentVariant) return const SizedBox(height: AppSpace.sm);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpace.sm + 2),
+      child: Wrap(
+        spacing: AppSpace.sm,
+        alignment: WrapAlignment.center,
+        children: [
+          if (item.isNew) const MozhiPill('✨ New word', bg: AppColors.butter, fg: AppColors.orangeDeep),
+          if (item.isSilentVariant)
+            const MozhiPill(
+              'Reading version',
+              icon: Icons.menu_book_rounded,
+              bg: AppColors.mint,
+              fg: AppColors.tealDeep,
+            ),
+        ],
+      ),
+    );
+  }
 }
 
-class _FlashcardExerciseState extends ConsumerState<_FlashcardExercise> {
+// ---------------------------------------------------------------- flashcard (flip + swipe)
+class _FlashcardExercise extends StatefulWidget {
+  const _FlashcardExercise({required this.item, required this.pack, required this.onAnswer});
+  final QueueItem item;
+  final LanguagePack pack;
+  final AnswerCallback onAnswer;
+
+  @override
+  State<_FlashcardExercise> createState() => _FlashcardExerciseState();
+}
+
+class _FlashcardExerciseState extends State<_FlashcardExercise> {
+  static const _swipeDistance = 110.0;
   bool _flipped = false;
+  double _dx = 0;
+
+  void _answer(bool gotIt) {
+    HapticFeedback.lightImpact();
+    widget.onAnswer(gotIt: gotIt);
+  }
+
+  void _dragEnd(DragEndDetails d) {
+    final v = d.primaryVelocity ?? 0;
+    if (_dx > _swipeDistance || v > 500) return _answer(true);
+    if (_dx < -_swipeDistance || v < -500) return _answer(false);
+    setState(() => _dx = 0);
+  }
 
   @override
   Widget build(BuildContext context) {
     final card = widget.item.card;
     final locale = widget.pack.meta.ttsLocale;
-    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final reduce = AppMotion.reduced(context);
+    final lean = (_dx / _swipeDistance).clamp(-1.0, 1.0);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+      padding: const EdgeInsets.fromLTRB(AppSpace.xl - 4, AppSpace.sm, AppSpace.xl - 4, AppSpace.xl - 4),
       child: Column(
         children: [
-          if (widget.item.isNew)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Text(
-                '✨ New word',
-                style: AppTypography.ui(size: 12, weight: FontWeight.w700, color: AppColors.orangeDeep),
-              ),
-            ),
+          _ItemBadges(item: widget.item),
           Expanded(
             child: GestureDetector(
+              key: const Key('flashcard'),
               onTap: () => setState(() => _flipped = !_flipped),
-              onHorizontalDragEnd: !_flipped
-                  ? null
-                  : (d) {
-                      final v = d.primaryVelocity ?? 0;
-                      if (v > 300) widget.onDone(card, Rating.good, isNew: widget.item.isNew);
-                      if (v < -300) widget.onDone(card, Rating.again, isNew: widget.item.isNew);
-                    },
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: _flipped ? math.pi : 0),
-                duration: reduce ? Duration.zero : const Duration(milliseconds: 420),
-                curve: Curves.easeInOutCubic,
-                builder: (_, angle, _) {
-                  final showBack = angle > math.pi / 2;
-                  return Transform(
-                    alignment: Alignment.center,
-                    transform: Matrix4.identity()
-                      ..setEntry(3, 2, 0.0012)
-                      ..rotateY(angle),
-                    child: showBack
-                        ? Transform(
-                            alignment: Alignment.center,
-                            transform: Matrix4.identity()..rotateY(math.pi),
-                            child: _CardBack(card: card, locale: locale),
-                          )
-                        : _CardFront(card: card, locale: locale),
-                  );
-                },
+              onHorizontalDragUpdate: _flipped ? (d) => setState(() => _dx += d.delta.dx) : null,
+              onHorizontalDragEnd: _flipped ? _dragEnd : null,
+              child: Transform.translate(
+                offset: Offset(_dx, 0),
+                child: Transform.rotate(
+                  angle: reduce ? 0 : lean * 0.06,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0, end: _flipped ? math.pi : 0),
+                          duration: reduce ? Duration.zero : const Duration(milliseconds: 420),
+                          curve: Curves.easeInOutCubic,
+                          builder: (_, angle, _) {
+                            final showBack = angle > math.pi / 2;
+                            return Transform(
+                              alignment: Alignment.center,
+                              transform: Matrix4.identity()
+                                ..setEntry(3, 2, 0.0012)
+                                ..rotateY(angle),
+                              child: showBack
+                                  ? Transform(
+                                      alignment: Alignment.center,
+                                      transform: Matrix4.identity()..rotateY(math.pi),
+                                      child: _CardBack(card: card, locale: locale),
+                                    )
+                                  : _CardFront(card: card, locale: locale),
+                            );
+                          },
+                        ),
+                      ),
+                      if (lean > 0.15)
+                        Positioned(
+                          top: AppSpace.lg,
+                          left: AppSpace.lg,
+                          child: Opacity(
+                            opacity: lean,
+                            child: const MozhiPill('Got it', bg: AppColors.teal, fg: AppColors.onAccent),
+                          ),
+                        ),
+                      if (lean < -0.15)
+                        Positioned(
+                          top: AppSpace.lg,
+                          right: AppSpace.lg,
+                          child: Opacity(
+                            opacity: -lean,
+                            child: const MozhiPill('Again', bg: AppColors.warn, fg: AppColors.onAccent),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpace.lg),
           if (!_flipped)
             Text('Tap the card to see the meaning', style: AppTypography.ui(size: 12.5, color: AppColors.ink2))
-          else
+          else ...[
+            Text(
+              'Swipe right if you knew it, left to see it again',
+              style: AppTypography.ui(size: 11.5, color: AppColors.ink3),
+            ),
+            const SizedBox(height: AppSpace.sm),
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => widget.onDone(card, Rating.again, isNew: widget.item.isNew),
-                    child: const Text('😕 Again'),
-                  ),
+                  child: MozhiButton.ghost(label: 'Again', icon: Icons.replay_rounded, onPressed: () => _answer(false)),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpace.md),
                 Expanded(
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(backgroundColor: AppColors.teal),
-                    onPressed: () => widget.onDone(card, Rating.good, isNew: widget.item.isNew),
-                    child: const Text('😃 Got it'),
-                  ),
+                  child: MozhiButton(label: 'Got it', icon: Icons.check_rounded, onPressed: () => _answer(true)),
                 ),
               ],
             ).fadeSlideIn(context, duration: 200.ms, slide: 0),
+          ],
         ],
       ),
     );
@@ -232,7 +290,7 @@ class _CardFront extends StatelessWidget {
     return MozhiCard(
       lifted: true,
       radius: AppRadii.xl,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AppSpace.xl - 4),
       child: Stack(
         children: [
           Align(alignment: Alignment.topLeft, child: MozhiPill(card.category)),
@@ -249,7 +307,8 @@ class _CardFront extends StatelessWidget {
                     align: TextAlign.center,
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: AppSpace.lg + 2),
+                // Hidden entirely when audio is unavailable.
                 ListenButton(text: card.front, locale: locale, clipPath: card.audioPath),
               ],
             ),
@@ -271,7 +330,7 @@ class _CardBack extends ConsumerWidget {
     return MozhiCard(
       lifted: true,
       radius: AppRadii.xl,
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AppSpace.xl - 4),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -291,13 +350,13 @@ class _CardBack extends ConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpace.xs),
             Text(card.roman, style: AppTypography.ui(size: 18, weight: FontWeight.w700)),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpace.xs),
             ScriptText(card.meaning(base), size: 15, weight: FontWeight.w500, color: AppColors.ink2),
-            const Divider(height: 24),
-            for (final lang in const ['hi', 'pa'])
-              if ((card.meanings[lang] ?? '').isNotEmpty)
+            const Divider(height: AppSpace.xl),
+            for (final lang in const ['en', 'hi', 'pa'])
+              if (lang != base && (card.meanings[lang] ?? '').isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Row(
@@ -306,7 +365,7 @@ class _CardBack extends ConsumerWidget {
                       SizedBox(
                         width: 30,
                         child: ScriptText(
-                          lang == 'hi' ? 'हिं' : 'ਪੰ',
+                          const {'en': 'EN', 'hi': 'हिं', 'pa': 'ਪੰ'}[lang]!,
                           size: 11,
                           color: AppColors.ink3,
                           weight: FontWeight.w700,
@@ -317,15 +376,15 @@ class _CardBack extends ConsumerWidget {
                   ),
                 ),
             if (card.note.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpace.sm),
               MozhiCard(
                 color: AppColors.sand,
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(AppSpace.md),
                 child: ScriptText(card.note, size: 12.5, weight: FontWeight.w500, color: AppColors.ink2),
               ),
             ],
             for (final ex in card.examples) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpace.sm),
               ScriptText(ex.target, size: 14),
               Text(ex.en, style: AppTypography.ui(size: 12, color: AppColors.ink3)),
             ],
@@ -338,10 +397,10 @@ class _CardBack extends ConsumerWidget {
 
 // ---------------------------------------------------------------- choice / listening
 class _ChoiceExercise extends ConsumerStatefulWidget {
-  const _ChoiceExercise({required this.item, required this.pack, required this.onDone, this.listening = false});
+  const _ChoiceExercise({required this.item, required this.pack, required this.onAnswer, this.listening = false});
   final QueueItem item;
   final LanguagePack pack;
-  final RateCallback onDone;
+  final AnswerCallback onAnswer;
   final bool listening;
 
   @override
@@ -358,11 +417,21 @@ class _ChoiceExerciseState extends ConsumerState<_ChoiceExercise> {
     super.initState();
     final card = widget.item.card;
     final rnd = math.Random(card.id);
-    final pool = widget.pack.cards.where((c) => c.category == card.category && c.key != card.key).toList()
-      ..shuffle(rnd);
-    final extra = widget.pack.cards.where((c) => c.key != card.key && !pool.contains(c)).toList()..shuffle(rnd);
-    _options = [card, ...pool.take(3), ...extra.take(math.max(0, 3 - pool.length))]..shuffle(rnd);
-    if (widget.listening) WidgetsBinding.instance.addPostFrameCallback((_) => _play());
+    final meanings = {card.meaning('en')};
+    final same = widget.pack.cards.where((c) => c.category == card.category).toList()..shuffle(rnd);
+    final rest = widget.pack.cards.where((c) => c.category != card.category).toList()..shuffle(rnd);
+    _options = [
+      card,
+      ...[...same, ...rest].where((c) => c.key != card.key && meanings.add(c.meaning('en'))).take(3),
+    ]..shuffle(rnd);
+    // Voice independence: no audio available → it's a reading item from the start.
+    if (widget.listening) {
+      if (!ref.read(audioAvailableProvider)) {
+        _audioFailed = true;
+      } else {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _play());
+      }
+    }
   }
 
   Future<void> _play() async {
@@ -375,35 +444,41 @@ class _ChoiceExerciseState extends ConsumerState<_ChoiceExercise> {
             clipPath: widget.item.card.audioPath,
           ),
         );
-    // Voice independence: if audio can't play, quietly turn this into a reading item.
+    // If audio can't play, quietly turn this into a reading item.
     if (!ok && mounted) setState(() => _audioFailed = true);
   }
 
   @override
   Widget build(BuildContext context) {
     final card = widget.item.card;
-    final showText = !widget.listening || _audioFailed || _picked != null;
+    final listeningNow = widget.listening && !_audioFailed;
+    final showText = !listeningNow || _picked != null;
     final right = _picked == card;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+      padding: const EdgeInsets.fromLTRB(AppSpace.xl - 4, AppSpace.sm, AppSpace.xl - 4, AppSpace.xl - 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          _ItemBadges(item: widget.item),
           Text(
-            widget.listening && !_audioFailed ? 'Listen — what does it mean?' : 'What does this mean?',
+            listeningNow ? 'Listen — what does it mean?' : 'What does this mean?',
             style: AppTypography.ui(size: 13, weight: FontWeight.w600, color: AppColors.ink3),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: AppSpace.lg + 2),
           Center(
             child: showText
                 ? ScriptText(card.front, size: 40, color: AppColors.plum, align: TextAlign.center)
-                : GestureDetector(
-                    onTap: _play,
-                    child: const KiliMascot(size: 110, mood: KiliMood.happy),
+                : Semantics(
+                    button: true,
+                    label: 'Play the word again',
+                    child: GestureDetector(
+                      onTap: _play,
+                      child: const KiliMascot(size: 110, mood: KiliMood.listening),
+                    ),
                   ),
           ),
-          if (widget.listening && !_audioFailed)
+          if (listeningNow)
             Center(
               child: TextButton.icon(
                 onPressed: _play,
@@ -411,39 +486,36 @@ class _ChoiceExerciseState extends ConsumerState<_ChoiceExercise> {
                 label: const Text('Play again'),
               ),
             ),
-          const SizedBox(height: 18),
-          for (final o in _options)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: MozhiCard(
-                onTap: _picked != null
-                    ? null
-                    : () {
-                        setState(() => _picked = o);
-                        HapticFeedback.selectionClick();
-                      },
-                borderColor: _picked == null
-                    ? null
-                    : o == card
-                    ? AppColors.ok
-                    : (o == _picked ? AppColors.warn : null),
-                color: _picked != null && o == card ? AppColors.okTint : null,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(o.meaning('en'), style: AppTypography.ui(weight: FontWeight.w600)),
+          const SizedBox(height: AppSpace.lg + 2),
+          Expanded(
+            child: ListView(
+              children: [
+                for (final o in _options)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpace.sm + 2),
+                    child: AnswerOption(
+                      label: o.meaning('en'),
+                      state: _picked == null
+                          ? OptionState.idle
+                          : o == card
+                          ? OptionState.right
+                          : (o == _picked ? OptionState.almost : OptionState.idle),
+                      onTap: _picked != null
+                          ? null
+                          : () {
+                              HapticFeedback.selectionClick();
+                              setState(() => _picked = o);
+                            },
                     ),
-                    if (_picked != null && o == card) const Icon(Icons.check_circle_rounded, color: AppColors.ok),
-                  ],
-                ),
-              ),
+                  ),
+              ],
             ),
-          const Spacer(),
+          ),
           if (_picked != null)
-            FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: right ? AppColors.teal : AppColors.orange),
-              onPressed: () => widget.onDone(card, right ? Rating.good : Rating.again, isNew: widget.item.isNew),
-              child: Text(right ? 'Understood! Next →' : 'Almost — it was "${card.meaning('en')}". Next →'),
+            MozhiButton(
+              label: right ? 'Understood! Next' : 'Almost — it means "${card.meaning('en')}". Next',
+              icon: Icons.arrow_forward_rounded,
+              onPressed: () => widget.onAnswer(gotIt: right),
             ).fadeSlideIn(context, duration: 200.ms, slide: 0.2),
         ],
       ),
@@ -451,144 +523,96 @@ class _ChoiceExerciseState extends ConsumerState<_ChoiceExercise> {
   }
 }
 
-// ---------------------------------------------------------------- end states
-class LessonComplete extends StatefulWidget {
-  const LessonComplete({
-    super.key,
-    required this.xp,
-    required this.newWords,
-    required this.accuracy,
-    required this.streak,
-  });
-  final int xp;
-  final int newWords;
-  final double accuracy;
-  final int streak;
+// ---------------------------------------------------------------- tracing (new script letters)
+class _TraceExercise extends StatefulWidget {
+  const _TraceExercise({required this.item, required this.onAnswer});
+  final QueueItem item;
+  final AnswerCallback onAnswer;
 
   @override
-  State<LessonComplete> createState() => _LessonCompleteState();
+  State<_TraceExercise> createState() => _TraceExerciseState();
 }
 
-class _LessonCompleteState extends State<LessonComplete> {
-  late final ConfettiController _confetti = ConfettiController(duration: const Duration(seconds: 2));
-
-  @override
-  void initState() {
-    super.initState();
-    HapticFeedback.mediumImpact();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) _confetti.play();
-    });
-  }
-
-  @override
-  void dispose() {
-    _confetti.dispose();
-    super.dispose();
-  }
+class _TraceExerciseState extends State<_TraceExercise> {
+  bool _traced = false;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: DecoratedBox(
-        decoration: const BoxDecoration(gradient: AppColors.calmGradient),
-        child: SafeArea(
-          child: Stack(
-            children: [
-              Align(
-                alignment: Alignment.topCenter,
-                child: ConfettiWidget(
-                  confettiController: _confetti,
-                  blastDirectionality: BlastDirectionality.explosive,
-                  colors: const [AppColors.orange, AppColors.coral, AppColors.purple, AppColors.teal, AppColors.yellow],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    const Spacer(),
-                    const KiliMascot(size: 150, mood: KiliMood.celebrate),
-                    const SizedBox(height: 16),
-                    Text('കൊള്ളാം! Kollam!', style: AppTypography.display(size: 32)),
-                    const SizedBox(height: 6),
-                    Text(
-                      widget.newWords > 0
-                          ? 'You can now use ${widget.newWords} new words.'
-                          : 'Your memory just got stronger.',
-                      style: AppTypography.ui(color: AppColors.ink2),
-                    ),
-                    const SizedBox(height: 22),
-                    Row(
-                      children: [
-                        _Stat('+${widget.xp}', 'XP', AppColors.orangeDeep),
-                        const SizedBox(width: 10),
-                        _Stat('${(widget.accuracy * 100).round()}%', 'understood', AppColors.tealDeep),
-                        const SizedBox(width: 10),
-                        _Stat('🔥${widget.streak}', 'streak', AppColors.coral),
-                      ],
-                    ),
-                    const Spacer(),
-                    FilledButton(onPressed: () => context.go('/home'), child: const Text('Continue')),
-                    const SizedBox(height: 8),
-                    TextButton(onPressed: () => context.go('/speak'), child: const Text('Say them out loud 🎤')),
-                  ],
-                ),
-              ),
-            ],
+    final card = widget.item.card;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppSpace.xl - 4, AppSpace.sm, AppSpace.xl - 4, AppSpace.xl - 4),
+      child: Column(
+        children: [
+          _ItemBadges(item: widget.item),
+          Text(
+            'Trace this letter',
+            style: AppTypography.ui(size: 13, weight: FontWeight.w600, color: AppColors.ink3),
           ),
-        ),
+          const SizedBox(height: AppSpace.md),
+          Expanded(
+            child: Center(
+              child: LayoutBuilder(
+                builder: (context, c) => TracingPad(
+                  glyph: card.front,
+                  size: math.min(c.maxWidth, c.maxHeight).clamp(160.0, 320.0),
+                  onTraced: () => setState(() => _traced = true),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpace.md),
+          Text(
+            '${card.roman} · ${card.meaning('en')}',
+            textAlign: TextAlign.center,
+            style: AppTypography.ui(weight: FontWeight.w700),
+          ),
+          if (card.note.isNotEmpty) Text(card.note, style: AppTypography.ui(size: 12, color: AppColors.ink3)),
+          const SizedBox(height: AppSpace.md),
+          MozhiButton(
+            label: _traced ? 'Kollam! Next' : 'Next',
+            icon: Icons.arrow_forward_rounded,
+            variant: _traced ? MozhiButtonVariant.primary : MozhiButtonVariant.ghost,
+            // Never a gate: tracing is encouraged, not required.
+            onPressed: () => widget.onAnswer(gotIt: true),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _Stat extends StatelessWidget {
-  const _Stat(this.value, this.label, this.color);
-  final String value;
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => Expanded(
-    child: MozhiCard(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      child: Column(
-        children: [
-          Text(value, style: AppTypography.display(size: 24, color: color)),
-          Text(label, style: AppTypography.ui(size: 11, color: AppColors.ink3)),
-        ],
-      ),
-    ),
-  );
-}
-
+// ---------------------------------------------------------------- end states
 class _AllCaughtUp extends StatelessWidget {
-  const _AllCaughtUp({this.filtered = false});
+  const _AllCaughtUp({this.filtered = false, this.trouble = false});
   final bool filtered;
+  final bool trouble;
 
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(),
     body: Center(
       child: Padding(
-        padding: const EdgeInsets.all(28),
+        padding: const EdgeInsets.all(AppSpace.xxl - 4),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const KiliMascot(size: 130, mood: KiliMood.happy),
             const SizedBox(height: 14),
-            Text('All caught up!', style: AppTypography.display(size: 26)),
+            Text(trouble ? 'Kili needs a moment' : 'All caught up!', style: AppTypography.display(size: 26)),
             const SizedBox(height: 6),
             Text(
-              filtered
+              trouble
+                  ? "This set didn't load. Pick any topic and keep going."
+                  : filtered
                   ? 'Nothing left here today — nice work.'
                   : 'Nothing due right now. Pick any topic to learn more.',
               textAlign: TextAlign.center,
               style: AppTypography.ui(color: AppColors.ink2),
             ),
-            const SizedBox(height: 18),
-            FilledButton(onPressed: () => context.go('/learn'), child: const Text('Browse topics')),
+            const SizedBox(height: AppSpace.lg + 2),
+            MozhiButton(label: 'Browse topics', expand: false, onPressed: () => context.go('/learn')),
+            const SizedBox(height: AppSpace.sm),
+            TextButton(onPressed: () => context.go('/speak'), child: const Text('Practise speaking instead')),
           ],
         ),
       ),
