@@ -31,6 +31,15 @@ class InMemoryLearningRepository implements LearningRepository {
   }
 
   @override
+  Future<void> removePack(String packId) async {
+    _packs.remove(packId);
+    for (final c in _cards.remove(packId)?.values ?? const <Flashcard>[]) {
+      _keys.remove(c.key);
+      _states.remove(c.key);
+    }
+  }
+
+  @override
   PackMeta? packMeta(String packId) => _packs[packId];
 
   @override

@@ -7,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../data/repositories/pack_repository.dart';
 import '../../data/repositories/settings_store.dart';
+import '../packs/packs_providers.dart';
 import 'onboarding_frame.dart';
 import 'onboarding_providers.dart';
 
@@ -25,6 +26,7 @@ class _ChooseLanguageScreenState extends ConsumerState<ChooseLanguageScreen> {
   @override
   Widget build(BuildContext context) {
     final chosen = ref.watch(onboardingProvider.select((d) => d.packId));
+    final listings = ref.watch(storeListingsProvider);
     return OnboardingFrame(
       step: 1,
       actionLabel: 'Continue',
@@ -35,7 +37,7 @@ class _ChooseLanguageScreenState extends ConsumerState<ChooseLanguageScreen> {
           Text('What do you want to learn?', style: AppTypography.display(size: 26)),
           Text('Start now — you can add more languages any time.', style: AppTypography.ui(color: AppColors.ink2)),
           const SizedBox(height: AppSpace.lg),
-          for (final p in packCatalog)
+          for (final p in listings)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpace.sm + 2),
               child: _LanguageTile(
@@ -100,7 +102,11 @@ class _LanguageTile extends StatelessWidget {
                   ],
                 ),
                 Text(
-                  ready ? 'Ready · ${listing.words} cards' : 'Download later · ${listing.sizeMB.toStringAsFixed(0)} MB',
+                  ready
+                      ? 'Ready · ${listing.words} cards'
+                      : listing.isDownloadable
+                      ? 'Get it later from Languages · ${listing.sizeLabel}'
+                      : 'Coming soon',
                   style: AppTypography.ui(size: 12, color: AppColors.ink3),
                 ),
               ],

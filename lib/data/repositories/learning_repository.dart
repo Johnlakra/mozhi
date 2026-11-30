@@ -21,6 +21,11 @@ abstract interface class LearningRepository {
   /// newer pack version never wipes the learner's progress.
   Future<void> importPack(LanguagePack pack);
 
+  /// Deletes a pack's cards (with their FSRS state) and metadata. Review logs
+  /// and deck progress are kept. Callers archive state first if it should
+  /// survive a reinstall (see `PackRepository.remove`).
+  Future<void> removePack(String packId);
+
   /// Metadata of an imported pack, or null if it was never imported.
   PackMeta? packMeta(String packId);
 

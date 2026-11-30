@@ -55,6 +55,12 @@ class IsarLearningRepository implements LearningRepository {
   }
 
   @override
+  Future<void> removePack(String packId) => isar.writeTxn(() async {
+    await isar.flashcards.where().packIdEqualToAnyCardId(packId).deleteAll();
+    await isar.settings.delete(fastHash('$_packPrefix$packId'));
+  });
+
+  @override
   PackMeta? packMeta(String packId) {
     final raw = setting('$_packPrefix$packId');
     return raw == null ? null : PackMeta.fromJson(jsonDecode(raw) as Map<String, dynamic>);

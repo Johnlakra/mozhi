@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "ml-core",
+      "name": "Malayalam",
+      "title": "Malayalam · Core",
+      "targetLang": "ml",
+      "glyph": "മ",
+      "words": 247,
+      "version": "1.0.0",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Mozhi contributors; meanings cross-checked with Wiktionary (CC-BY-SA)",
+      "audioIncluded": false,
+      "bundled": "assets/packs/ml-core.json",
+      "sizeBytes": 92422
+    },
+    {
+      "id": "hi-starter",
+      "name": "Hindi",
+      "title": "Hindi · Starter",
+      "targetLang": "hi",
+      "glyph": "ह",
+      "words": 30,
+      "version": "1.0.0",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Written for Mozhi by the Mozhi contributors. Free to share and adapt with attribution.",
+      "audioIncluded": false,
+      "url": "asset:assets/packs/catalog/hi-starter.json",
+      "sha256": "ddce79c3b7f29f0d300dd6527e424b8078a7b31fda72b97cf9481a6f368b37d8",
+      "sizeBytes": 6550
+    },
+    {
+      "id": "ta-core",
+      "name": "Tamil",
+      "targetLang": "ta",
+      "words": 1000,
+      "glyph": "த"
+    },
+    {
+      "id": "es-core",
+      "name": "Spanish",
+      "targetLang": "es",
+      "words": 1000,
+      "glyph": "Ñ"
+    },
+    {
+      "id": "fr-core",
+      "name": "French",
+      "targetLang": "fr",
+      "words": 1000,
+      "glyph": "Ç"
+    }
+  ]
+}

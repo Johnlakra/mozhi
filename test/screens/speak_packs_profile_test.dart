@@ -59,28 +59,34 @@ void main() {
   });
 
   group('Languages', () {
-    testWidgets('store → Malayalam detail (on device) and Hindi detail (download soon)', (tester) async {
+    testWidgets('store → Malayalam detail (on device), Hindi (downloadable), Tamil (coming soon)', (tester) async {
       await pumpMozhi(tester, location: '/packs');
       expect(find.text('Languages'), findsOneWidget);
-      await tapAndSettle(tester, find.text('Malayalam'));
+      await tapAndSettle(tester, find.byKey(const Key('pack-ml-core')));
       expect(find.byType(PackDetailScreen), findsOneWidget);
       expect(find.text('Malayalam · Core'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Keep learning'), 200, scrollable: find.byType(Scrollable).last);
       expect(find.text('Keep learning'), findsOneWidget);
       expect(find.text('CC-BY-SA-4.0'), findsOneWidget);
       await tapAndSettle(tester, find.byTooltip('Back'));
 
-      await tapAndSettle(tester, find.text('Hindi'));
-      expect(find.text('Download (coming soon)'), findsOneWidget);
+      await tapAndSettle(tester, find.byKey(const Key('pack-hi-starter')));
+      await tester.scrollUntilVisible(find.textContaining('Download ·'), 200, scrollable: find.byType(Scrollable).last);
+      expect(find.textContaining('Download ·'), findsOneWidget);
+      await tapAndSettle(tester, find.byTooltip('Back'));
+
+      await tapAndSettle(tester, find.byKey(const Key('pack-ta-core')));
+      expect(find.text('Coming soon'), findsWidgets);
     });
 
     testWidgets('import: bad JSON gets a friendly message; a valid pack is added and switchable', (tester) async {
       final container = await pumpMozhi(tester, location: '/packs/import');
-      await tester.enterText(find.byType(TextField), 'not json');
+      await tester.enterText(find.byKey(const Key('import-text')), '{not json');
       await tapAndSettle(tester, find.text('Import'));
       expect(find.textContaining("doesn't look like a Mozhi pack yet"), findsOneWidget);
 
       await tester.enterText(
-        find.byType(TextField),
+        find.byKey(const Key('import-text')),
         '{"pack":{"id":"my-deck","name":"My deck","targetLang":"ml","script":"Malayalam","version":"1","cardCount":1},'
         '"cards":[{"id":1,"category":"Food","front":"ചായ","roman":"chāya","meanings":{"en":"tea"}}]}',
       );
@@ -89,7 +95,8 @@ void main() {
 
       container.read(routerProvider).go('/packs/my-deck');
       await settle(tester);
-      await tapAndSettle(tester, find.text('Switch to My deck'));
+      await tester.scrollUntilVisible(find.text('Learn My deck'), 200, scrollable: find.byType(Scrollable).last);
+      await tapAndSettle(tester, find.text('Learn My deck'));
       expect(container.read(settingsProvider).packId, 'my-deck');
     });
   });

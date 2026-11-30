@@ -15,6 +15,7 @@ class PackMeta {
     this.sizeMB = 0,
     this.audioIncluded = false,
     this.license = '',
+    this.attribution = '',
   });
 
   final String id;
@@ -29,6 +30,9 @@ class PackMeta {
   final double sizeMB;
   final bool audioIncluded;
   final String license;
+
+  /// Who made the content and how to credit them (shown on the pack page).
+  final String attribution;
 
   /// Locale code for TTS engines (Sarvam / flutter_tts), e.g. "ml-IN".
   String get ttsLocale => switch (targetLang) {
@@ -57,6 +61,7 @@ class PackMeta {
     sizeMB: (json['sizeMB'] as num?)?.toDouble() ?? 0,
     audioIncluded: (json['audioIncluded'] as bool?) ?? false,
     license: (json['license'] ?? '') as String,
+    attribution: (json['attribution'] ?? '') as String,
   );
 
   Map<String, dynamic> toJson() => {
@@ -70,7 +75,29 @@ class PackMeta {
     'sizeMB': sizeMB,
     'audioIncluded': audioIncluded,
     'license': license,
+    if (attribution.isNotEmpty) 'attribution': attribution,
   };
+
+  PackMeta copyWith({
+    String? id,
+    String? name,
+    int? cardCount,
+    bool? audioIncluded,
+    String? license,
+    String? attribution,
+  }) => PackMeta(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    targetLang: targetLang,
+    script: script,
+    baseLangs: baseLangs,
+    version: version,
+    cardCount: cardCount ?? this.cardCount,
+    sizeMB: sizeMB,
+    audioIncluded: audioIncluded ?? this.audioIncluded,
+    license: license ?? this.license,
+    attribution: attribution ?? this.attribution,
+  );
 }
 
 @immutable

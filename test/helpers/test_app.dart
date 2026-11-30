@@ -15,7 +15,9 @@ import 'package:mozhi/core/router/app_router.dart';
 import 'package:mozhi/core/services/audio/audio_service.dart';
 import 'package:mozhi/core/services/speech/speech_service.dart';
 import 'package:mozhi/data/models/language_pack.dart';
+import 'package:mozhi/data/repositories/learning_repository.dart';
 import 'package:mozhi/data/repositories/memory_learning_repository.dart';
+import 'package:mozhi/data/repositories/pack_files.dart';
 import 'package:mozhi/data/repositories/pack_repository.dart';
 import 'package:mozhi/features/learn/widgets/answer_option.dart';
 import 'package:mozhi/features/speak/speech_providers.dart';
@@ -62,6 +64,10 @@ class FakeDeviceVoice implements AudioService {
   Future<void> dispose() async {}
 }
 
+/// The bundled index + sample packs, served from disk; downloads cached in memory.
+PackRepository testPackRepository(LearningRepository? store, {PackFiles? files}) =>
+    PackRepository(bundle: FileAssetBundle(), store: store, files: files ?? MemoryPackFiles(), indexUrl: '');
+
 /// Pumps the whole app. Voice is OFF by default. Backends never touch a
 /// plugin or the network: with [voice] on, a fake on-device voice is
 /// "installed" (set [voicePlays] false to make every playback fail, or
@@ -82,6 +88,8 @@ Future<ProviderContainer> pumpMozhi(
   LanguagePack? pack,
   SpeechResolver? speech,
   Map<String, String> settings = const {},
+  PackRepository Function(LearningRepository repo)? packRepository,
+  List<Override> overrides = const [],
 }) async {
   tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
@@ -111,8 +119,16 @@ Future<ProviderContainer> pumpMozhi(
         if (!realEngines || speech != null)
           speechEnginesProvider.overrideWithValue(speech ?? SpeechResolver.unavailable()),
         packRepositoryProvider.overrideWith(
-          (ref) => PackRepository(bundle: FileAssetBundle(), store: ref.watch(learningRepositoryProvider)),
+          (ref) =>
+              packRepository?.call(ref.watch(learningRepositoryProvider)) ??
+              PackRepository(
+                bundle: FileAssetBundle(),
+                store: ref.watch(learningRepositoryProvider),
+                files: MemoryPackFiles(),
+                indexUrl: '',
+              ),
         ),
+        ...overrides,
         if (pack != null) activePackProvider.overrideWith((ref) async => pack),
       ],
       child: const MozhiApp(),

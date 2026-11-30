@@ -61,6 +61,16 @@ DayActivity _dayActivity(DateTime d, DateTime today, Map<DateTime, int> activity
   return DayActivity(_weekdays[d.weekday - 1], isToday ? math.max(logged, todayCount) : logged, isToday: isToday);
 }
 
+/// A hello in the language being learnt (English when we don't have one).
+String _greeting(String lang, {required bool morning}) => switch (lang) {
+  'ml' => morning ? 'Suprabhātam,' : 'Namaskāram,',
+  'hi' => morning ? 'Suprabhāt,' : 'Namaste,',
+  'ta' => 'Vaṇakkam,',
+  'es' => morning ? 'Buenos días,' : 'Hola,',
+  'fr' => morning ? 'Bonjour,' : 'Salut,',
+  _ => morning ? 'Good morning,' : 'Hello,',
+};
+
 /// Everything the Home dashboard shows, derived from engine state.
 final dashboardProvider = Provider<Dashboard>((ref) {
   final settings = ref.watch(settingsProvider);
@@ -76,7 +86,7 @@ final dashboardProvider = Provider<Dashboard>((ref) {
   final pending = milestones.where((m) => !m.done).toList()..sort((a, b) => b.ratio.compareTo(a.ratio));
 
   return Dashboard(
-    greeting: now.hour < 12 ? 'Suprabhātam,' : 'Namaskāram,',
+    greeting: _greeting(pack?.meta.targetLang ?? 'ml', morning: now.hour < 12),
     name: settings.name,
     streak: learning.streak,
     activeToday: learning.today > 0,

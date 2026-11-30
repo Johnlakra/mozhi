@@ -26,6 +26,10 @@ flutter run                       # core app runs with no API keys, offline
 
 # optional: enable premium online pronunciation
 flutter run --dart-define=SARVAM_API_KEY=xxxxxxxx
+
+# optional: a hosted language-store index (same shape as assets/packs/index.json;
+# relative pack urls resolve against it). Without it the bundled index is used.
+flutter run --dart-define=PACK_INDEX_URL=https://example.org/mozhi/index.json
 ```
 Requires Flutter stable ≥ 3.27 (Dart ≥ 3.6).
 
@@ -37,7 +41,11 @@ lib/
   features/  onboarding · home · learn · speak · grow · packs · profile
   common/    shared widgets (KiliMascot, GradientCard, …)
 assets/packs/ml-core.json          bundled Malayalam pack (247 cards)
-tools/build_pack.py                regenerate the pack JSON
+assets/packs/index.json            bundled store index (offline fallback)
+assets/packs/catalog/              downloadable sample packs (Hindi starter)
+tools/build_pack.py                regenerate the Malayalam pack JSON
+tools/packs/*.json                 sample pack sources → tools/build_pack_index.py
+                                   (copies to catalog/, writes sha256 + size)
 test/                              fsrs + audio-resolver tests
 ```
 

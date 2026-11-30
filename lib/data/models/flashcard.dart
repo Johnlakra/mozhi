@@ -112,6 +112,32 @@ class Flashcard {
     );
   }
 
+  Flashcard _with({String? packId, String? audioPath, required AudioMode audioMode, ExerciseType? silentVariant}) =>
+      Flashcard(
+        id: id,
+        packId: packId ?? this.packId,
+        category: category,
+        front: front,
+        roman: roman,
+        meanings: meanings,
+        freqRank: freqRank,
+        note: note,
+        audioPath: audioPath,
+        audioMode: audioMode,
+        examples: examples,
+        difficulty: difficulty,
+        tags: tags,
+        silentVariant: silentVariant,
+      );
+
+  /// The same card with no clip path (its pack ships no clips on this device).
+  /// The audio mode is kept: the voice-aware queue still swaps `needs` cards.
+  Flashcard withoutClip() => _with(audioMode: audioMode, silentVariant: silentVariant);
+
+  /// A learner-imported card: no clips, so audio only *enhances* it via the
+  /// on-device voice — never `needs`, so it is always learnable silently.
+  Flashcard asImported({String? packId}) => _with(packId: packId, audioMode: AudioMode.enhances);
+
   /// Pack-schema JSON (inverse of [Flashcard.fromJson]; `packId` lives on the pack).
   Map<String, dynamic> toJson() => {
     'id': id,

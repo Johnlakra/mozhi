@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
+import '../packs/language_switcher.dart';
 import 'home_providers.dart';
 
 /// 07 · Dashboard — streak + goal ring, next milestone, words known,
@@ -120,6 +121,8 @@ class _Header extends StatelessWidget {
           ],
         ),
       ),
+      const LanguageSwitchChip(),
+      const SizedBox(width: AppSpace.xs),
       StreakBadge(days: d.streak, activeToday: d.activeToday, compact: true),
       IconButton(
         tooltip: 'Notifications',

@@ -131,6 +131,33 @@ void main() {
         expect(repo.memoryStates().containsKey(repo.cards('tiny')[1].key), isFalse);
       });
 
+      test('removePack deletes one pack (cards, state, meta) and leaves others + logs alone', () async {
+        await repo.importPack(_tinyPack());
+        await repo.importPack(
+          LanguagePack.fromJson({
+            'pack': {'id': 'other', 'name': 'Other', 'targetLang': 'hi', 'version': '1.0.0', 'cardCount': 1},
+            'cards': [
+              {
+                'id': 1,
+                'front': 'नमस्ते',
+                'meanings': {'en': 'hello'},
+              },
+            ],
+          }),
+        );
+        final store = ProgressStore(repo);
+        await store.review(repo.cards('tiny').first, Rating.good, t0);
+        await store.review(repo.cards('other').first, Rating.good, t0);
+
+        await repo.removePack('tiny');
+        expect(repo.packMeta('tiny'), isNull);
+        expect(repo.cards('tiny'), isEmpty);
+        expect(repo.installedPacks().map((m) => m.id), ['other']);
+        expect(repo.memoryStates().keys, ['other:1']);
+        expect(repo.reviewLogs(packId: 'tiny'), hasLength(1), reason: 'history is kept');
+        expect(repo.deckProgress('tiny').xp, greaterThan(0));
+      });
+
       test('saving state for an unknown card fails loudly', () async {
         expect(() => repo.saveMemoryState('nope:1', const MemoryState()), throwsStateError);
       });
