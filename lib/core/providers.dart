@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/models/flashcard.dart';
 import '../data/models/language_pack.dart';
 import '../data/models/milestone.dart';
+import '../data/repositories/learning_repository.dart';
 import '../data/repositories/pack_repository.dart';
 import '../data/repositories/progress_store.dart';
 import '../data/repositories/settings_store.dart';
@@ -13,13 +13,18 @@ import 'services/audio/audio_service.dart';
 import 'services/audio/local_audio.dart';
 import 'services/audio/remote_audio.dart';
 
-/// Overridden in main() after SharedPreferences is ready.
-final sharedPrefsProvider = Provider<SharedPreferences>((_) => throw UnimplementedError('override in main'));
+/// The on-device store (Isar in the app, in-memory in tests). Overridden in
+/// main() once the database is open.
+final learningRepositoryProvider = Provider<LearningRepository>(
+  (_) => throw UnimplementedError('override learningRepositoryProvider in main'),
+);
 
-final settingsStoreProvider = Provider((ref) => SettingsStore(ref.watch(sharedPrefsProvider)));
-final progressStoreProvider = Provider((ref) => ProgressStore(ref.watch(sharedPrefsProvider)));
-final packRepositoryProvider = Provider((_) => PackRepository());
 final fsrsProvider = Provider((_) => Fsrs());
+final settingsStoreProvider = Provider((ref) => SettingsStore(ref.watch(learningRepositoryProvider)));
+final progressStoreProvider = Provider(
+  (ref) => ProgressStore(ref.watch(learningRepositoryProvider), fsrs: ref.watch(fsrsProvider)),
+);
+final packRepositoryProvider = Provider((ref) => PackRepository(store: ref.watch(learningRepositoryProvider)));
 final clockProvider = Provider<DateTime Function()>((_) => DateTime.now);
 
 // ---------- settings ----------
@@ -82,22 +87,21 @@ class LearningNotifier extends Notifier<LearningState> {
     );
   }
 
+  /// Two-button UI: "Got it" → good, "Again" → again.
+  Future<void> answer(Flashcard card, {required bool gotIt}) => rate(card, Rating.fromGotIt(gotIt));
+
   Future<void> rate(Flashcard card, Rating rating) async {
     final now = ref.read(clockProvider)();
-    final fsrs = ref.read(fsrsProvider);
     final store = ref.read(progressStoreProvider);
-    final next = fsrs.review(state.states[card.key] ?? const MemoryState(), rating, now);
+    final next = await store.review(card, rating, now, current: state.states[card.key]);
     final states = {...state.states, card.key: next};
-    await store.saveStates(states);
-    await store.recordActivity(now, xpGained: rating == Rating.again ? 4 : 10);
     state = LearningState(states: states, xp: store.xp, streak: store.streak, today: store.todayCount(now));
   }
 
   Future<void> recordSpoken() async {
     final store = ref.read(progressStoreProvider);
     final now = ref.read(clockProvider)();
-    await store.recordSpoken();
-    await store.recordActivity(now, xpGained: 8);
+    await store.recordSpoken(now, packId: ref.read(settingsProvider).packId);
     state = LearningState(states: state.states, xp: store.xp, streak: store.streak, today: store.todayCount(now));
   }
 }
@@ -112,11 +116,16 @@ final sessionProvider = FutureProvider.autoDispose.family<List<QueueItem>, Strin
   final settings = ref.read(settingsProvider);
   final category = filter != null && filter.startsWith('cat:') ? filter.substring(4) : null;
   final tag = filter != null && filter.startsWith('tag:') ? filter.substring(4) : null;
+  final now = ref.read(clockProvider)();
+  final dailyMix = filter == null;
   return const ReviewQueueBuilder().build(
     cards: pack.cards,
     states: learning.states,
-    now: ref.read(clockProvider)(),
-    newCardsPerDay: filter == null ? settings.goal.newWords : 15,
+    now: now,
+    // Daily mix: the goal's budget minus what was already introduced today.
+    // Topic practice is opt-in, so it gets its own fixed batch (never a gate).
+    newCardsPerDay: dailyMix ? settings.goal.newCardsPerDay : 15,
+    newCardsSeenToday: dailyMix ? ref.read(progressStoreProvider).newCardsSeenToday(pack.meta.id, now) : 0,
     audioEnabled: settings.voiceEnabled,
     onlyCategory: category,
     onlyTag: tag,

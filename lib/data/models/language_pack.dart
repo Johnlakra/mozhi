@@ -58,6 +58,19 @@ class PackMeta {
     audioIncluded: (json['audioIncluded'] as bool?) ?? false,
     license: (json['license'] ?? '') as String,
   );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'targetLang': targetLang,
+    'script': script,
+    'baseLangs': baseLangs,
+    'version': version,
+    'cardCount': cardCount,
+    'sizeMB': sizeMB,
+    'audioIncluded': audioIncluded,
+    'license': license,
+  };
 }
 
 @immutable

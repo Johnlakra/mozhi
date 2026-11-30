@@ -1,6 +1,5 @@
-import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../core/services/audio/audio_service.dart';
+import '../../core/services/audio/audio_service.dart' show AudioEngine;
+import 'learning_repository.dart';
 
 enum DailyGoal {
   casual(5, '🌱', 'Casual', '5 min · ~5 new words'),
@@ -12,6 +11,9 @@ enum DailyGoal {
   final String emoji;
   final String label;
   final String blurb;
+
+  /// The daily new-card budget the review queue uses for this goal.
+  int get newCardsPerDay => newWords;
 }
 
 class AppSettings {
@@ -60,29 +62,37 @@ class AppSettings {
   );
 }
 
+/// App settings, persisted in the `Setting` collection of the
+/// [LearningRepository]. Keys are kept from the scaffold's prefs store.
 class SettingsStore {
-  SettingsStore(this._p);
-  final SharedPreferences _p;
+  SettingsStore(this._repo);
+  final LearningRepository _repo;
 
-  AppSettings load() => AppSettings(
-    onboarded: _p.getBool('s.onboarded') ?? false,
-    packId: _p.getString('s.pack') ?? 'ml-core',
-    baseLang: _p.getString('s.base') ?? 'en',
-    goal: DailyGoal.values.asNameMap()[_p.getString('s.goal')] ?? DailyGoal.regular,
-    engine: AudioEngine.values.asNameMap()[_p.getString('s.engine')] ?? AudioEngine.auto,
-    interests: (_p.getStringList('s.interests') ?? const []).toSet(),
-    reason: _p.getString('s.reason'),
-    name: _p.getString('s.name') ?? 'Learner',
-  );
+  static const _sep = '\u001f';
 
-  Future<void> save(AppSettings s) async {
-    await _p.setBool('s.onboarded', s.onboarded);
-    await _p.setString('s.pack', s.packId);
-    await _p.setString('s.base', s.baseLang);
-    await _p.setString('s.goal', s.goal.name);
-    await _p.setString('s.engine', s.engine.name);
-    await _p.setStringList('s.interests', s.interests.toList());
-    if (s.reason != null) await _p.setString('s.reason', s.reason!);
-    await _p.setString('s.name', s.name);
+  AppSettings load() {
+    String? get(String k) => _repo.setting(k);
+    final interests = get('s.interests');
+    return AppSettings(
+      onboarded: get('s.onboarded') == 'true',
+      packId: get('s.pack') ?? 'ml-core',
+      baseLang: get('s.base') ?? 'en',
+      goal: DailyGoal.values.asNameMap()[get('s.goal')] ?? DailyGoal.regular,
+      engine: AudioEngine.values.asNameMap()[get('s.engine')] ?? AudioEngine.auto,
+      interests: interests == null || interests.isEmpty ? const {} : interests.split(_sep).toSet(),
+      reason: get('s.reason'),
+      name: get('s.name') ?? 'Learner',
+    );
   }
+
+  Future<void> save(AppSettings s) => _repo.putSettings({
+    's.onboarded': '${s.onboarded}',
+    's.pack': s.packId,
+    's.base': s.baseLang,
+    's.goal': s.goal.name,
+    's.engine': s.engine.name,
+    's.interests': s.interests.join(_sep),
+    's.reason': s.reason,
+    's.name': s.name,
+  });
 }

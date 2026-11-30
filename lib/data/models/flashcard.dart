@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'exercise.dart';
+
 /// How much an exercise depends on audio. This is what keeps voice optional:
 /// the review queue never serves a [needs] item when audio is unavailable.
 enum AudioMode {
@@ -49,6 +51,7 @@ class Flashcard {
     this.examples = const [],
     this.difficulty = 1,
     this.tags = const [],
+    this.silentVariant,
   });
 
   final int id;
@@ -75,6 +78,11 @@ class Flashcard {
   final int difficulty;
   final List<String> tags;
 
+  /// For `needs`-audio cards: the reading/recall exercise to serve instead when
+  /// voice is off (pack field `silentVariant`, e.g. `"reading"`). Null means the
+  /// card has no silent form and is skipped while audio is unavailable.
+  final ExerciseType? silentVariant;
+
   /// Stable key across packs.
   String get key => '$packId:$id';
 
@@ -100,8 +108,26 @@ class Flashcard {
           .toList(growable: false),
       difficulty: (json['difficulty'] as num?)?.toInt() ?? 1,
       tags: ((json['tags'] as List?) ?? const []).map((e) => e.toString()).toList(growable: false),
+      silentVariant: ExerciseType.parseSilent(json['silentVariant'] as String?),
     );
   }
+
+  /// Pack-schema JSON (inverse of [Flashcard.fromJson]; `packId` lives on the pack).
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'freqRank': freqRank,
+    'category': category,
+    'front': front,
+    'roman': roman,
+    'meanings': meanings,
+    if (note.isNotEmpty) 'note': note,
+    if (audioPath != null) 'audio': audioPath,
+    'audioMode': audioMode.name,
+    if (examples.isNotEmpty) 'examples': [for (final e in examples) e.toJson()],
+    'difficulty': difficulty,
+    'tags': tags,
+    if (silentVariant != null) 'silentVariant': silentVariant!.name,
+  };
 
   @override
   bool operator ==(Object other) => other is Flashcard && other.key == key;

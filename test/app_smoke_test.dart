@@ -7,16 +7,15 @@ import 'package:mozhi/app.dart';
 import 'package:mozhi/common/widgets/mozhi_bottom_nav.dart';
 import 'package:mozhi/core/providers.dart';
 import 'package:mozhi/core/services/audio/audio_service.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mozhi/data/repositories/memory_learning_repository.dart';
 
 Future<void> _pumpApp(WidgetTester tester) async {
-  SharedPreferences.setMockInitialValues({'s.onboarded': true, 's.engine': AudioEngine.off.name});
-  final prefs = await SharedPreferences.getInstance();
+  final repo = InMemoryLearningRepository(settings: {'s.onboarded': 'true', 's.engine': AudioEngine.off.name});
   final silent = SilentAudio();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        sharedPrefsProvider.overrideWithValue(prefs),
+        learningRepositoryProvider.overrideWithValue(repo),
         // No platform audio plugins, no network: every backend is silent.
         audioServiceProvider.overrideWithValue(
           AudioResolver(cached: silent, device: silent, sarvam: silent, bhashini: silent, engine: AudioEngine.off),

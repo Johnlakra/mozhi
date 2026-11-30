@@ -32,11 +32,16 @@ dependencies:
   # network + settings
   dio: ^5.4.0
   connectivity_plus: ^6.0.3
-  shared_preferences: ^2.2.3
+  shared_preferences: ^2.2.3 # only for the one-time legacy settings migration
   crypto: ^3.0.3
 
+  # on-device storage (Phase 2): maintained community fork of Isar 3.
+  # Regenerate lib/data/db/isar_models.g.dart with:
+  #   dart run build_runner build && dart format -l 120 lib/data/db
+  isar_community: ^3.4.1
+  isar_community_flutter_libs: ^3.4.1
+
   # Added by agents in later phases:
-  #   isar / isar_flutter_libs (+ dev: isar_generator, build_runner)  -> Phase 2
   #   rive                                                            -> Phase 7
   #   fl_chart, table_calendar                                        -> Phase 3
 
@@ -44,6 +49,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  isar_community_generator: ^3.4.1
+  build_runner: ^2.16.2 # codegen for Isar collections
 
 flutter:
   uses-material-design: true

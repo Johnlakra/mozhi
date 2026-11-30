@@ -2,16 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
-/// Learner's answer. The 2-button UI maps "Again" → [again], "Got it" → [good].
-enum Rating {
-  again(1),
-  hard(2),
-  good(3),
-  easy(4);
+import '../models/rating.dart';
 
-  const Rating(this.grade);
-  final int grade;
-}
+export '../models/rating.dart';
 
 enum CardPhase { fresh, learning, review, relearning }
 
@@ -41,6 +34,9 @@ class MemoryState {
   final int lapses;
 
   bool get isNew => phase == CardPhase.fresh;
+
+  /// Short-term steps (seen, but not yet graduated to day-scale intervals).
+  bool get isLearning => phase == CardPhase.learning || phase == CardPhase.relearning;
   bool isDue(DateTime now) => due == null || !due!.isAfter(now);
 
   MemoryState copyWith({
@@ -113,6 +109,14 @@ class Fsrs {
   double retrievability(double elapsedDays, double stability) {
     if (stability <= 0) return 0;
     return math.pow(1 + _factor * elapsedDays / stability, _decay).toDouble();
+  }
+
+  /// Current probability of recall for [state] at [now] (1.0 for unseen/just-seen cards).
+  double retrievabilityAt(MemoryState state, DateTime now) {
+    if (state.isNew) return 0;
+    if (state.lastReview == null) return 1;
+    final elapsed = math.max(0, now.difference(state.lastReview!).inMinutes) / (60 * 24);
+    return retrievability(elapsed, state.stability);
   }
 
   /// Days until recall falls to [desiredRetention].
@@ -201,6 +205,10 @@ class Fsrs {
       reps: state.reps + 1,
     );
   }
+
+  /// Two-button convenience: "Got it" → [Rating.good], "Again" → [Rating.again].
+  MemoryState answer(MemoryState state, {required bool gotIt, required DateTime now}) =>
+      review(state, Rating.fromGotIt(gotIt), now);
 
   /// Preview intervals for each rating (for "Again · 10m / Good · 3d" labels).
   Map<Rating, Duration> preview(MemoryState state, DateTime now) => {
