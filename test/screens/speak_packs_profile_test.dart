@@ -5,11 +5,13 @@ import 'package:mozhi/common/widgets/mozhi_widgets.dart';
 import 'package:mozhi/core/providers.dart';
 import 'package:mozhi/core/router/app_router.dart';
 import 'package:mozhi/core/services/audio/audio_service.dart';
+import 'package:mozhi/core/services/speech/speech_service.dart';
 import 'package:mozhi/data/repositories/settings_store.dart';
 import 'package:mozhi/features/packs/pack_detail_screen.dart';
 import 'package:mozhi/features/profile/voice_settings_screen.dart';
 import 'package:mozhi/features/speak/roleplay_screen.dart';
 
+import '../helpers/fake_speech.dart';
 import '../helpers/test_app.dart';
 
 void main() {
@@ -29,7 +31,12 @@ void main() {
     });
 
     testWidgets('voice on: listen + mic controls appear', (tester) async {
-      await pumpMozhi(tester, location: '/speak', voice: true);
+      await pumpMozhi(
+        tester,
+        location: '/speak',
+        voice: true,
+        speech: SpeechResolver(mic: const FixedMicAccess(MicPermission.granted), device: FakeRecognizer()),
+      );
       expect(find.byType(ListenButton), findsNWidgets(2));
       expect(find.byType(MicButton), findsOneWidget);
       expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);

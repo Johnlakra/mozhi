@@ -7,10 +7,14 @@ import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/services/speech/pronunciation_scorer.dart';
 import 'speak_providers.dart';
+import 'speech_providers.dart';
+import 'widgets/speech_feedback.dart';
 
 /// 16 · Conversation role-play. Kili plays the other person; the learner
-/// picks (or says) a reply. Works silently — 🔊 shows only with audio.
+/// picks OR says a reply. Works silently — 🔊 shows only with audio, 🎤 only
+/// with a usable recogniser; tapping a reply always works.
 class RoleplayScreen extends ConsumerWidget {
   const RoleplayScreen({super.key, required this.scenarioId});
   final String scenarioId;
@@ -20,6 +24,9 @@ class RoleplayScreen extends ConsumerWidget {
     final state = ref.watch(roleplayProvider(scenarioId));
     final notifier = ref.read(roleplayProvider(scenarioId).notifier);
     final locale = ref.watch(activePackProvider).valueOrNull?.meta.ttsLocale ?? 'ml-IN';
+    final speech = ref.watch(speechAvailableProvider);
+    final attemptKey = RoleplayNotifier.attemptKey(scenarioId);
+    final attempt = ref.watch(speechAttemptProvider(attemptKey));
 
     if (state == null) {
       return Scaffold(
@@ -79,10 +86,34 @@ class RoleplayScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            'Your reply — say it out loud, then tap',
-                            style: AppTypography.ui(size: 12, color: AppColors.ink3),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  speech
+                                      ? 'Your reply — tap 🎤 and say it, or tap one'
+                                      : 'Your reply — say it out loud, then tap',
+                                  style: AppTypography.ui(size: 12, color: AppColors.ink3),
+                                ),
+                              ),
+                              if (speech)
+                                MicButton(
+                                  size: 44,
+                                  listening: attempt.phase == AttemptPhase.listening,
+                                  busy: attempt.busy,
+                                  onPressed: () => ref
+                                      .read(speechAttemptProvider(attemptKey).notifier)
+                                      .toggle(notifier.targets, locale: locale),
+                                ),
+                            ],
                           ),
+                          AttemptStatus(attempt: attempt, showScore: false),
+                          if (attempt.phase == AttemptPhase.scored &&
+                              (attempt.result?.percent ?? 0) < RoleplayNotifier.acceptAt)
+                            FallbackNote(
+                              message:
+                                  'Good try! Kili heard "${attempt.result?.transcript}". Say it once more, or tap your reply.',
+                            ),
                           const SizedBox(height: AppSpace.sm),
                           for (final o in turn.replies)
                             Padding(
@@ -149,6 +180,12 @@ class _Bubble extends StatelessWidget {
               ],
             ),
             Text(line.en, style: AppTypography.ui(size: 11, color: mine ? AppColors.onAccentMuted : AppColors.ink3)),
+            if (mine && line.score != null)
+              Text(
+                '${_saidLabel(line.score!)} You said it · ${line.score}%',
+                key: const Key('roleplay-said-score'),
+                style: AppTypography.ui(size: 10.5, weight: FontWeight.w700, color: AppColors.onAccent),
+              ),
             if (mine && !line.model)
               Text(
                 'Understood! Locals also say it another way — keep going.',
@@ -160,3 +197,9 @@ class _Bubble extends StatelessWidget {
     );
   }
 }
+
+String _saidLabel(int score) => switch (PronunciationScorer.tierFor(score)) {
+  ScoreTier.spotOn => 'Kollam!',
+  ScoreTier.understood => 'Understood!',
+  _ => 'Nice try!',
+};

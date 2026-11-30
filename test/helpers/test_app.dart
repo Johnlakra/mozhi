@@ -13,10 +13,12 @@ import 'package:mozhi/app.dart';
 import 'package:mozhi/core/providers.dart';
 import 'package:mozhi/core/router/app_router.dart';
 import 'package:mozhi/core/services/audio/audio_service.dart';
+import 'package:mozhi/core/services/speech/speech_service.dart';
 import 'package:mozhi/data/models/language_pack.dart';
 import 'package:mozhi/data/repositories/memory_learning_repository.dart';
 import 'package:mozhi/data/repositories/pack_repository.dart';
 import 'package:mozhi/features/learn/widgets/answer_option.dart';
+import 'package:mozhi/features/speak/speech_providers.dart';
 
 /// Reads assets straight from disk, synchronously, so large packs load inside
 /// the fake-async test zone (rootBundle would hop to an isolate and hang).
@@ -65,7 +67,10 @@ class FakeDeviceVoice implements AudioService {
 /// "installed" (set [voicePlays] false to make every playback fail, or
 /// [deviceVoice] false for no usable engine at all), all others are silent.
 /// [realEngines] keeps the production engine set (cached clip, flutter_tts,
-/// Sarvam, Bhashini) — only for voice-off checks. Motion is reduced so the tree settles.
+/// Sarvam, Bhashini) — only for voice-off checks. [speech] replaces the
+/// speech recognisers (default: none, so the 🎤 never shows); with
+/// [realEngines] the production recognisers are kept too. Motion is reduced
+/// so the tree settles.
 Future<ProviderContainer> pumpMozhi(
   WidgetTester tester, {
   String? location,
@@ -75,6 +80,7 @@ Future<ProviderContainer> pumpMozhi(
   bool deviceVoice = true,
   bool realEngines = false,
   LanguagePack? pack,
+  SpeechResolver? speech,
   Map<String, String> settings = const {},
 }) async {
   tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
@@ -102,6 +108,8 @@ Future<ProviderContainer> pumpMozhi(
               engine: engine,
             ),
           ),
+        if (!realEngines || speech != null)
+          speechEnginesProvider.overrideWithValue(speech ?? SpeechResolver.unavailable()),
         packRepositoryProvider.overrideWith(
           (ref) => PackRepository(bundle: FileAssetBundle(), store: ref.watch(learningRepositoryProvider)),
         ),

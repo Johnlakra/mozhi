@@ -9,11 +9,14 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import 'roleplay_scripts.dart';
 import 'speak_providers.dart';
+import 'speech_providers.dart';
+import 'widgets/speech_feedback.dart';
 
 /// 15 · Speak practice — open from day one, never gated. Works with no mic,
 /// no network and voice off: listen (optional) → say it → "I said it!".
-/// The 🎤 control appears only when audio is available; Phase 5 wires it to
-/// record → ASR → an encouraging score.
+/// When a speech recogniser is usable the 🎤 appears: record → recognise →
+/// an encouraging score. Any problem (permission, no mic, offline, slow)
+/// lands back on "I said it!" with a gentle note — never a dialog.
 class SpeakScreen extends ConsumerWidget {
   const SpeakScreen({super.key});
 
@@ -22,6 +25,9 @@ class SpeakScreen extends ConsumerWidget {
     final card = ref.watch(currentPhraseProvider);
     final practice = ref.watch(speakPracticeProvider);
     final audio = ref.watch(audioAvailableProvider);
+    final speech = ref.watch(speechAvailableProvider);
+    final attempt = ref.watch(speechAttemptProvider(SpeakPracticeNotifier.attemptKey));
+    final attemptNotifier = ref.read(speechAttemptProvider(SpeakPracticeNotifier.attemptKey).notifier);
     final locale = ref.watch(activePackProvider).valueOrNull?.meta.ttsLocale ?? 'ml-IN';
     final notifier = ref.read(speakPracticeProvider.notifier);
 
@@ -39,39 +45,40 @@ class SpeakScreen extends ConsumerWidget {
                     children: [
                       Text('Say this out loud', style: AppTypography.ui(size: 13, color: AppColors.ink3)),
                       const SizedBox(height: AppSpace.sm),
-                      const KiliMascot(size: 88, mood: KiliMood.listening),
+                      KiliMascot(
+                        size: 88,
+                        mood: attempt.result?.understood ?? false ? KiliMood.happy : KiliMood.listening,
+                      ),
                       const SizedBox(height: AppSpace.md),
                       ScriptText(card.front, size: 32, color: AppColors.plum, align: TextAlign.center),
                       const SizedBox(height: AppSpace.xs),
                       Text(card.roman, style: AppTypography.ui(size: 16, weight: FontWeight.w700)),
                       Text(card.meaning('en'), style: AppTypography.ui(color: AppColors.ink2)),
                       const SizedBox(height: AppSpace.lg),
-                      if (audio)
+                      if (audio || speech)
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            ListenButton(text: card.front, locale: locale, clipPath: card.audioPath),
-                            const SizedBox(width: AppSpace.md),
-                            ListenButton(
-                              text: card.front,
-                              locale: locale,
-                              clipPath: card.audioPath,
-                              slow: true,
-                              filled: false,
-                            ),
-                            const SizedBox(width: AppSpace.lg),
-                            MicButton(
-                              size: 56,
-                              onPressed: () => ScaffoldMessenger.of(context)
-                                ..hideCurrentSnackBar()
-                                ..showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      "Kili will score your speech soon. For now, say it and tap 'I said it!'",
-                                    ),
-                                  ),
-                                ),
-                            ),
+                            if (audio) ...[
+                              ListenButton(text: card.front, locale: locale, clipPath: card.audioPath),
+                              const SizedBox(width: AppSpace.md),
+                              ListenButton(
+                                text: card.front,
+                                locale: locale,
+                                clipPath: card.audioPath,
+                                slow: true,
+                                filled: false,
+                              ),
+                            ],
+                            if (audio && speech) const SizedBox(width: AppSpace.lg),
+                            if (speech)
+                              MicButton(
+                                size: 56,
+                                listening: attempt.phase == AttemptPhase.listening,
+                                busy: attempt.busy,
+                                onPressed: () =>
+                                    attemptNotifier.toggle([SpeechTarget(card.front, card.roman)], locale: locale),
+                              ),
                           ],
                         )
                       else
@@ -79,6 +86,7 @@ class SpeakScreen extends ConsumerWidget {
                           'Voice is off — read it aloud from the script.',
                           style: AppTypography.ui(size: 12.5, color: AppColors.ink3),
                         ),
+                      AttemptStatus(attempt: attempt),
                     ],
                   ),
           ),
@@ -109,8 +117,8 @@ class SpeakScreen extends ConsumerWidget {
               Expanded(
                 flex: 2,
                 child: MozhiButton(
-                  label: 'I said it!',
-                  icon: Icons.check_rounded,
+                  label: practice.counted ? 'Next' : 'I said it!',
+                  icon: practice.counted ? Icons.arrow_forward_rounded : Icons.check_rounded,
                   onPressed: card == null
                       ? null
                       : () {
