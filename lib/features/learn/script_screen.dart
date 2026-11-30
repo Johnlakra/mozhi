@@ -51,7 +51,8 @@ class ScriptScreen extends ConsumerWidget {
                         '${s.letters.where((c) => states[c.key]?.phase == CardPhase.review).length} of ${s.letters.length} known',
                   ),
                   GridView.count(
-                    crossAxisCount: 5,
+                    // Fewer, bigger tiles at large text sizes so letters never clip.
+                    crossAxisCount: MediaQuery.textScalerOf(context).scale(10) > 15 ? 3 : 5,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     mainAxisSpacing: AppSpace.sm,
@@ -69,12 +70,15 @@ class ScriptScreen extends ConsumerWidget {
                             borderColor: (states[c.key]?.isNew ?? true) ? null : AppColors.okLine,
                             onTap: () => context.push('/learn/script/${c.id}'),
                             child: Center(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  ScriptText(c.front, size: 24, color: AppColors.plum),
-                                  Text(c.roman, style: AppTypography.ui(size: 10, color: AppColors.ink3)),
-                                ],
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    ScriptText(c.front, size: 24, color: AppColors.plum),
+                                    Text(c.roman, style: AppTypography.ui(size: 10, color: AppColors.ink3)),
+                                  ],
+                                ),
                               ),
                             ),
                           ),

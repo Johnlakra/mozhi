@@ -10,6 +10,7 @@ import 'package:crypto/crypto.dart' show sha256;
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mozhi/core/services/audio/network_status.dart';
+import 'package:mozhi/core/services/packs/pack_downloader.dart';
 import 'package:mozhi/data/models/flashcard.dart';
 import 'package:mozhi/data/repositories/memory_learning_repository.dart';
 import 'package:mozhi/data/repositories/pack_files.dart';
@@ -119,8 +120,7 @@ PackRepository repoWith({
 }) => PackRepository(
   bundle: FileAssetBundle(),
   store: store ?? MemoryLearningRepository(),
-  dio: Dio()..httpClientAdapter = server ?? PackServer({}),
-  network: network,
+  downloader: DioPackDownloader(dio: Dio()..httpClientAdapter = server ?? PackServer({}), network: network),
   files: files ?? MemoryPackFiles(),
   indexUrl: url,
 );
@@ -283,10 +283,10 @@ void main() {
       final store = MemoryLearningRepository();
       final repo = repoWith(server: slow, store: store);
       final listing = (await repoWith(server: server).index()).byId('ta-sample')!;
-      final token = CancelToken();
+      final token = PackCancelToken();
       final pending = repo.download(listing, cancelToken: token);
       await Future<void>.delayed(Duration.zero);
-      token.cancel('paused');
+      token.cancel();
       await expectLater(pending, throwsA(isA<PackException>().having((e) => e.kind, 'k', PackErrorKind.cancelled)));
       expect(store.installedPacks(), isEmpty);
 

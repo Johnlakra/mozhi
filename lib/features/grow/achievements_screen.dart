@@ -34,7 +34,7 @@ class AchievementsScreen extends ConsumerWidget {
                         : learning.today > 0
                         ? "You've practised today. Kollam!"
                         : 'One card today keeps the flame going.',
-                    style: AppTypography.ui(weight: FontWeight.w600, color: AppColors.onAccent),
+                    style: AppTypography.ui(weight: FontWeight.w600, color: AppColors.plum),
                   ),
                 ),
               ],

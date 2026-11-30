@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/services/audio/audio_service.dart';
+import '../../core/services/haptics.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_typography.dart';
@@ -212,7 +212,8 @@ class _ChoiceViewState extends ConsumerState<_ChoiceView> {
                     onTap: _picked != null
                         ? null
                         : () {
-                            HapticFeedback.selectionClick();
+                            final h = Haptics.of(context);
+                            o == card ? h.light() : h.selection();
                             setState(() => _picked = o);
                           },
                   ),
@@ -253,7 +254,7 @@ class _MatchViewState extends State<_MatchView> {
     if (left == null || _matched.contains(c)) return;
     setState(() {
       if (left == c) {
-        HapticFeedback.selectionClick();
+        Haptics.of(context).light();
         _matched.add(c);
         _miss = null;
       } else {
@@ -381,7 +382,13 @@ class _FillInViewState extends State<_FillInView> {
                     state: _picked == null
                         ? OptionState.idle
                         : (o == q.card ? OptionState.right : (o == _picked ? OptionState.almost : OptionState.idle)),
-                    onTap: _picked != null ? null : () => setState(() => _picked = o),
+                    onTap: _picked != null
+                        ? null
+                        : () {
+                            final h = Haptics.of(context);
+                            o == q.card ? h.light() : h.selection();
+                            setState(() => _picked = o);
+                          },
                   ),
                 ),
             ],

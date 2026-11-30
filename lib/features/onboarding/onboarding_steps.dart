@@ -140,20 +140,16 @@ class WhyScreen extends ConsumerWidget {
           Text('Why are you learning?', style: AppTypography.display(size: 26)),
           Text("We'll teach the words you'll actually use.", style: AppTypography.ui(color: AppColors.ink2)),
           const SizedBox(height: AppSpace.md + 2),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: AppSpace.sm + 2,
-            crossAxisSpacing: AppSpace.sm + 2,
-            childAspectRatio: 1.6,
+          // Rows grow with the text (no fixed aspect ratio → no clipping at large text sizes).
+          TileGrid(
+            spacing: AppSpace.sm + 2,
             children: [
               for (final MapEntry(key: id, value: (emoji, label)) in onboardingReasons.entries)
                 MozhiCard(
                   onTap: () => notifier.setReason(id),
                   borderColor: draft.reason == id ? AppColors.orange : null,
                   color: draft.reason == id ? AppColors.orangeTint : null,
-                  padding: const EdgeInsets.all(AppSpace.sm),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: AppSpace.md + 2),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

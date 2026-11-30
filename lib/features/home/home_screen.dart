@@ -140,7 +140,8 @@ class _GoalHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GradientCard(
     onTap: () => context.push('/review'),
-    decoration: const KiliMascot(size: 74, animated: false),
+    // Kili reacts to today's progress: resting → happy → celebrating.
+    decoration: KiliMascot(size: 74, mood: KiliMood.forProgress(d.goalRatio)),
     child: Row(
       children: [
         ProgressRing(
@@ -195,7 +196,7 @@ class _SpeakToday extends StatelessWidget {
         const SizedBox(height: AppSpace.xs),
         Text('Say 5 phrases', style: AppTypography.ui(weight: FontWeight.w700)),
         const SizedBox(height: 6),
-        const MozhiPill('Start', bg: AppColors.teal, fg: AppColors.onAccent, icon: Icons.record_voice_over_rounded),
+        const MozhiPill('Start', bg: AppColors.tealDeep, fg: AppColors.onAccent, icon: Icons.record_voice_over_rounded),
       ],
     ),
   );

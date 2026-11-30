@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -172,7 +171,7 @@ class DownloadState {
 /// Download progress per pack id. Pause cancels the transfer; resume starts
 /// it again (packs are small, so a restart costs little).
 class DownloadsNotifier extends Notifier<Map<String, DownloadState>> {
-  final Map<String, CancelToken> _tokens = {};
+  final Map<String, PackCancelToken> _tokens = {};
 
   @override
   Map<String, DownloadState> build() => const {};
@@ -183,7 +182,7 @@ class DownloadsNotifier extends Notifier<Map<String, DownloadState>> {
   /// failures are reported in the state (never thrown).
   Future<bool> start(PackListing listing) async {
     if (state[listing.id]?.busy ?? false) return false;
-    final token = CancelToken();
+    final token = PackCancelToken();
     _tokens[listing.id] = token;
     _set(listing.id, DownloadState(DownloadPhase.downloading, total: listing.sizeBytes));
     try {
@@ -216,7 +215,7 @@ class DownloadsNotifier extends Notifier<Map<String, DownloadState>> {
     return false;
   }
 
-  void pause(String id) => _tokens[id]?.cancel('paused');
+  void pause(String id) => _tokens[id]?.cancel();
 
   void clear(String id) => state = {...state}..remove(id);
 }

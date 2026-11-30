@@ -27,6 +27,8 @@ class AppSettings {
     this.interests = const {},
     this.reason,
     this.name = 'Learner',
+    this.reduceMotion = false,
+    this.haptics = true,
   });
 
   final bool onboarded;
@@ -46,6 +48,13 @@ class AppSettings {
   final String? reason;
   final String name;
 
+  /// In-app "Reduce motion": forces `MediaQuery.disableAnimations` on top of
+  /// the OS setting (either one turns motion off).
+  final bool reduceMotion;
+
+  /// Haptic feedback on answers, milestones and lesson complete.
+  final bool haptics;
+
   bool get voiceEnabled => voiceOn && engine != AudioEngine.off;
 
   AppSettings copyWith({
@@ -58,6 +67,8 @@ class AppSettings {
     Set<String>? interests,
     String? reason,
     String? name,
+    bool? reduceMotion,
+    bool? haptics,
   }) => AppSettings(
     onboarded: onboarded ?? this.onboarded,
     packId: packId ?? this.packId,
@@ -68,6 +79,8 @@ class AppSettings {
     interests: interests ?? this.interests,
     reason: reason ?? this.reason,
     name: name ?? this.name,
+    reduceMotion: reduceMotion ?? this.reduceMotion,
+    haptics: haptics ?? this.haptics,
   );
 }
 
@@ -95,6 +108,8 @@ class SettingsStore {
       interests: interests == null || interests.isEmpty ? const {} : interests.split(_sep).toSet(),
       reason: get('s.reason'),
       name: get('s.name') ?? 'Learner',
+      reduceMotion: get('s.motion') == 'reduced',
+      haptics: get('s.haptics') != 'false',
     );
   }
 
@@ -108,5 +123,7 @@ class SettingsStore {
     's.interests': s.interests.join(_sep),
     's.reason': s.reason,
     's.name': s.name,
+    's.motion': s.reduceMotion ? 'reduced' : 'full',
+    's.haptics': '${s.haptics}',
   });
 }

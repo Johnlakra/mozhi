@@ -164,14 +164,25 @@ class MozhiPill extends StatelessWidget {
         ],
       ),
     );
-    return DecoratedBox(
+    final pill = DecoratedBox(
       decoration: BoxDecoration(gradient: gradient, color: fill, border: border, borderRadius: radius),
-      child: onTap == null
-          ? body
-          : Material(
-              type: MaterialType.transparency,
-              child: InkWell(onTap: onTap, borderRadius: radius, child: body),
-            ),
+      child: body,
+    );
+    if (onTap == null) return pill;
+    // Tappable pills keep their small look but get a 48dp tap target (a11y).
+    return Semantics(
+      button: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            child: Center(widthFactor: 1, heightFactor: 1, child: pill),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -193,42 +204,47 @@ class MozhiChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppRadii.pill);
     final fg = selected ? AppColors.orangeDeep : AppColors.ink2;
+    final chip = AnimatedContainer(
+      duration: AppMotion.of(context, AppMotion.fast),
+      curve: AppMotion.curve,
+      decoration: BoxDecoration(
+        color: selected ? AppColors.orangeTint : AppColors.paper,
+        borderRadius: radius,
+        border: Border.all(color: selected ? AppColors.orange : AppColors.line, width: selected ? 1.6 : 1),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (emoji != null) ...[ExcludeSemantics(child: Text(emoji!)), const SizedBox(width: 6)],
+            if (icon != null) ...[Icon(icon, size: 16, color: fg), const SizedBox(width: 6)],
+            Flexible(
+              child: Text(
+                label,
+                style: AppTypography.ui(size: 13, weight: FontWeight.w600, color: fg),
+              ),
+            ),
+            if (selected) ...[
+              const SizedBox(width: 6),
+              const Icon(Icons.check_rounded, size: 16, color: AppColors.orangeDeep),
+            ],
+          ],
+        ),
+      ),
+    );
     return Semantics(
       button: onTap != null,
       selected: selected,
-      child: AnimatedContainer(
-        duration: AppMotion.of(context, AppMotion.fast),
-        curve: AppMotion.curve,
-        decoration: BoxDecoration(
-          color: selected ? AppColors.orangeTint : AppColors.paper,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
           borderRadius: radius,
-          border: Border.all(color: selected ? AppColors.orange : AppColors.line, width: selected ? 1.6 : 1),
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: radius,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (emoji != null) ...[Text(emoji!), const SizedBox(width: 6)],
-                  if (icon != null) ...[Icon(icon, size: 16, color: fg), const SizedBox(width: 6)],
-                  Flexible(
-                    child: Text(
-                      label,
-                      style: AppTypography.ui(size: 13, weight: FontWeight.w600, color: fg),
-                    ),
-                  ),
-                  if (selected) ...[
-                    const SizedBox(width: 6),
-                    const Icon(Icons.check_rounded, size: 16, color: AppColors.orangeDeep),
-                  ],
-                ],
-              ),
-            ),
+          // The chip stays compact; its tap target is at least 48dp (a11y).
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            child: Center(widthFactor: 1, heightFactor: 1, child: chip),
           ),
         ),
       ),

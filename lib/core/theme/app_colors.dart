@@ -5,7 +5,12 @@ import 'package:material_ui/material_ui.dart';
 abstract final class AppColors {
   // brand
   static const orange = Color(0xFFF4863E);
-  static const orangeDeep = Color(0xFFE06A2A);
+
+  /// Orange for text/icons on light surfaces (AA ≥ 4.5:1 on paper, cream, butter).
+  static const orangeDeep = Color(0xFFB04F1A);
+
+  /// Start of the warm gradient: white bold labels stay ≥ 3:1 (AA large/bold).
+  static const orangeBold = Color(0xFFE86C2E);
   static const coral = Color(0xFFF2654E);
   static const peach = Color(0xFFFBD3B4);
   static const purple = Color(0xFF9A7CC6);
@@ -25,12 +30,12 @@ abstract final class AppColors {
   static const track = Color(0xFFEEE3D6);
   static const ink = Color(0xFF3A2B3D);
   static const ink2 = Color(0xFF6B5C6E);
-  static const ink3 = Color(0xFF978A9A);
+  static const ink3 = Color(0xFF6F6273); // AA ≥ 4.5:1 on paper / cream / sand / tints
   static const plum = Color(0xFF4A2C44);
 
   // content on top of an accent / gradient surface
   static const onAccent = Color(0xFFFFFFFF);
-  static const onAccentMuted = Color(0xB3FFFFFF);
+  static const onAccentMuted = Color(0xF7FFFFFF);
   static const onAccentTrack = Color(0x33FFFFFF);
   static const onAccentGlass = Color(0x26FFFFFF);
 
@@ -42,12 +47,13 @@ abstract final class AppColors {
   static const purpleLine = Color(0xFFE3D8F0);
 
   // semantic (kept separate from the accent)
-  static const ok = Color(0xFF2E9E6B);
+  static const ok = Color(0xFF237F55);
   static const okTint = Color(0xFFF0FAF4);
   static const okLine = Color(0xFFBCE6CE);
-  static const warn = Color(0xFFE2912B);
+  static const warn = Color(0xFFE2912B); // borders / icons only — use warnDeep for text
+  static const warnDeep = Color(0xFF966016);
   static const warnTint = Color(0xFFFFF5E6);
-  static const crit = Color(0xFFE0584A);
+  static const crit = Color(0xFFC4402F);
   static const critTint = Color(0xFFFDEEEC);
 
   // Kili the mynah (mascot palette)
@@ -63,7 +69,7 @@ abstract final class AppColors {
   static const warmGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [orange, coral],
+    colors: [orangeBold, coral],
   );
   static const calmGradient = LinearGradient(
     begin: Alignment.topCenter,

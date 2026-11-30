@@ -51,33 +51,44 @@ class _ListenButtonState extends ConsumerState<ListenButton> {
   @override
   Widget build(BuildContext context) {
     if (!ref.watch(audioAvailableProvider)) return const SizedBox.shrink();
+    // The visual can be small (38dp on the card back); the tap target is ≥ 48dp.
+    final target = widget.size < 48 ? 48.0 : widget.size;
     return Semantics(
       button: true,
       label: widget.slow ? 'Play slowly' : 'Play pronunciation',
+      excludeSemantics: true, // read "Play slowly", not "0.5×"
+      onTap: _playing ? null : _play,
       child: GestureDetector(
+        excludeFromSemantics: true,
+        behavior: HitTestBehavior.opaque,
         onTap: _playing ? null : _play,
-        child: AnimatedContainer(
-          duration: AppMotion.of(context, AppMotion.fast),
-          width: widget.size,
-          height: widget.size,
-          decoration: BoxDecoration(
-            gradient: widget.filled ? AppColors.warmGradient : null,
-            color: widget.filled ? null : AppColors.paper,
-            border: widget.filled ? null : Border.all(color: AppColors.line),
-            shape: BoxShape.circle,
-            boxShadow: widget.filled ? AppShadows.soft : null,
-          ),
+        child: SizedBox.square(
+          dimension: target,
           child: Center(
-            child: widget.slow
-                ? Text(
-                    '0.5×',
-                    style: AppTypography.ui(size: 11, weight: FontWeight.w800, color: AppColors.ink2),
-                  )
-                : Icon(
-                    _playing ? Icons.graphic_eq_rounded : Icons.volume_up_rounded,
-                    color: widget.filled ? AppColors.onAccent : AppColors.orange,
-                    size: widget.size * 0.46,
-                  ),
+            child: AnimatedContainer(
+              duration: AppMotion.of(context, AppMotion.fast),
+              width: widget.size,
+              height: widget.size,
+              decoration: BoxDecoration(
+                gradient: widget.filled ? AppColors.warmGradient : null,
+                color: widget.filled ? null : AppColors.paper,
+                border: widget.filled ? null : Border.all(color: AppColors.line),
+                shape: BoxShape.circle,
+                boxShadow: widget.filled ? AppShadows.soft : null,
+              ),
+              child: Center(
+                child: widget.slow
+                    ? Text(
+                        '0.5×',
+                        style: AppTypography.ui(size: 11, weight: FontWeight.w800, color: AppColors.ink2),
+                      )
+                    : Icon(
+                        _playing ? Icons.graphic_eq_rounded : Icons.volume_up_rounded,
+                        color: widget.filled ? AppColors.onAccent : AppColors.orange,
+                        size: widget.size * 0.46,
+                      ),
+              ),
+            ),
           ),
         ),
       ),

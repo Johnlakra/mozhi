@@ -15,6 +15,7 @@ import 'package:mozhi/core/providers.dart';
 import 'package:mozhi/core/router/app_router.dart';
 import 'package:mozhi/core/services/audio/audio_service.dart';
 import 'package:mozhi/core/services/audio/network_status.dart';
+import 'package:mozhi/core/services/packs/pack_downloader.dart';
 import 'package:mozhi/data/models/flashcard.dart';
 import 'package:mozhi/data/repositories/memory_learning_repository.dart';
 import 'package:mozhi/data/repositories/pack_files.dart';
@@ -161,8 +162,10 @@ void main() {
       packRepository: (store) => PackRepository(
         bundle: FileAssetBundle(),
         store: store,
-        dio: Dio()..httpClientAdapter = server,
-        network: const FixedNetworkStatus(online: true),
+        downloader: DioPackDownloader(
+          dio: Dio()..httpClientAdapter = server,
+          network: const FixedNetworkStatus(online: true),
+        ),
         files: MemoryPackFiles(),
         indexUrl: 'https://packs.example/index.json',
       ),
@@ -209,8 +212,10 @@ void main() {
       packRepository: (store) => PackRepository(
         bundle: FileAssetBundle(),
         store: store,
-        dio: Dio()..httpClientAdapter = server,
-        network: const FixedNetworkStatus(online: true),
+        downloader: DioPackDownloader(
+          dio: Dio()..httpClientAdapter = server,
+          network: const FixedNetworkStatus(online: true),
+        ),
         files: MemoryPackFiles(),
         indexUrl: indexUrl,
       ),

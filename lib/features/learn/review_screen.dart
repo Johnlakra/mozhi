@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/services/audio/audio_service.dart';
+import '../../core/services/haptics.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_typography.dart';
@@ -164,21 +166,66 @@ class _FlashcardExercise extends StatefulWidget {
   State<_FlashcardExercise> createState() => _FlashcardExerciseState();
 }
 
-class _FlashcardExerciseState extends State<_FlashcardExercise> {
+class _FlashcardExerciseState extends State<_FlashcardExercise> with SingleTickerProviderStateMixin {
   static const _swipeDistance = 110.0;
-  bool _flipped = false;
-  double _dx = 0;
+  static const _flingVelocity = 500.0;
 
-  void _answer(bool gotIt) {
-    HapticFeedback.lightImpact();
-    widget.onAnswer(gotIt: gotIt);
+  /// Horizontal card offset; driven by the finger, then by physics (spring
+  /// back / fly off). Unbounded so the card can leave the screen.
+  late final AnimationController _x = AnimationController.unbounded(vsync: this)..addListener(_redraw);
+  bool _flipped = false;
+  bool _committed = false;
+
+  double get _dx => _x.value;
+
+  void _redraw() => setState(() {});
+
+  @override
+  void dispose() {
+    _x.dispose();
+    super.dispose();
+  }
+
+  void _flip() {
+    if (_committed) return;
+    Haptics.of(context).selection();
+    setState(() => _flipped = !_flipped);
+  }
+
+  /// Rates the card. With motion on, a swipe first flies the card off in its
+  /// direction; buttons, keys and reduced motion answer straight away.
+  void _rate(bool gotIt, {bool flyOff = false}) {
+    if (_committed) return;
+    _committed = true;
+    final haptics = Haptics.of(context);
+    gotIt ? haptics.light() : haptics.selection();
+    if (!flyOff || AppMotion.reduced(context)) {
+      widget.onAnswer(gotIt: gotIt);
+      return;
+    }
+    final target = (gotIt ? 1 : -1) * MediaQuery.sizeOf(context).width * 1.25;
+    _x.animateTo(target, duration: const Duration(milliseconds: 240), curve: Curves.easeIn).whenCompleteOrCancel(() {
+      if (mounted) widget.onAnswer(gotIt: gotIt);
+    });
+  }
+
+  void _dragUpdate(DragUpdateDetails d) {
+    if (_committed) return;
+    _x.stop();
+    _x.value += d.delta.dx;
   }
 
   void _dragEnd(DragEndDetails d) {
+    if (_committed) return;
     final v = d.primaryVelocity ?? 0;
-    if (_dx > _swipeDistance || v > 500) return _answer(true);
-    if (_dx < -_swipeDistance || v < -500) return _answer(false);
-    setState(() => _dx = 0);
+    if (_dx > _swipeDistance || v > _flingVelocity) return _rate(true, flyOff: true);
+    if (_dx < -_swipeDistance || v < -_flingVelocity) return _rate(false, flyOff: true);
+    // Not far enough: spring back to the centre (instantly under reduced motion).
+    if (AppMotion.reduced(context)) {
+      _x.value = 0;
+    } else {
+      _x.animateWith(SpringSimulation(const SpringDescription(mass: 1, stiffness: 380, damping: 20), _dx, 0, v));
+    }
   }
 
   @override
@@ -188,92 +235,121 @@ class _FlashcardExerciseState extends State<_FlashcardExercise> {
     final reduce = AppMotion.reduced(context);
     final lean = (_dx / _swipeDistance).clamp(-1.0, 1.0);
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpace.xl - 4, AppSpace.sm, AppSpace.xl - 4, AppSpace.xl - 4),
-      child: Column(
-        children: [
-          _ItemBadges(item: widget.item),
-          Expanded(
-            child: GestureDetector(
-              key: const Key('flashcard'),
-              onTap: () => setState(() => _flipped = !_flipped),
-              onHorizontalDragUpdate: _flipped ? (d) => setState(() => _dx += d.delta.dx) : null,
-              onHorizontalDragEnd: _flipped ? _dragEnd : null,
-              child: Transform.translate(
-                offset: Offset(_dx, 0),
-                child: Transform.rotate(
-                  angle: reduce ? 0 : lean * 0.06,
-                  child: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: TweenAnimationBuilder<double>(
-                          tween: Tween(begin: 0, end: _flipped ? math.pi : 0),
-                          duration: reduce ? Duration.zero : const Duration(milliseconds: 420),
-                          curve: Curves.easeInOutCubic,
-                          builder: (_, angle, _) {
-                            final showBack = angle > math.pi / 2;
-                            return Transform(
-                              alignment: Alignment.center,
-                              transform: Matrix4.identity()
-                                ..setEntry(3, 2, 0.0012)
-                                ..rotateY(angle),
-                              child: showBack
-                                  ? Transform(
-                                      alignment: Alignment.center,
-                                      transform: Matrix4.identity()..rotateY(math.pi),
-                                      child: _CardBack(card: card, locale: locale),
-                                    )
-                                  : _CardFront(card: card, locale: locale),
-                            );
-                          },
+    return CallbackShortcuts(
+      // Keyboard / switch access: Space or Enter flips; once flipped, → knew it, ← again.
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.space): _flip,
+        const SingleActivator(LogicalKeyboardKey.enter): _flip,
+        if (_flipped) const SingleActivator(LogicalKeyboardKey.arrowRight): () => _rate(true),
+        if (_flipped) const SingleActivator(LogicalKeyboardKey.arrowLeft): () => _rate(false),
+      },
+      child: Focus(
+        autofocus: true,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpace.xl - 4, AppSpace.sm, AppSpace.xl - 4, AppSpace.xl - 4),
+          child: Column(
+            children: [
+              _ItemBadges(item: widget.item),
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  label: _flipped ? 'Flashcard, meaning side' : 'Flashcard',
+                  hint: _flipped ? 'Tap to show the word again' : 'Tap to see the meaning',
+                  child: GestureDetector(
+                    key: const Key('flashcard'),
+                    onTap: _flip,
+                    onHorizontalDragUpdate: _flipped ? _dragUpdate : null,
+                    onHorizontalDragEnd: _flipped ? _dragEnd : null,
+                    child: Transform.translate(
+                      offset: Offset(_dx, 0),
+                      child: Transform.rotate(
+                        angle: reduce ? 0 : lean * 0.08,
+                        child: Stack(
+                          children: [
+                            Positioned.fill(
+                              child: TweenAnimationBuilder<double>(
+                                tween: Tween(begin: 0, end: _flipped ? math.pi : 0),
+                                duration: reduce ? Duration.zero : const Duration(milliseconds: 460),
+                                curve: Curves.easeInOutCubic,
+                                builder: (_, angle, _) {
+                                  final showBack = angle > math.pi / 2;
+                                  // The card dips slightly mid-flip, as if lifted off the table.
+                                  final lift = 1 - 0.06 * math.sin(angle);
+                                  return Transform(
+                                    alignment: Alignment.center,
+                                    transform: Matrix4.identity()
+                                      ..setEntry(3, 2, 0.0012)
+                                      ..rotateY(angle)
+                                      ..scaleByDouble(lift, lift, 1, 1),
+                                    child: showBack
+                                        ? Transform(
+                                            alignment: Alignment.center,
+                                            transform: Matrix4.identity()..rotateY(math.pi),
+                                            child: _CardBack(card: card, locale: locale),
+                                          )
+                                        : _CardFront(card: card, locale: locale),
+                                  );
+                                },
+                              ),
+                            ),
+                            if (lean > 0.15)
+                              Positioned(
+                                top: AppSpace.lg,
+                                left: AppSpace.lg,
+                                child: ExcludeSemantics(
+                                  child: Opacity(
+                                    opacity: lean,
+                                    child: const MozhiPill('Got it', bg: AppColors.tealDeep, fg: AppColors.onAccent),
+                                  ),
+                                ),
+                              ),
+                            if (lean < -0.15)
+                              Positioned(
+                                top: AppSpace.lg,
+                                right: AppSpace.lg,
+                                child: ExcludeSemantics(
+                                  child: Opacity(
+                                    opacity: -lean,
+                                    child: const MozhiPill('Again', bg: AppColors.warnDeep, fg: AppColors.onAccent),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                       ),
-                      if (lean > 0.15)
-                        Positioned(
-                          top: AppSpace.lg,
-                          left: AppSpace.lg,
-                          child: Opacity(
-                            opacity: lean,
-                            child: const MozhiPill('Got it', bg: AppColors.teal, fg: AppColors.onAccent),
-                          ),
-                        ),
-                      if (lean < -0.15)
-                        Positioned(
-                          top: AppSpace.lg,
-                          right: AppSpace.lg,
-                          child: Opacity(
-                            opacity: -lean,
-                            child: const MozhiPill('Again', bg: AppColors.warn, fg: AppColors.onAccent),
-                          ),
-                        ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
-          const SizedBox(height: AppSpace.lg),
-          if (!_flipped)
-            Text('Tap the card to see the meaning', style: AppTypography.ui(size: 12.5, color: AppColors.ink2))
-          else ...[
-            Text(
-              'Swipe right if you knew it, left to see it again',
-              style: AppTypography.ui(size: 11.5, color: AppColors.ink3),
-            ),
-            const SizedBox(height: AppSpace.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: MozhiButton.ghost(label: 'Again', icon: Icons.replay_rounded, onPressed: () => _answer(false)),
+              const SizedBox(height: AppSpace.lg),
+              if (!_flipped)
+                Text('Tap the card to see the meaning', style: AppTypography.ui(size: 12.5, color: AppColors.ink2))
+              else ...[
+                Text(
+                  'Swipe right if you knew it, left to see it again',
+                  textAlign: TextAlign.center,
+                  style: AppTypography.ui(size: 11.5, color: AppColors.ink3),
                 ),
-                const SizedBox(width: AppSpace.md),
-                Expanded(
-                  child: MozhiButton(label: 'Got it', icon: Icons.check_rounded, onPressed: () => _answer(true)),
-                ),
+                const SizedBox(height: AppSpace.sm),
+                Row(
+                  children: [
+                    Expanded(
+                      child: MozhiButton.ghost(
+                        label: 'Again',
+                        icon: Icons.replay_rounded,
+                        onPressed: () => _rate(false),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpace.md),
+                    Expanded(
+                      child: MozhiButton(label: 'Got it', icon: Icons.check_rounded, onPressed: () => _rate(true)),
+                    ),
+                  ],
+                ).fadeSlideIn(context, duration: 200.ms, slide: 0),
               ],
-            ).fadeSlideIn(context, duration: 200.ms, slide: 0),
-          ],
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -503,7 +579,8 @@ class _ChoiceExerciseState extends ConsumerState<_ChoiceExercise> {
                       onTap: _picked != null
                           ? null
                           : () {
-                              HapticFeedback.selectionClick();
+                              final h = Haptics.of(context);
+                              o == card ? h.light() : h.selection();
                               setState(() => _picked = o);
                             },
                     ),

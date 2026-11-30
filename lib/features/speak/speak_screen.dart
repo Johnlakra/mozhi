@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
+import '../../core/services/haptics.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import 'roleplay_scripts.dart';
@@ -122,7 +122,7 @@ class SpeakScreen extends ConsumerWidget {
                   onPressed: card == null
                       ? null
                       : () {
-                          HapticFeedback.lightImpact();
+                          Haptics.of(context).light();
                           notifier.markSaid();
                         },
                 ),

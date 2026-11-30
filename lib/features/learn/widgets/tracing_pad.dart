@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 
 import '../../../common/widgets/mozhi_widgets.dart';
+import '../../../core/services/haptics.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 
@@ -33,7 +33,7 @@ class _TracingPadState extends State<TracingPad> {
     setState(() => stroke.add(p));
     if (!_reported && _ink >= widget.size * 1.1) {
       _reported = true;
-      HapticFeedback.lightImpact();
+      Haptics.of(context).light();
       widget.onTraced?.call();
     }
   }
@@ -71,13 +71,17 @@ class _TracingPadState extends State<TracingPad> {
                 ),
               ),
               Positioned.fill(
-                child: GestureDetector(
-                  onPanStart: (d) {
-                    _strokes.add([]);
-                    _add(d.localPosition);
-                  },
-                  onPanUpdate: (d) => _add(d.localPosition),
-                  child: CustomPaint(painter: _InkPainter(_strokes, _strokes.length)),
+                child: Semantics(
+                  label: 'Tracing area for ${widget.glyph}',
+                  hint: 'Draw the letter with your finger. Tracing is optional.',
+                  child: GestureDetector(
+                    onPanStart: (d) {
+                      _strokes.add([]);
+                      _add(d.localPosition);
+                    },
+                    onPanUpdate: (d) => _add(d.localPosition),
+                    child: CustomPaint(painter: _InkPainter(_strokes, _strokes.length)),
+                  ),
                 ),
               ),
               if (_strokes.isEmpty)

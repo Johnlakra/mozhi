@@ -43,8 +43,9 @@ dependencies:
   isar_community_flutter_libs: ^3.4.1
   file_picker: ^13.4.1 # import custom decks (.json / Anki .txt / .csv); paste is the fallback
 
-  # Added by agents in later phases:
-  #   rive                                                            -> Phase 7
+  # Not added: rive (Phase 7 decision). There is no designer-made .riv for
+  # Kili, so KiliMascot stays a CustomPainter with per-mood animation loops
+  # (same widget API, so a .riv can replace it later without touching screens).
   # (fl_chart / table_calendar were not needed: Phase 3 draws the forecast
   #  bars and streak heatmap with plain widgets.)
 

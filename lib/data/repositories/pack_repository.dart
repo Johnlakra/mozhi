@@ -1,10 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart' show sha256;
-import 'package:dio/dio.dart';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
-import '../../core/services/audio/network_status.dart';
 import '../models/language_pack.dart';
 import '../models/pack_index.dart';
 import '../srs/fsrs.dart';
@@ -38,12 +37,69 @@ class PackException implements Exception {
   String toString() => 'PackException($kind${detail.isEmpty ? '' : ': $detail'})';
 }
 
+/// Pause handle for a pack download. Network-free, so `lib/data` never
+/// depends on an HTTP client; the [PackDownloader] maps it onto its transport.
+class PackCancelToken {
+  final _cancelled = Completer<void>();
+
+  bool get isCancelled => _cancelled.isCompleted;
+
+  /// Completes when [cancel] is called.
+  Future<void> get whenCancelled => _cancelled.future;
+
+  void cancel() {
+    if (!_cancelled.isCompleted) _cancelled.complete();
+  }
+}
+
+/// The network side of the pack store, injected into [PackRepository] so the
+/// data layer has no network imports (voice/network-free core). The app uses
+/// `DioPackDownloader` (lib/core/services/packs/pack_downloader.dart); without
+/// one the repository is offline-only ([OfflinePackDownloader]).
+abstract interface class PackDownloader {
+  /// Any network right now? Never throws (errors count as offline).
+  Future<bool> isOnline();
+
+  /// GETs [url] as text within [timeout]. Throws on any failure.
+  Future<String> fetchText(String url, {required Duration timeout});
+
+  /// GETs [url] as bytes with progress (received, total — total may be ≤ 0
+  /// when unknown). Throws a [PackException]: `cancelled` when [cancelToken]
+  /// fires, `tooLarge` past [maxBytes], `network` for transport errors.
+  Future<List<int>> fetchBytes(
+    String url, {
+    required int maxBytes,
+    void Function(int received, int total)? onProgress,
+    PackCancelToken? cancelToken,
+  });
+}
+
+/// No network at all: the bundled index and asset-sourced packs still work.
+class OfflinePackDownloader implements PackDownloader {
+  const OfflinePackDownloader();
+
+  @override
+  Future<bool> isOnline() async => false;
+
+  @override
+  Future<String> fetchText(String url, {required Duration timeout}) =>
+      Future.error(const PackException(PackErrorKind.offline));
+
+  @override
+  Future<List<int>> fetchBytes(
+    String url, {
+    required int maxBytes,
+    void Function(int received, int total)? onProgress,
+    PackCancelToken? cancelToken,
+  }) => Future.error(const PackException(PackErrorKind.offline));
+}
+
 /// Lists, downloads, verifies, caches, imports and removes language packs.
 ///
 /// - **Index**: a remote JSON index at `--dart-define=PACK_INDEX_URL`, falling
 ///   back to the last fetched copy, then to `assets/packs/index.json` — so the
 ///   store always works offline.
-/// - **Download**: dio with progress + cancel, then sha256 (from the index) and
+/// - **Download**: the injected [PackDownloader] with progress + cancel, then sha256 (from the index) and
 ///   schema validation; the verified file is cached in the app-support dir and
 ///   imported into the [LearningRepository].
 /// - **Progress**: importing a new version keeps FSRS state (see
@@ -52,9 +108,14 @@ class PackException implements Exception {
 ///
 /// Adding a language is a data change: a pack file plus an index entry.
 class PackRepository {
-  PackRepository({AssetBundle? bundle, this.store, this._dio, this._network, this._files, String? indexUrl})
-    : _bundle = bundle ?? rootBundle,
-      indexUrl = indexUrl ?? const String.fromEnvironment('PACK_INDEX_URL');
+  PackRepository({
+    AssetBundle? bundle,
+    this.store,
+    this._downloader = const OfflinePackDownloader(),
+    this._files,
+    String? indexUrl,
+  }) : _bundle = bundle ?? rootBundle,
+       indexUrl = indexUrl ?? const String.fromEnvironment('PACK_INDEX_URL');
 
   final AssetBundle _bundle;
 
@@ -64,13 +125,8 @@ class PackRepository {
   /// Remote index URL; empty = bundled index only.
   final String indexUrl;
 
-  Dio? _dio;
-  NetworkStatus? _network;
+  final PackDownloader _downloader;
   PackFiles? _files;
-  Dio get dio => _dio ??= Dio(
-    BaseOptions(connectTimeout: const Duration(seconds: 5), receiveTimeout: const Duration(seconds: 60)),
-  );
-  NetworkStatus get network => _network ??= ConnectivityNetworkStatus();
   PackFiles get files => _files ??= DiskPackFiles();
 
   static const bundledIndexAsset = 'assets/packs/index.json';
@@ -109,13 +165,7 @@ class PackRepository {
 
     if (await _online()) {
       try {
-        final res = await dio
-            .get<String>(
-              indexUrl,
-              options: Options(responseType: ResponseType.plain, receiveTimeout: _indexTimeout),
-            )
-            .timeout(_indexTimeout);
-        final text = res.data ?? '';
+        final text = await _downloader.fetchText(indexUrl, timeout: _indexTimeout).timeout(_indexTimeout);
         final remote = PackIndex.parse(jsonDecode(text), base: base);
         if (remote.isNotEmpty) {
           try {
@@ -153,7 +203,7 @@ class PackRepository {
 
   Future<bool> _online() async {
     try {
-      return await network.isOnline();
+      return await _downloader.isOnline();
     } catch (_) {
       return false;
     }
@@ -198,7 +248,7 @@ class PackRepository {
   Future<LanguagePack> download(
     PackListing listing, {
     void Function(int received, int total)? onProgress,
-    CancelToken? cancelToken,
+    PackCancelToken? cancelToken,
   }) async {
     if (listing.isBundled) return load(listing.id);
     final url = listing.url;
@@ -224,24 +274,16 @@ class PackRepository {
       }
       if (!await _online()) throw const PackException(PackErrorKind.offline);
       try {
-        final res = await dio.get<List<int>>(
+        bytes = await _downloader.fetchBytes(
           url,
+          maxBytes: maxDownloadBytes,
           cancelToken: cancelToken,
-          options: Options(responseType: ResponseType.bytes),
-          onReceiveProgress: (received, total) {
-            if (total > maxDownloadBytes || received > maxDownloadBytes) {
-              cancelToken?.cancel('too large');
-            }
-            onProgress?.call(received, total > 0 ? total : listing.sizeBytes);
-          },
+          onProgress: (received, total) => onProgress?.call(received, total > 0 ? total : listing.sizeBytes),
         );
-        bytes = res.data ?? const [];
-      } on DioException catch (e) {
-        if (e.type == DioExceptionType.cancel) {
-          final tooLarge = e.error == 'too large';
-          throw PackException(tooLarge ? PackErrorKind.tooLarge : PackErrorKind.cancelled);
-        }
-        throw PackException(PackErrorKind.network, '${e.type}');
+      } on PackException {
+        rethrow;
+      } catch (e) {
+        throw PackException(PackErrorKind.network, '$e');
       }
     }
 

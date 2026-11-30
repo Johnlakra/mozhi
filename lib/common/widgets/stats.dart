@@ -1,7 +1,40 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_typography.dart';
+
+/// A number that counts up to [value] (from [from]) — XP, streak, accuracy.
+/// Shows the final number immediately when motion is reduced. Screen readers
+/// should read the final value from an enclosing label, not the ticks.
+class CountUp extends StatelessWidget {
+  const CountUp({
+    super.key,
+    required this.value,
+    this.from = 0,
+    this.format,
+    this.style,
+    this.duration = const Duration(milliseconds: 1100),
+  });
+
+  final int value;
+  final int from;
+  final String Function(int n)? format;
+  final TextStyle? style;
+  final Duration duration;
+
+  @override
+  Widget build(BuildContext context) {
+    final fmt = format ?? (n) => '$n';
+    if (AppMotion.reduced(context) || value == from) return Text(fmt(value), style: style);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: from.toDouble(), end: value.toDouble()),
+      duration: duration,
+      curve: Curves.easeOutCubic,
+      builder: (_, v, _) => Text(fmt(v.round()), style: style),
+    );
+  }
+}
 
 /// A number with a label — "Words known 128", "Due 14", "XP 340".
 class StatTile extends StatelessWidget {
@@ -13,9 +46,17 @@ class StatTile extends StatelessWidget {
     this.tint = AppColors.orange,
     this.background = AppColors.paper,
     this.onTap,
+    this.count,
+    this.countFrom = 0,
   });
 
+  /// The final value as shown (and read by screen readers).
   final String value;
+
+  /// When set, the number counts up from [countFrom] to [count], formatted
+  /// like [value] (`count` replaces the first number in [value]).
+  final int? count;
+  final int countFrom;
   final String label;
   final IconData? icon;
 
@@ -23,6 +64,15 @@ class StatTile extends StatelessWidget {
   final Color tint;
   final Color background;
   final VoidCallback? onTap;
+
+  Widget _value() {
+    final style = AppTypography.display(size: 26, color: AppColors.plum);
+    final n = count;
+    if (n == null) return Text(value, style: style);
+    final match = RegExp(r'\d+').firstMatch(value);
+    String fmt(int v) => match == null ? '$v' : value.replaceRange(match.start, match.end, '$v');
+    return CountUp(value: n, from: countFrom, format: fmt, style: style);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +109,7 @@ class StatTile extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpace.sm),
                   ],
-                  Text(value, style: AppTypography.display(size: 26, color: AppColors.plum)),
+                  _value(),
                   Text(label, style: AppTypography.ui(size: 12, color: AppColors.ink2)),
                 ],
               ),
@@ -101,16 +151,12 @@ class StreakBadge extends StatelessWidget {
               Icon(
                 Icons.local_fire_department_rounded,
                 size: compact ? 16 : 20,
-                color: activeToday ? AppColors.onAccent : AppColors.warn,
+                color: activeToday ? AppColors.plum : AppColors.warnDeep,
               ),
               const SizedBox(width: AppSpace.xs),
               Text(
                 compact ? '$days' : label,
-                style: AppTypography.ui(
-                  size: compact ? 12 : 14,
-                  weight: FontWeight.w800,
-                  color: activeToday ? AppColors.onAccent : AppColors.plum,
-                ),
+                style: AppTypography.ui(size: compact ? 12 : 14, weight: FontWeight.w800, color: AppColors.plum),
               ),
             ],
           ),

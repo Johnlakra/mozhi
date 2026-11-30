@@ -11,6 +11,7 @@ import '../data/srs/fsrs.dart';
 import '../data/srs/review_queue.dart';
 import 'services/audio/audio_factory.dart';
 import 'services/audio/audio_service.dart';
+import 'services/packs/pack_downloader.dart';
 
 /// The on-device store (Isar in the app, in-memory in tests). Overridden in
 /// main() once the database is open.
@@ -23,7 +24,13 @@ final settingsStoreProvider = Provider((ref) => SettingsStore(ref.watch(learning
 final progressStoreProvider = Provider(
   (ref) => ProgressStore(ref.watch(learningRepositoryProvider), fsrs: ref.watch(fsrsProvider)),
 );
-final packRepositoryProvider = Provider((ref) => PackRepository(store: ref.watch(learningRepositoryProvider)));
+
+/// Network side of the pack store (index refresh + downloads only). Kept out
+/// of `lib/data` so the offline core has no network imports.
+final packDownloaderProvider = Provider<PackDownloader>((_) => DioPackDownloader());
+final packRepositoryProvider = Provider(
+  (ref) => PackRepository(store: ref.watch(learningRepositoryProvider), downloader: ref.watch(packDownloaderProvider)),
+);
 final clockProvider = Provider<DateTime Function()>((_) => DateTime.now);
 
 // ---------- settings ----------

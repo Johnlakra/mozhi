@@ -35,7 +35,8 @@ class ProfileScreen extends ConsumerWidget {
               child: InkWell(
                 borderRadius: BorderRadius.circular(AppRadii.sm),
                 onTap: () => _editName(context, s.name, (v) => update((x) => x.copyWith(name: v))),
-                child: Padding(
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
                   padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -118,6 +119,22 @@ class ProfileScreen extends ConsumerWidget {
               label: 'Voice & Audio',
               value: s.voiceEnabled ? engineLabel(s.engine) : 'Off',
               onTap: () => context.push('/voice'),
+            ),
+            _SwitchRow(
+              key: const Key('reduce-motion'),
+              icon: Icons.motion_photos_off_rounded,
+              label: 'Reduce motion',
+              subtitle: 'Calmer screens: no flips, bounces or confetti',
+              value: s.reduceMotion,
+              onChanged: (v) => update((x) => x.copyWith(reduceMotion: v)),
+            ),
+            _SwitchRow(
+              key: const Key('haptics'),
+              icon: Icons.vibration_rounded,
+              label: 'Haptics',
+              subtitle: 'A gentle tap when you get one right',
+              value: s.haptics,
+              onChanged: (v) => update((x) => x.copyWith(haptics: v)),
             ),
             _Row(
               icon: Icons.notifications_none_rounded,
@@ -263,6 +280,41 @@ class _Row extends StatelessWidget {
             ),
           const Icon(Icons.chevron_right_rounded, color: AppColors.ink3),
         ],
+      ),
+    ),
+  );
+}
+
+class _SwitchRow extends StatelessWidget {
+  const _SwitchRow({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+  final IconData icon;
+  final String label;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpace.sm),
+    child: MozhiCard(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      child: Material(
+        type: MaterialType.transparency,
+        child: SwitchListTile(
+          secondary: Icon(icon, size: 20, color: AppColors.orange),
+          title: Text(label, style: AppTypography.ui(weight: FontWeight.w600)),
+          subtitle: Text(subtitle, style: AppTypography.ui(size: 11.5, color: AppColors.ink2)),
+          value: value,
+          activeThumbColor: AppColors.teal,
+          onChanged: onChanged,
+        ),
       ),
     ),
   );

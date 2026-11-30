@@ -111,7 +111,7 @@ class _NavButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               icon,
-              const SizedBox(height: 2),
+              const SizedBox(height: 5), // keeps the label clear of the selection pill
               Text(
                 item.label,
                 maxLines: 1,

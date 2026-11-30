@@ -33,6 +33,9 @@ abstract final class AppFonts {
 }
 
 abstract final class AppTypography {
+  /// Line height for Malayalam runs (see test/a11y/large_text_2x_test.dart).
+  static const malayalamLineHeight = 1.5;
+
   /// Display face + Malayalam: rounded, warm.
   static TextStyle display({double size = 28, FontWeight weight = FontWeight.w700, Color color = AppColors.plum}) =>
       _style(AppFonts.display, size, weight, color, 1.12);
@@ -53,7 +56,9 @@ abstract final class AppTypography {
   }) {
     switch (script) {
       case Script.malayalam:
-        return _style(AppFonts.display, size, weight, color, 1.35);
+        // ≥ Baloo Chettan 2's own ascent + descent (1.47 em): stacked vowel
+        // signs and conjuncts always fit inside the line box, at any scale.
+        return _style(AppFonts.display, size, weight, color, malayalamLineHeight);
       case Script.devanagari:
         return _style(AppFonts.devanagari, size, weight, color, 1.4);
       case Script.gurmukhi:

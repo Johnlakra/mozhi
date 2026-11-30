@@ -1,11 +1,11 @@
 import 'package:confetti/confetti.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
+import '../../core/services/haptics.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_typography.dart';
@@ -13,6 +13,11 @@ import 'learn_providers.dart';
 
 /// 13 · Lesson complete — celebrates a real ability (the milestone these
 /// words belong to), plus XP, words, streak and confetti.
+///
+/// Delight: a success haptic (plus a medium tap when a milestone is reached),
+/// confetti, Kili celebrating and the numbers counting up. Under reduced
+/// motion there is no confetti and numbers appear at once; haptics follow the
+/// Haptics setting.
 class LessonCompleteScreen extends ConsumerStatefulWidget {
   const LessonCompleteScreen({super.key});
 
@@ -26,9 +31,14 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> {
   @override
   void initState() {
     super.initState();
-    HapticFeedback.mediumImpact();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && !AppMotion.reduced(context)) _confetti.play();
+      if (!mounted) return;
+      final haptics = Haptics.of(context);
+      haptics.success();
+      if (ref.read(celebrationProvider).milestone?.done ?? false) {
+        Future<void>.delayed(const Duration(milliseconds: 220), haptics.medium);
+      }
+      if (!AppMotion.reduced(context)) _confetti.play();
     });
   }
 
@@ -53,10 +63,20 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> {
             children: [
               Align(
                 alignment: Alignment.topCenter,
-                child: ConfettiWidget(
-                  confettiController: _confetti,
-                  blastDirectionality: BlastDirectionality.explosive,
-                  colors: const [AppColors.orange, AppColors.coral, AppColors.purple, AppColors.teal, AppColors.yellow],
+                child: ExcludeSemantics(
+                  child: ConfettiWidget(
+                    confettiController: _confetti,
+                    blastDirectionality: BlastDirectionality.explosive,
+                    numberOfParticles: 18,
+                    gravity: 0.2,
+                    colors: const [
+                      AppColors.orange,
+                      AppColors.coral,
+                      AppColors.purple,
+                      AppColors.teal,
+                      AppColors.yellow,
+                    ],
+                  ),
                 ),
               ),
               ListView(
@@ -65,7 +85,17 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> {
                   const SizedBox(height: AppSpace.lg),
                   const Center(child: KiliMascot(size: 140, mood: KiliMood.celebrate)).popIn(context),
                   const SizedBox(height: AppSpace.lg),
-                  Text('കൊള്ളാം! Kollam!', textAlign: TextAlign.center, style: AppTypography.display(size: 32)),
+                  Semantics(
+                    header: true,
+                    liveRegion: true,
+                    child: const ScriptText(
+                      'കൊള്ളാം! Kollam!',
+                      size: 32,
+                      weight: FontWeight.w700,
+                      color: AppColors.plum,
+                      align: TextAlign.center,
+                    ),
+                  ),
                   const SizedBox(height: 6),
                   Text(
                     celebration.headline,
@@ -109,12 +139,18 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: StatTile(value: '+${result.xpGained}', label: 'XP', icon: Icons.auto_awesome_rounded),
+                        child: StatTile(
+                          value: '+${result.xpGained}',
+                          count: result.xpGained,
+                          label: 'XP',
+                          icon: Icons.auto_awesome_rounded,
+                        ),
                       ),
                       const SizedBox(width: AppSpace.sm + 2),
                       Expanded(
                         child: StatTile(
                           value: '${(result.accuracy * 100).round()}%',
+                          count: (result.accuracy * 100).round(),
                           label: 'understood',
                           icon: Icons.thumb_up_alt_rounded,
                           tint: AppColors.teal,
@@ -124,6 +160,8 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> {
                       Expanded(
                         child: StatTile(
                           value: '$streak',
+                          count: streak,
+                          countFrom: streak > 0 ? streak - 1 : 0,
                           label: streak == 1 ? 'day streak' : 'days streak',
                           icon: Icons.local_fire_department_rounded,
                           tint: AppColors.coral,
