@@ -17,7 +17,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
       overrides: [
         learningRepositoryProvider.overrideWithValue(repo),
         // No platform audio plugins, no network: every backend is silent.
-        audioServiceProvider.overrideWithValue(
+        audioEnginesProvider.overrideWithValue(
           AudioResolver(cached: silent, device: silent, sarvam: silent, bhashini: silent, engine: AudioEngine.off),
         ),
       ],

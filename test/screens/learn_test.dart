@@ -112,7 +112,7 @@ void main() {
     });
 
     testWidgets('voice on but no backend can play: listening degrades to reading', (tester) async {
-      await pumpMozhi(tester, location: '/review', pack: _audioPack(), voice: true);
+      await pumpMozhi(tester, location: '/review', pack: _audioPack(), voice: true, voicePlays: false);
       expect(find.text('What does this mean?'), findsOneWidget);
       expect(find.text('ഴ'), findsOneWidget);
     });

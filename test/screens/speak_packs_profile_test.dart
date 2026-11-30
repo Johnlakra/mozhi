@@ -103,6 +103,49 @@ void main() {
       expect(find.text('PRONUNCIATION ENGINE'), findsOneWidget);
     });
 
+    testWidgets('voice settings: engine picker swaps the chain live; OFF → silent', (tester) async {
+      final container = await pumpMozhi(tester, location: '/voice', voice: true);
+      expect(container.read(audioAvailableProvider), isTrue);
+      expect(find.text('Ready'), findsWidgets); // fake on-device voice → Auto / Offline only ready
+      expect(find.text('Unavailable'), findsWidgets); // no Sarvam / Bhashini keys in tests
+      await tester.scrollUntilVisible(find.text('Test'), 200);
+      expect(find.text('Test'), findsOneWidget);
+      await tester.scrollUntilVisible(find.byKey(const Key('engine-offlineOnly')), -200);
+
+      await tapAndSettle(tester, find.byKey(const Key('engine-offlineOnly')));
+      expect(container.read(settingsProvider).engine, AudioEngine.offlineOnly);
+      expect(container.read(audioServiceProvider).engine, AudioEngine.offlineOnly);
+
+      await tester.scrollUntilVisible(find.byType(Switch), -200);
+      await tapAndSettle(tester, find.byType(Switch));
+      expect(container.read(audioServiceProvider).engine, AudioEngine.off);
+      expect(container.read(audioAvailableProvider), isFalse);
+      expect(find.text('Test'), findsNothing);
+
+      // Back on: the engine choice was remembered.
+      await tapAndSettle(tester, find.byType(Switch));
+      expect(container.read(settingsProvider).engine, AudioEngine.offlineOnly);
+      expect(container.read(audioAvailableProvider), isTrue);
+      await tester.scrollUntilVisible(find.byKey(const Key('clear-audio-cache')), 200);
+      expect(find.byKey(const Key('clear-audio-cache')), findsOneWidget);
+    });
+
+    testWidgets('Sarvam picked without a key: falls back on-device, never blocks', (tester) async {
+      final container = await pumpMozhi(tester, location: '/voice', voice: true, settings: {'s.engine': 'sarvam'});
+      expect(container.read(audioServiceProvider).engine, AudioEngine.sarvam);
+      expect(container.read(audioAvailableProvider), isTrue);
+      await tapAndSettle(tester, find.byKey(const Key('engine-auto')));
+      expect(container.read(settingsProvider).engine, AudioEngine.auto);
+    });
+
+    testWidgets('voice on but no engine usable: silent-mode note, no 🔊', (tester) async {
+      final container = await pumpMozhi(tester, location: '/voice', voice: true, deviceVoice: false);
+      expect(container.read(audioAvailableProvider), isFalse);
+      await tester.scrollUntilVisible(find.textContaining('everything works in silent mode'), 200);
+      expect(find.textContaining('everything works in silent mode'), findsOneWidget);
+      expect(find.byType(ListenButton), findsNothing);
+    });
+
     testWidgets('premium is informational and never blocks learning', (tester) async {
       await pumpMozhi(tester, location: '/premium');
       expect(find.text('Mozhi Plus'), findsOneWidget);

@@ -9,9 +9,8 @@ import '../data/repositories/progress_store.dart';
 import '../data/repositories/settings_store.dart';
 import '../data/srs/fsrs.dart';
 import '../data/srs/review_queue.dart';
+import 'services/audio/audio_factory.dart';
 import 'services/audio/audio_service.dart';
-import 'services/audio/local_audio.dart';
-import 'services/audio/remote_audio.dart';
 
 /// The on-device store (Isar in the app, in-memory in tests). Overridden in
 /// main() once the database is open.
@@ -41,28 +40,73 @@ class SettingsNotifier extends Notifier<AppSettings> {
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
 
 // ---------- audio (optional layer) ----------
-final audioServiceProvider = Provider<AudioResolver>((ref) {
-  final resolver = AudioResolver(
-    cached: CachedClipAudio(),
-    device: DeviceTtsAudio(),
-    sarvam: SarvamAudio(),
-    bhashini: BhashiniAudio(),
-    engine: ref.read(settingsProvider).engine,
-  );
-  ref.listen(settingsProvider.select((s) => s.engine), (_, next) => resolver.engine = next);
+/// The engine set behind the fallback chain. Tests override this with silent
+/// or fake backends; the app gets the real ones (cached clip → device TTS →
+/// Sarvam → Bhashini).
+final audioEnginesProvider = Provider<AudioResolver>((ref) {
+  final resolver = createAudioResolver(engine: AudioEngine.off);
   ref.onDispose(resolver.dispose);
+  return resolver;
+});
+
+/// The engine actually in use: the picker's choice, or [AudioEngine.off]
+/// when the master voice switch is off.
+final activeAudioEngineProvider = Provider<AudioEngine>((ref) {
+  final s = ref.watch(settingsProvider);
+  return s.voiceEnabled ? s.engine : AudioEngine.off;
+});
+
+/// The one [AudioService] the UI talks to. Changing the engine picker or the
+/// master switch swaps the chain live (OFF = silent: nothing is ever called).
+final audioServiceProvider = Provider<AudioResolver>((ref) {
+  final resolver = ref.watch(audioEnginesProvider);
+  resolver.engine = ref.watch(activeAudioEngineProvider);
   return resolver;
 });
 
 /// The learner's master voice switch (Settings → Voice & Audio).
 final voiceEnabledProvider = Provider<bool>((ref) => ref.watch(settingsProvider).voiceEnabled);
 
+/// Bumps whenever connectivity changes, so availability is re-probed.
+final audioNetworkChangesProvider = StreamProvider<int>((ref) {
+  var n = 0;
+  return ref.watch(audioServiceProvider).availabilityChanges.map((_) => ++n);
+});
+
+/// Can any engine in the active chain speak the active pack's language right
+/// now? Runs in the background (each backend check is time-boxed), never
+/// throws, and re-runs when the engine, pack or connectivity changes.
+final audioProbeProvider = FutureProvider<bool>((ref) async {
+  final engine = ref.watch(activeAudioEngineProvider);
+  if (engine == AudioEngine.off) return false;
+  final resolver = ref.watch(audioServiceProvider);
+  ref.watch(audioNetworkChangesProvider);
+  final locale = ref.watch(activePackProvider.select((p) => p.valueOrNull?.meta.ttsLocale)) ?? 'ml-IN';
+  return resolver.isAvailableWith(engine, locale);
+});
+
 /// Whether audio can be offered *right now*. Every 🔊 / 🎤 control and the
 /// review queue read this — never the raw setting — so a control hides (and
 /// `needs`-audio cards swap to their silent variants) whenever voice is off or
-/// no backend is usable. Phase 4 (@mozhi-audio-voice) can fold backend
-/// availability into this; today it follows the master switch.
-final audioAvailableProvider = Provider<bool>((ref) => ref.watch(voiceEnabledProvider));
+/// no backend is usable. Never blocks: until the background probe answers it
+/// reports false (silent is always the safe default).
+final audioAvailableProvider = Provider<bool>((ref) {
+  if (!ref.watch(voiceEnabledProvider)) return false;
+  return ref.watch(audioProbeProvider).valueOrNull ?? false;
+});
+
+/// For one-shot decisions (building a review session): the probe's answer,
+/// waiting at most [wait] for it. Silent (false) if voice is off, the probe is
+/// slow, or anything goes wrong — so a session never waits on audio.
+Future<bool> audioAvailableSoon(Ref ref, {Duration wait = const Duration(milliseconds: 1500)}) async {
+  if (!ref.read(voiceEnabledProvider)) return false;
+  try {
+    final ok = await ref.read(audioProbeProvider.future).timeout(wait);
+    return ok && ref.read(voiceEnabledProvider);
+  } catch (_) {
+    return false;
+  }
+}
 
 // ---------- content ----------
 final activePackProvider = FutureProvider<LanguagePack>((ref) {
@@ -133,7 +177,7 @@ final sessionProvider = FutureProvider.autoDispose.family<List<QueueItem>, Strin
     // Topic practice is opt-in, so it gets its own fixed batch (never a gate).
     newCardsPerDay: dailyMix ? settings.goal.newCardsPerDay : 15,
     newCardsSeenToday: dailyMix ? ref.read(progressStoreProvider).newCardsSeenToday(pack.meta.id, now) : 0,
-    audioEnabled: ref.read(audioAvailableProvider),
+    audioEnabled: await audioAvailableSoon(ref),
     onlyCategory: category,
     onlyTag: tag,
     excludeCategories: filter == null ? const {'Grammar'} : const {},

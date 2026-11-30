@@ -35,13 +35,45 @@ void setUpOffline() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 }
 
-/// Pumps the whole app. Voice is OFF by default; audio backends are always
-/// silent (no plugins, no network). Motion is reduced so the tree settles.
+/// A plugin-free, network-free stand-in for an on-device voice.
+class FakeDeviceVoice implements AudioService {
+  FakeDeviceVoice({this.plays = true});
+  final bool plays;
+  final List<String> spoken = [];
+  @override
+  String get name => 'device-tts';
+  @override
+  Future<bool> isAvailable(String locale) async => true;
+  @override
+  Future<bool> canSpeak(SpeechRequest request) async => true;
+  @override
+  Future<bool> speak(SpeechRequest request) async {
+    spoken.add(request.text);
+    return plays;
+  }
+
+  @override
+  Future<void> prime(SpeechRequest request) async {}
+  @override
+  Future<void> stop() async {}
+  @override
+  Future<void> dispose() async {}
+}
+
+/// Pumps the whole app. Voice is OFF by default. Backends never touch a
+/// plugin or the network: with [voice] on, a fake on-device voice is
+/// "installed" (set [voicePlays] false to make every playback fail, or
+/// [deviceVoice] false for no usable engine at all), all others are silent.
+/// [realEngines] keeps the production engine set (cached clip, flutter_tts,
+/// Sarvam, Bhashini) — only for voice-off checks. Motion is reduced so the tree settles.
 Future<ProviderContainer> pumpMozhi(
   WidgetTester tester, {
   String? location,
   bool onboarded = true,
   bool voice = false,
+  bool voicePlays = true,
+  bool deviceVoice = true,
+  bool realEngines = false,
   LanguagePack? pack,
   Map<String, String> settings = const {},
 }) async {
@@ -60,9 +92,16 @@ Future<ProviderContainer> pumpMozhi(
     ProviderScope(
       overrides: [
         learningRepositoryProvider.overrideWithValue(repo),
-        audioServiceProvider.overrideWithValue(
-          AudioResolver(cached: silent, device: silent, sarvam: silent, bhashini: silent, engine: engine),
-        ),
+        if (!realEngines)
+          audioEnginesProvider.overrideWithValue(
+            AudioResolver(
+              cached: silent,
+              device: voice && deviceVoice ? FakeDeviceVoice(plays: voicePlays) : silent,
+              sarvam: silent,
+              bhashini: silent,
+              engine: engine,
+            ),
+          ),
         packRepositoryProvider.overrideWith(
           (ref) => PackRepository(bundle: FileAssetBundle(), store: ref.watch(learningRepositoryProvider)),
         ),

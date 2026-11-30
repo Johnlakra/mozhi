@@ -22,6 +22,7 @@ class AppSettings {
     this.packId = 'ml-core',
     this.baseLang = 'en',
     this.goal = DailyGoal.regular,
+    this.voiceOn = true,
     this.engine = AudioEngine.auto,
     this.interests = const {},
     this.reason,
@@ -34,18 +35,25 @@ class AppSettings {
   /// Language meanings are primarily shown in (en/hi/pa).
   final String baseLang;
   final DailyGoal goal;
+
+  /// Master voice switch. Kept separate from [engine] so turning voice off and
+  /// on again remembers the learner's engine choice.
+  final bool voiceOn;
+
+  /// Engine picker choice. [AudioEngine.off] is still honoured (legacy).
   final AudioEngine engine;
   final Set<String> interests;
   final String? reason;
   final String name;
 
-  bool get voiceEnabled => engine != AudioEngine.off;
+  bool get voiceEnabled => voiceOn && engine != AudioEngine.off;
 
   AppSettings copyWith({
     bool? onboarded,
     String? packId,
     String? baseLang,
     DailyGoal? goal,
+    bool? voiceOn,
     AudioEngine? engine,
     Set<String>? interests,
     String? reason,
@@ -55,6 +63,7 @@ class AppSettings {
     packId: packId ?? this.packId,
     baseLang: baseLang ?? this.baseLang,
     goal: goal ?? this.goal,
+    voiceOn: voiceOn ?? this.voiceOn,
     engine: engine ?? this.engine,
     interests: interests ?? this.interests,
     reason: reason ?? this.reason,
@@ -73,12 +82,16 @@ class SettingsStore {
   AppSettings load() {
     String? get(String k) => _repo.setting(k);
     final interests = get('s.interests');
+    final engine = AudioEngine.values.asNameMap()[get('s.engine')] ?? AudioEngine.auto;
+    final voice = get('s.voice');
     return AppSettings(
       onboarded: get('s.onboarded') == 'true',
       packId: get('s.pack') ?? 'ml-core',
       baseLang: get('s.base') ?? 'en',
       goal: DailyGoal.values.asNameMap()[get('s.goal')] ?? DailyGoal.regular,
-      engine: AudioEngine.values.asNameMap()[get('s.engine')] ?? AudioEngine.auto,
+      // Before Phase 4 "off" was stored as the engine; map it to the switch.
+      voiceOn: voice == null ? engine != AudioEngine.off : voice == 'true',
+      engine: engine == AudioEngine.off ? AudioEngine.auto : engine,
       interests: interests == null || interests.isEmpty ? const {} : interests.split(_sep).toSet(),
       reason: get('s.reason'),
       name: get('s.name') ?? 'Learner',
@@ -90,6 +103,7 @@ class SettingsStore {
     's.pack': s.packId,
     's.base': s.baseLang,
     's.goal': s.goal.name,
+    's.voice': '${s.voiceEnabled}',
     's.engine': s.engine.name,
     's.interests': s.interests.join(_sep),
     's.reason': s.reason,
