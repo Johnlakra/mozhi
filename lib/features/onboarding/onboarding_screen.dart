@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../common/widgets/kili_mascot.dart';
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_typography.dart';
 import '../../data/repositories/pack_repository.dart';
 import '../../data/repositories/settings_store.dart';
@@ -48,7 +47,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   void _next() {
     if (_index < 3) {
-      _page.nextPage(duration: const Duration(milliseconds: 380), curve: Curves.easeOutCubic);
+      if (AppMotion.reduced(context)) {
+        _page.jumpToPage(_index + 1);
+      } else {
+        _page.nextPage(duration: const Duration(milliseconds: 380), curve: AppMotion.curve);
+      }
     } else {
       _finish();
     }
@@ -92,7 +95,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     for (var i = 0; i < 4; i++)
                       Expanded(
                         child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 300),
+                          duration: AppMotion.of(context, AppMotion.medium),
                           margin: const EdgeInsets.symmetric(horizontal: 3),
                           height: 5,
                           decoration: BoxDecoration(
@@ -135,7 +138,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const KiliMascot(size: 170, mood: KiliMood.happy).animate().scale(duration: 600.ms, curve: Curves.elasticOut),
+        const KiliMascot(size: 170, mood: KiliMood.happy).popIn(context),
         const SizedBox(height: 20),
         Text("Hi, I'm Kili!\nLet's talk.", textAlign: TextAlign.center, style: AppTypography.display(size: 34)),
         const SizedBox(height: 12),
@@ -170,7 +173,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           child: MozhiCard(
             onTap: p.isBundled ? () => setState(() => _pack = p.id) : null,
             borderColor: _pack == p.id ? AppColors.orange : null,
-            color: _pack == p.id ? const Color(0xFFFFF8F2) : null,
+            color: _pack == p.id ? AppColors.orangeTint : null,
             child: Row(
               children: [
                 Container(
@@ -182,7 +185,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     color: p.isBundled ? null : AppColors.lavender,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: ScriptText(p.glyph, size: 22, color: p.isBundled ? Colors.white : AppColors.purpleDeep),
+                  child: ScriptText(p.glyph, size: 22, color: p.isBundled ? AppColors.onAccent : AppColors.purpleDeep),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -228,7 +231,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             MozhiCard(
               onTap: () => setState(() => _reason = e.key),
               borderColor: _reason == e.key ? AppColors.orange : null,
-              color: _reason == e.key ? const Color(0xFFFFF8F2) : null,
+              color: _reason == e.key ? AppColors.orangeTint : null,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -275,7 +278,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           child: MozhiCard(
             onTap: () => setState(() => _goal = g),
             borderColor: _goal == g ? AppColors.teal : null,
-            color: _goal == g ? const Color(0xFFF1F8F6) : null,
+            color: _goal == g ? AppColors.tealTint : null,
             child: Row(
               children: [
                 Text(g.emoji, style: const TextStyle(fontSize: 26)),
@@ -289,7 +292,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ],
                   ),
                 ),
-                if (g == DailyGoal.regular) const Pill('Popular', bg: AppColors.mint, fg: AppColors.tealDeep),
+                if (g == DailyGoal.regular) const MozhiPill('Popular', bg: AppColors.mint, fg: AppColors.tealDeep),
               ],
             ),
           ),

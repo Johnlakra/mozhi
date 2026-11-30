@@ -66,7 +66,7 @@ class LearnScreen extends ConsumerWidget {
                       final optional = cat == 'Grammar';
                       return MozhiCard(
                         onTap: () => context.push('/review?cat=${Uri.encodeComponent(cat)}'),
-                        color: optional ? const Color(0xFFFBF8FD) : null,
+                        color: optional ? AppColors.lavenderWash : null,
                         child: Row(
                           children: [
                             Text(_emoji[cat] ?? '📚', style: const TextStyle(fontSize: 24)),
@@ -78,7 +78,7 @@ class LearnScreen extends ConsumerWidget {
                                   Row(
                                     children: [
                                       Text(_label(cat), style: AppTypography.ui(weight: FontWeight.w700)),
-                                      if (optional) ...[const SizedBox(width: 8), const Pill('OPTIONAL')],
+                                      if (optional) ...[const SizedBox(width: 8), const MozhiPill('OPTIONAL')],
                                     ],
                                   ),
                                   const SizedBox(height: 6),

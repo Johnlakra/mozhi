@@ -68,7 +68,11 @@ class _PackTile extends ConsumerWidget {
             color: listing.isBundled ? null : AppColors.lavender,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: ScriptText(listing.glyph, size: 22, color: listing.isBundled ? Colors.white : AppColors.purpleDeep),
+          child: ScriptText(
+            listing.glyph,
+            size: 22,
+            color: listing.isBundled ? AppColors.onAccent : AppColors.purpleDeep,
+          ),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -84,7 +88,7 @@ class _PackTile extends ConsumerWidget {
           ),
         ),
         if (active)
-          const Pill('Learning', bg: AppColors.mint, fg: AppColors.tealDeep)
+          const MozhiPill('Learning', bg: AppColors.mint, fg: AppColors.tealDeep)
         else if (listing.isBundled)
           FilledButton(
             style: FilledButton.styleFrom(

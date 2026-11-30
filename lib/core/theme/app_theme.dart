@@ -7,22 +7,28 @@ abstract final class AppTheme {
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(seedColor: AppColors.orange, brightness: Brightness.light).copyWith(
       primary: AppColors.orange,
-      onPrimary: Colors.white,
+      onPrimary: AppColors.onAccent,
       secondary: AppColors.purple,
+      onSecondary: AppColors.onAccent,
       tertiary: AppColors.teal,
+      onTertiary: AppColors.onAccent,
       surface: AppColors.paper,
       onSurface: AppColors.ink,
+      onSurfaceVariant: AppColors.ink2,
+      outline: AppColors.line,
       error: AppColors.crit,
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: AppFonts.ui,
+      fontFamilyFallback: AppFonts.fallbackFor(AppFonts.ui),
       scaffoldBackgroundColor: AppColors.cream,
       textTheme: AppTypography.textTheme(),
       splashFactory: InkSparkle.splashFactory,
       appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.cream.withValues(alpha: 0),
         elevation: 0,
         scrolledUnderElevation: 0,
         foregroundColor: AppColors.plum,
@@ -31,7 +37,7 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.orange,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.onAccent,
           minimumSize: const Size.fromHeight(52),
           textStyle: AppTypography.ui(size: 15, weight: FontWeight.w700),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.md)),
@@ -46,10 +52,20 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.md)),
         ),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.paper,
-        indicatorColor: AppColors.peach,
-        labelTextStyle: WidgetStatePropertyAll(AppTypography.ui(size: 11, weight: FontWeight.w600)),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.orangeDeep,
+          textStyle: AppTypography.ui(size: 14, weight: FontWeight.w700),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.plum,
+        contentTextStyle: AppTypography.ui(size: 13, color: AppColors.onAccent),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.md)),
+      ),
+      switchTheme: SwitchThemeData(
+        trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? AppColors.teal : null),
       ),
       dividerTheme: const DividerThemeData(color: AppColors.line, thickness: 1),
     );

@@ -3,8 +3,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:mozhi/app.dart';
+import 'package:mozhi/common/widgets/mozhi_bottom_nav.dart';
 import 'package:mozhi/core/providers.dart';
 import 'package:mozhi/core/services/audio/audio_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -37,17 +37,17 @@ void main() {
   testWidgets('boots into the 5-tab shell and every tab navigates (voice off, offline)', (tester) async {
     await _pumpApp(tester);
 
-    final nav = find.byType(NavigationBar);
+    final nav = find.byType(MozhiBottomNav);
     expect(nav, findsOneWidget);
-    expect(find.byType(NavigationDestination), findsNWidgets(5));
     for (final label in ['Home', 'Learn', 'Speak', 'Grow', 'You']) {
       expect(find.descendant(of: nav, matching: find.text(label)), findsOneWidget);
     }
 
-    for (var i = 0; i < 5; i++) {
-      await tester.tap(find.byType(NavigationDestination).at(i));
+    final labels = ['Home', 'Learn', 'Speak', 'Grow', 'You'];
+    for (var i = 0; i < labels.length; i++) {
+      await tester.tap(find.descendant(of: nav, matching: find.text(labels[i])));
       await tester.pump(const Duration(milliseconds: 500));
-      expect(tester.widget<NavigationBar>(nav).selectedIndex, i);
+      expect(tester.widget<MozhiBottomNav>(nav).currentIndex, i);
     }
   });
 }

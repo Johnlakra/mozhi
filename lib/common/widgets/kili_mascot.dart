@@ -2,32 +2,55 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
+
+/// Kili's expressions. `listening` is used on the Speak tab.
 enum KiliMood { idle, happy, celebrate, listening }
 
-/// Kili — a Kerala mynah, drawn in code so it needs no assets.
+/// Kili — a Kerala mynah, drawn in code (CustomPaint) so it needs no assets.
+///
+/// Gently bobs while idle; flaps and sparkles when celebrating. All motion
+/// stops (Kili is drawn at rest) when motion is reduced or [animated] is false.
 /// Phase 7 (@mozhi-polish-qa) swaps this for a Rive animation with the same API.
 class KiliMascot extends StatefulWidget {
-  const KiliMascot({super.key, this.size = 120, this.mood = KiliMood.idle});
+  const KiliMascot({super.key, this.size = 120, this.mood = KiliMood.idle, this.animated = true, this.semanticLabel});
 
   final double size;
   final KiliMood mood;
+  final bool animated;
+
+  /// Overrides the default accessibility description.
+  final String? semanticLabel;
 
   @override
   State<KiliMascot> createState() => _KiliMascotState();
 }
 
 class _KiliMascotState extends State<KiliMascot> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400));
+  late final AnimationController _c = AnimationController(vsync: this, duration: AppMotion.idleLoop);
+
+  bool get _shouldAnimate => widget.animated && !AppMotion.reduced(context);
+
+  void _sync() {
+    if (!_shouldAnimate) {
+      _c.stop();
+      if (_c.value != 0) _c.value = 0;
+    } else if (!_c.isAnimating) {
+      _c.repeat(reverse: true);
+    }
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    if (reduce) {
-      _c.stop();
-    } else if (!_c.isAnimating) {
-      _c.repeat(reverse: true);
-    }
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(covariant KiliMascot oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.animated != widget.animated) _sync();
   }
 
   @override
@@ -36,24 +59,34 @@ class _KiliMascotState extends State<KiliMascot> with SingleTickerProviderStateM
     super.dispose();
   }
 
+  String get _label => switch (widget.mood) {
+    KiliMood.idle => 'Kili the mynah',
+    KiliMood.happy => 'Kili the mynah, smiling',
+    KiliMood.celebrate => 'Kili the mynah, celebrating',
+    KiliMood.listening => 'Kili the mynah, listening',
+  };
+
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Kili the mynah',
+      label: widget.semanticLabel ?? _label,
       image: true,
-      child: AnimatedBuilder(
-        animation: _c,
-        builder: (context, _) {
-          final t = Curves.easeInOut.transform(_c.value);
-          final bob = widget.mood == KiliMood.celebrate ? -10 * t : -4 * t;
-          return Transform.translate(
-            offset: Offset(0, bob),
-            child: CustomPaint(
-              size: Size.square(widget.size),
-              painter: _KiliPainter(mood: widget.mood, t: t),
-            ),
-          );
-        },
+      child: SizedBox.square(
+        dimension: widget.size,
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            final t = Curves.easeInOut.transform(_c.value);
+            final bob = (widget.mood == KiliMood.celebrate ? -0.05 : -0.02) * widget.size * t;
+            return Transform.translate(
+              offset: Offset(0, bob),
+              child: CustomPaint(
+                size: Size.square(widget.size),
+                painter: _KiliPainter(mood: widget.mood, t: t),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -72,7 +105,7 @@ class _KiliPainter extends CustomPainter {
 
     // feet
     p
-      ..color = const Color(0xFFF0943E)
+      ..color = AppColors.kiliBeak
       ..strokeWidth = 7
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -81,7 +114,7 @@ class _KiliPainter extends CustomPainter {
     p.style = PaintingStyle.fill;
 
     // tuft
-    p.color = const Color(0xFF352B44);
+    p.color = AppColors.kiliBody;
     canvas.drawPath(
       Path()
         ..moveTo(100, 26)
@@ -95,13 +128,13 @@ class _KiliPainter extends CustomPainter {
     p.shader = const LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
-      colors: [Color(0xFF6A5B7E), Color(0xFF352B44)],
+      colors: [AppColors.kiliBodyTop, AppColors.kiliBody],
     ).createShader(body);
     canvas.drawOval(body, p);
     p.shader = null;
 
     // belly
-    p.color = const Color(0x808A7B9C);
+    p.color = AppColors.kiliBelly;
     canvas.drawOval(Rect.fromCenter(center: const Offset(100, 126), width: 82, height: 96), p);
 
     // wing (flaps when celebrating)
@@ -109,7 +142,7 @@ class _KiliPainter extends CustomPainter {
     canvas.save();
     canvas.translate(52, 110);
     canvas.rotate(flap);
-    p.color = const Color(0xFF2B2338);
+    p.color = AppColors.kiliWing;
     canvas.drawPath(
       Path()
         ..moveTo(-10, -10)
@@ -121,12 +154,12 @@ class _KiliPainter extends CustomPainter {
     canvas.restore();
 
     // cheeks
-    p.color = const Color(0x8CF2795E);
+    p.color = AppColors.kiliCheek;
     canvas.drawCircle(const Offset(70, 118), 11, p);
     canvas.drawCircle(const Offset(130, 118), 11, p);
 
     // yellow eye patches — the mynah's signature
-    p.color = const Color(0xFFF6C94A);
+    p.color = AppColors.kiliPatch;
     canvas.drawOval(Rect.fromCenter(center: const Offset(76, 86), width: 30, height: 26), p);
     canvas.drawOval(Rect.fromCenter(center: const Offset(124, 86), width: 30, height: 26), p);
 
@@ -134,7 +167,7 @@ class _KiliPainter extends CustomPainter {
     final happy = mood == KiliMood.happy || mood == KiliMood.celebrate;
     if (happy) {
       final arc = Paint()
-        ..color = const Color(0xFF2B2338)
+        ..color = AppColors.kiliWing
         ..style = PaintingStyle.stroke
         ..strokeWidth = 4
         ..strokeCap = StrokeCap.round;
@@ -153,20 +186,20 @@ class _KiliPainter extends CustomPainter {
         arc,
       );
     } else {
-      p.color = Colors.white;
+      p.color = AppColors.paper;
       canvas.drawCircle(const Offset(80, 90), 9.5, p);
       canvas.drawCircle(const Offset(120, 90), 9.5, p);
-      p.color = const Color(0xFF2B2338);
+      p.color = AppColors.kiliWing;
       final look = mood == KiliMood.listening ? 2.0 : 0.0;
       canvas.drawCircle(Offset(82 + look, 92), 4.6, p);
       canvas.drawCircle(Offset(118 + look, 92), 4.6, p);
-      p.color = Colors.white;
+      p.color = AppColors.paper;
       canvas.drawCircle(Offset(83.6 + look, 90.4), 1.7, p);
       canvas.drawCircle(Offset(119.6 + look, 90.4), 1.7, p);
     }
 
     // beak (opens a little when happy — "talking")
-    p.color = const Color(0xFFF0943E);
+    p.color = AppColors.kiliBeak;
     final open = happy ? 4.0 : 0.0;
     canvas.drawPath(
       Path()
@@ -175,6 +208,24 @@ class _KiliPainter extends CustomPainter {
         ..quadraticBezierTo(100, 108 + open, 91, 102),
       p,
     );
+    if (mood == KiliMood.celebrate) {
+      p.color = AppColors.yellow;
+      _star(canvas, p, const Offset(30, 40), 9 + 3 * t);
+      _star(canvas, p, const Offset(172, 56), 7 + 3 * (1 - t));
+      p.color = AppColors.coral;
+      _star(canvas, p, const Offset(166, 150), 6 + 2 * t);
+    }
+  }
+
+  void _star(Canvas canvas, Paint p, Offset c, double r) {
+    final path = Path();
+    for (var k = 0; k < 8; k++) {
+      final a = k * math.pi / 4 - math.pi / 2;
+      final rr = k.isEven ? r : r * 0.4;
+      final pt = c + Offset(math.cos(a) * rr, math.sin(a) * rr);
+      k == 0 ? path.moveTo(pt.dx, pt.dy) : path.lineTo(pt.dx, pt.dy);
+    }
+    canvas.drawPath(path..close(), p);
   }
 
   @override

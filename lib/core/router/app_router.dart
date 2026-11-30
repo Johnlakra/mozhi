@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../common/widgets/mozhi_bottom_nav.dart';
+import '../../features/gallery/gallery_screen.dart';
 import '../../features/grow/grow_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/learn/learn_screen.dart';
@@ -11,7 +13,6 @@ import '../../features/packs/packs_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/speak/speak_screen.dart';
 import '../providers.dart';
-import '../theme/app_colors.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
 
@@ -53,6 +54,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/packs', parentNavigatorKey: _rootKey, builder: (_, _) => const PacksScreen()),
       GoRoute(path: '/voice', parentNavigatorKey: _rootKey, builder: (_, _) => const VoiceSettingsScreen()),
+      // Design-system gallery (debug aid): every shared component + script samples.
+      GoRoute(path: '/gallery', parentNavigatorKey: _rootKey, builder: (_, _) => const GalleryScreen()),
     ],
   );
 });
@@ -65,44 +68,9 @@ class _Shell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          const NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: 'Home',
-          ),
-          const NavigationDestination(
-            icon: Icon(Icons.style_outlined),
-            selectedIcon: Icon(Icons.style_rounded),
-            label: 'Learn',
-          ),
-          NavigationDestination(
-            icon: Container(
-              width: 44,
-              height: 44,
-              decoration: const BoxDecoration(
-                gradient: AppColors.warmGradient,
-                shape: BoxShape.circle,
-                boxShadow: AppShadows.soft,
-              ),
-              child: const Icon(Icons.mic_rounded, color: Colors.white),
-            ),
-            label: 'Speak',
-          ),
-          const NavigationDestination(
-            icon: Icon(Icons.flag_outlined),
-            selectedIcon: Icon(Icons.flag_rounded),
-            label: 'Grow',
-          ),
-          const NavigationDestination(
-            icon: Icon(Icons.person_outline_rounded),
-            selectedIcon: Icon(Icons.person_rounded),
-            label: 'You',
-          ),
-        ],
+      bottomNavigationBar: MozhiBottomNav(
+        currentIndex: shell.currentIndex,
+        onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
       ),
     );
   }

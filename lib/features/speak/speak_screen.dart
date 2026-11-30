@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/widgets/kili_mascot.dart';
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_colors.dart';
@@ -70,7 +69,7 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Colors.white, Color(0xFFF1F8F6)],
+          colors: [AppColors.paper, AppColors.tealTint],
         ),
       ),
       child: Padding(
@@ -102,8 +101,8 @@ class _SpeakScreenState extends ConsumerState<SpeakScreen> {
               ),
             const Spacer(),
             MozhiCard(
-              color: const Color(0xFFF0FAF4),
-              borderColor: const Color(0xFFBCE6CE),
+              color: AppColors.okTint,
+              borderColor: AppColors.okLine,
               child: Row(
                 children: [
                   const Text('💡', style: TextStyle(fontSize: 20)),
@@ -229,17 +228,22 @@ class _RolePlayState extends ConsumerState<_RolePlay> {
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Flexible(child: ScriptText(m.$2, size: 15, color: m.$1 ? Colors.white : AppColors.plum)),
+                            Flexible(
+                              child: ScriptText(m.$2, size: 15, color: m.$1 ? AppColors.onAccent : AppColors.plum),
+                            ),
                             if (!m.$1) ...[
                               const SizedBox(width: 6),
                               ListenButton(text: m.$2, locale: locale, size: 28, filled: false),
                             ],
                           ],
                         ),
-                        Text(m.$3, style: AppTypography.ui(size: 11, color: m.$1 ? Colors.white70 : AppColors.ink3)),
+                        Text(
+                          m.$3,
+                          style: AppTypography.ui(size: 11, color: m.$1 ? AppColors.onAccentMuted : AppColors.ink3),
+                        ),
                       ],
                     ),
-                  ).animate().fadeIn(duration: 250.ms).slideY(begin: 0.15),
+                  ).fadeSlideIn(context, duration: 250.ms, slide: 0.15),
                 ),
             ],
           ),

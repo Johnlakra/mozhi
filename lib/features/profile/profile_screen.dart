@@ -1,8 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../common/widgets/kili_mascot.dart';
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/services/audio/audio_service.dart';
@@ -69,6 +69,8 @@ class ProfileScreen extends ConsumerWidget {
                 ref.read(settingsProvider.notifier).update((x) => x.copyWith(baseLang: next));
               },
             ),
+            if (kDebugMode)
+              _Row(icon: '🎨', label: 'Design gallery', value: 'debug', onTap: () => context.push('/gallery')),
           ],
         ),
       ),
@@ -153,8 +155,8 @@ class VoiceSettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
         children: [
           MozhiCard(
-            color: const Color(0xFFF1F8F6),
-            borderColor: const Color(0xFFBFE0D6),
+            color: AppColors.tealTint,
+            borderColor: AppColors.tealLine,
             child: Row(
               children: [
                 const Text('💡', style: TextStyle(fontSize: 18)),

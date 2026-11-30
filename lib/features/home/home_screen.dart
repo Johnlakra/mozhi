@@ -3,7 +3,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../common/widgets/kili_mascot.dart';
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/theme/app_colors.dart';
@@ -59,10 +58,10 @@ class HomeScreen extends ConsumerWidget {
                   ProgressRing(
                     value: todayRatio,
                     size: 78,
-                    color: Colors.white,
+                    color: AppColors.onAccent,
                     center: Text(
                       '${learning.today.clamp(0, 999)}/$goal',
-                      style: AppTypography.display(size: 18, color: Colors.white),
+                      style: AppTypography.display(size: 18, color: AppColors.onAccent),
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -72,18 +71,18 @@ class HomeScreen extends ConsumerWidget {
                       children: [
                         Text(
                           '🔥 ${learning.streak}-day streak',
-                          style: AppTypography.ui(size: 16, weight: FontWeight.w700, color: Colors.white),
+                          style: AppTypography.ui(size: 16, weight: FontWeight.w700, color: AppColors.onAccent),
                         ),
                         Text(
                           todayRatio >= 1
                               ? "Today's goal done. Kollam!"
                               : '${(goal - learning.today).clamp(0, goal)} more to hit today\'s goal',
-                          style: AppTypography.ui(size: 12.5, color: Colors.white.withValues(alpha: 0.92)),
+                          style: AppTypography.ui(size: 12.5, color: AppColors.onAccent.withValues(alpha: 0.92)),
                         ),
                         const SizedBox(height: 10),
                         FilledButton.tonal(
                           style: FilledButton.styleFrom(
-                            backgroundColor: Colors.white,
+                            backgroundColor: AppColors.onAccent,
                             foregroundColor: AppColors.orangeDeep,
                             minimumSize: const Size(0, 38),
                             padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -96,7 +95,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-            ).animate().fadeIn(duration: 350.ms).slideY(begin: 0.08),
+            ).fadeSlideIn(context, duration: 350.ms, slide: 0.08),
             const SizedBox(height: 18),
 
             if (next != null) ...[
@@ -134,7 +133,7 @@ class HomeScreen extends ConsumerWidget {
                 Expanded(
                   child: MozhiCard(
                     color: AppColors.lavender,
-                    borderColor: const Color(0xFFE3D8F0),
+                    borderColor: AppColors.purpleLine,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -168,7 +167,7 @@ class HomeScreen extends ConsumerWidget {
                 Expanded(
                   child: MozhiCard(
                     color: AppColors.mint,
-                    borderColor: const Color(0xFFBFE0D6),
+                    borderColor: AppColors.tealLine,
                     onTap: () => context.go('/speak'),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +179,7 @@ class HomeScreen extends ConsumerWidget {
                         const SizedBox(height: 4),
                         Text('Say 5 phrases', style: AppTypography.ui(weight: FontWeight.w700)),
                         const SizedBox(height: 6),
-                        const Pill('Start 🎤', bg: AppColors.teal, fg: Colors.white),
+                        const MozhiPill('Start 🎤', bg: AppColors.teal, fg: AppColors.onAccent),
                       ],
                     ),
                   ),

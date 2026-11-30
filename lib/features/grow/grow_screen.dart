@@ -134,7 +134,7 @@ class _MilestoneRow extends StatelessWidget {
                   gradient: active ? AppColors.warmGradient : null,
                 ),
                 child: m.done
-                    ? const Icon(Icons.check_rounded, color: Colors.white)
+                    ? const Icon(Icons.check_rounded, color: AppColors.onAccent)
                     : Text(m.milestone.emoji, style: const TextStyle(fontSize: 20)),
               ),
               const SizedBox(width: 12),

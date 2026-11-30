@@ -7,11 +7,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../common/widgets/kili_mascot.dart';
 import '../../common/widgets/mozhi_widgets.dart';
 import '../../core/providers.dart';
 import '../../core/services/audio/audio_service.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_typography.dart';
 import '../../data/models/flashcard.dart';
 import '../../data/models/language_pack.dart';
@@ -100,7 +100,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               ),
               Expanded(
                 child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 280),
+                  duration: AppMotion.of(context, AppMotion.medium),
                   transitionBuilder: (child, a) => FadeTransition(
                     opacity: a,
                     child: SlideTransition(
@@ -214,7 +214,7 @@ class _FlashcardExerciseState extends ConsumerState<_FlashcardExercise> {
                   ),
                 ),
               ],
-            ).animate().fadeIn(duration: 200.ms),
+            ).fadeSlideIn(context, duration: 200.ms, slide: 0),
         ],
       ),
     );
@@ -235,7 +235,7 @@ class _CardFront extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       child: Stack(
         children: [
-          Align(alignment: Alignment.topLeft, child: Pill(card.category)),
+          Align(alignment: Alignment.topLeft, child: MozhiPill(card.category)),
           Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -427,7 +427,7 @@ class _ChoiceExerciseState extends ConsumerState<_ChoiceExercise> {
                     : o == card
                     ? AppColors.ok
                     : (o == _picked ? AppColors.warn : null),
-                color: _picked != null && o == card ? const Color(0xFFF0FAF4) : null,
+                color: _picked != null && o == card ? AppColors.okTint : null,
                 child: Row(
                   children: [
                     Expanded(
@@ -444,7 +444,7 @@ class _ChoiceExerciseState extends ConsumerState<_ChoiceExercise> {
               style: FilledButton.styleFrom(backgroundColor: right ? AppColors.teal : AppColors.orange),
               onPressed: () => widget.onDone(card, right ? Rating.good : Rating.again, isNew: widget.item.isNew),
               child: Text(right ? 'Understood! Next →' : 'Almost — it was "${card.meaning('en')}". Next →'),
-            ).animate().fadeIn(duration: 200.ms).slideY(begin: 0.2),
+            ).fadeSlideIn(context, duration: 200.ms, slide: 0.2),
         ],
       ),
     );

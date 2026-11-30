@@ -50,3 +50,51 @@ flutter:
   assets:
     - assets/packs/
     - assets/images/
+    - assets/fonts/OFL-BalooChettan2.txt
+    - assets/fonts/OFL-Poppins.txt
+    - assets/fonts/OFL-NotoSans.txt
+
+  # Bundled so text renders correctly offline on first launch (OFL, from
+  # github.com/google/fonts). Static weights were instanced from the upstream
+  # variable fonts. Family names must match AppFonts in app_typography.dart.
+  fonts:
+    - family: Baloo Chettan 2
+      fonts:
+        - asset: assets/fonts/BalooChettan2-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/BalooChettan2-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/BalooChettan2-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/BalooChettan2-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/BalooChettan2-ExtraBold.ttf
+          weight: 800
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Poppins-ExtraBold.ttf
+          weight: 800
+    - family: Noto Sans Devanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansDevanagari-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansDevanagari-Bold.ttf
+          weight: 700
+    - family: Noto Sans Gurmukhi
+      fonts:
+        - asset: assets/fonts/NotoSansGurmukhi-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansGurmukhi-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansGurmukhi-Bold.ttf
+          weight: 700
