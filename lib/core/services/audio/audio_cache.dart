@@ -80,6 +80,6 @@ class AudioDiskCache {
 
 /// Identifies one remote voice for cache keys: engine + model + speaker.
 abstract interface class RemoteVoice {
-  /// e.g. `sarvam/bulbul:v2/anushka`.
+  /// e.g. `sarvam/bulbul:v3/kavitha`.
   String get voiceId;
 }

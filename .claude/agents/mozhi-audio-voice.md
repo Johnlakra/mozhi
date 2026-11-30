@@ -26,7 +26,7 @@ Implementations, selected by the Settings engine picker:
   fallback and for imported decks.
 - **SarvamAudio** — `POST https://api.sarvam.ai/text-to-speech`, header
   `api-subscription-key`, body `{text, target_language_code:"ml-IN", speaker,
-  model}` — default model `bulbul:v2` with speaker `anushka`, overridable via `--dart-define=SARVAM_MODEL` / `SARVAM_SPEAKER` (the speaker must belong to the model); decode base64 `audios`, play, and **cache to disk** keyed by
+  model}` — default model `bulbul:v3` with speaker `kavitha`, overridable via `--dart-define=SARVAM_MODEL` / `SARVAM_SPEAKER` (the speaker must belong to the model); decode base64 `audios`, play, and **cache to disk** keyed by
   text+voice. Key from `--dart-define=SARVAM_API_KEY` (or a proxy) — never hardcode.
 - **BhashiniAudio** — ULCA free govt API fallback.
 - **SilentAudio** — no-op; UI hides audio controls.

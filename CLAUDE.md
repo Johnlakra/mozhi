@@ -84,7 +84,7 @@ encouraging copy · `flutter analyze` clean · a basic widget test exists.
 ## Useful
 - Sarvam TTS: `POST https://api.sarvam.ai/text-to-speech`, header
   `api-subscription-key`, body `{text, target_language_code:"ml-IN", speaker,
-  model}` — default model `bulbul:v2` with speaker `anushka`, overridable via `--dart-define=SARVAM_MODEL` / `SARVAM_SPEAKER` (the speaker must belong to the model), returns base64 `audios`. Sarvam also hosts an MCP server
+  model}` — default model `bulbul:v3` with speaker `kavitha`, overridable via `--dart-define=SARVAM_MODEL` / `SARVAM_SPEAKER` (the speaker must belong to the model), returns base64 `audios`. Sarvam also hosts an MCP server
   for Claude Code at `https://docs.sarvam.ai/_mcp/server`.
 - Run: `flutter pub get` then `flutter run`. Regenerate the pack with
   `python3 tools/build_pack.py`.

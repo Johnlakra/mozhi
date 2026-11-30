@@ -13,8 +13,8 @@ import 'network_status.dart';
 /// Sarvam settings. Keys come from `--dart-define`, never from source:
 ///
 ///     flutter run --dart-define=SARVAM_API_KEY=... \
-///                 [--dart-define=SARVAM_MODEL=bulbul:v2] \
-///                 [--dart-define=SARVAM_SPEAKER=anushka] \
+///                 [--dart-define=SARVAM_MODEL=bulbul:v3] \
+///                 [--dart-define=SARVAM_SPEAKER=kavitha] \
 ///                 [--dart-define=SARVAM_TTS_URL=https://your-proxy/tts]
 ///
 /// With a proxy URL (which adds the key server-side) no key is needed on the
@@ -35,8 +35,8 @@ class SarvamConfig {
     endpoint: String.fromEnvironment('SARVAM_TTS_URL', defaultValue: defaultEndpoint),
   );
 
-  static const defaultModel = 'bulbul:v2';
-  static const defaultSpeaker = 'anushka';
+  static const defaultModel = 'bulbul:v3';
+  static const defaultSpeaker = 'kavitha';
   static const defaultEndpoint = 'https://api.sarvam.ai/text-to-speech';
 
   final String apiKey;
@@ -178,7 +178,14 @@ abstract class RemoteTtsAudio implements AudioService, RemoteVoice {
       if (bytes.isEmpty) return null;
       return await cache.write(request.locale, key, bytes);
     } catch (e) {
-      debugPrint('[audio] $name unavailable: ${e is DioException ? e.type : e.runtimeType}');
+      if (e is DioException) {
+        // Status + the server's error message (never the request headers, so no key).
+        final body = e.response?.data?.toString() ?? '';
+        final detail = body.length > 300 ? '${body.substring(0, 300)}…' : body;
+        debugPrint('[audio] $name unavailable: ${e.type} ${e.response?.statusCode ?? ''} $detail');
+      } else {
+        debugPrint('[audio] $name unavailable: ${e.runtimeType}');
+      }
       return null;
     }
   }

@@ -7,7 +7,7 @@ Run once per pack, then commit the clips (or host them for download).
   export SARVAM_API_KEY=...            # never commit this
   python3 tools/generate_audio.py                       # all cards
   python3 tools/generate_audio.py --limit 20            # try a few first
-  python3 tools/generate_audio.py --speaker anushka --model bulbul:v2
+  python3 tools/generate_audio.py --speaker kavitha --model bulbul:v3
 
 Writes assets/packs/<card.audio> (e.g. assets/packs/ml/audio/0001.wav) and
 marks the pack "audioIncluded": true. Skips files that already exist.
@@ -51,8 +51,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pack", default="assets/packs/ml-core.json")
     ap.add_argument("--lang", default="ml-IN")
-    ap.add_argument("--speaker", default=os.environ.get("SARVAM_SPEAKER", "anushka"))
-    ap.add_argument("--model", default=os.environ.get("SARVAM_MODEL", "bulbul:v2"))
+    ap.add_argument("--speaker", default=os.environ.get("SARVAM_SPEAKER", "kavitha"))
+    ap.add_argument("--model", default=os.environ.get("SARVAM_MODEL", "bulbul:v3"))
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
 

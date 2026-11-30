@@ -324,7 +324,7 @@ void main() {
       fetchTimeout: const Duration(milliseconds: 300),
     );
 
-    test('Sarvam: request shape per CLAUDE.md, defaults bulbul:v2 / anushka', () async {
+    test('Sarvam: request shape per CLAUDE.md, defaults bulbul:v3 / kavitha', () async {
       final adapter = FakeAdapter(
         (o, body) => jsonBody({
           'audios': [wavB64],
@@ -336,7 +336,7 @@ void main() {
       expect(o.uri.toString(), 'https://api.sarvam.ai/text-to-speech');
       expect(o.method, 'POST');
       expect(o.headers['api-subscription-key'], 'test-key');
-      expect(o.data, {'text': 'നമസ്കാരം', 'target_language_code': 'ml-IN', 'speaker': 'anushka', 'model': 'bulbul:v2'});
+      expect(o.data, {'text': 'നമസ്കാരം', 'target_language_code': 'ml-IN', 'speaker': 'kavitha', 'model': 'bulbul:v3'});
       expect(player.played.single, startsWith('file:'));
       expect(File(player.played.single.substring(5)).readAsBytesSync(), wav);
     });
@@ -360,12 +360,12 @@ void main() {
     test('cache key = hash of text + lang + speaker + model', () {
       String k(String text, String locale, String voice) =>
           AudioDiskCache.keyFor(text: text, locale: locale, voice: voice);
-      final base = k('നമസ്കാരം', 'ml-IN', 'sarvam/bulbul:v2/anushka');
-      expect(k('നമസ്കാരം', 'ml-IN', 'sarvam/bulbul:v2/anushka'), base);
-      expect(k('നന്ദി', 'ml-IN', 'sarvam/bulbul:v2/anushka'), isNot(base));
-      expect(k('നമസ്കാരം', 'hi-IN', 'sarvam/bulbul:v2/anushka'), isNot(base));
-      expect(k('നമസ്കാരം', 'ml-IN', 'sarvam/bulbul:v2/abhilash'), isNot(base));
-      expect(k('നമസ്കാരം', 'ml-IN', 'sarvam/bulbul:v3/anushka'), isNot(base));
+      final base = k('നമസ്കാരം', 'ml-IN', 'sarvam/bulbul:v3/kavitha');
+      expect(k('നമസ്കാരം', 'ml-IN', 'sarvam/bulbul:v3/kavitha'), base);
+      expect(k('നന്ദി', 'ml-IN', 'sarvam/bulbul:v3/kavitha'), isNot(base));
+      expect(k('നമസ്കാരം', 'hi-IN', 'sarvam/bulbul:v3/kavitha'), isNot(base));
+      expect(k('നമസ്കാരം', 'ml-IN', 'sarvam/bulbul:v3/abhilash'), isNot(base));
+      expect(k('നമസ്കാരം', 'ml-IN', 'sarvam/bulbul:v2/kavitha'), isNot(base));
       const custom = SarvamConfig(apiKey: 'k', model: 'bulbul:v3', speaker: 'meera');
       final s = SarvamAudio(config: custom, cache: cache, player: player, network: online);
       expect(s.voiceId, 'sarvam/bulbul:v3/meera');
@@ -413,8 +413,8 @@ void main() {
     test('env defaults: no keys are baked into the build', () {
       final env = SarvamConfig.fromEnvironment();
       expect(env.apiKey, isEmpty);
-      expect(env.model, 'bulbul:v2');
-      expect(env.speaker, 'anushka');
+      expect(env.model, 'bulbul:v3');
+      expect(env.speaker, 'kavitha');
       expect(env.configured, isFalse);
       expect(BhashiniConfig.fromEnvironment().configured, isFalse);
     });
